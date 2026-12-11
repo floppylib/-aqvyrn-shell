@@ -40,5 +40,5 @@ This repository area contains the desktop experience only. ISO creation,
 operating-system installation, boot configuration and distribution package
 management are outside the scope of VYRN Shell. The current development tree
 still has transitional host-tool dependencies; see
-[the AQVYRN architecture](../../../docs/aqvyrn-architecture.md) for the plan
+[the AQVYRN architecture](../../docs/aqvyrn-architecture.md) for the plan
 to replace them with a native host capability interface.
