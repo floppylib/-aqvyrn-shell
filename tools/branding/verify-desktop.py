@@ -128,6 +128,16 @@ def check_go_modules() -> None:
         and "github.com/floppylib/vyrn-host-api" in read(modules_manifest),
         "Hub vendor manifest does not reference VYRN Host API",
     )
+    if modules_manifest.is_file():
+        manifest = read(modules_manifest)
+        require(
+            "# ryostore => ../../apps/ryostore/backend" in manifest,
+            "Hub vendor manifest does not mark the local RyoStore replacement",
+        )
+        require(
+            "# github.com/floppylib/vyrn-host-api => ../../host" in manifest,
+            "Hub vendor manifest does not mark the local Host API replacement",
+        )
 
     store_replace = re.search(r"(?m)^replace\s+ryostore\s*=>\s*(\S+)\s*$", hub_mod)
     require(store_replace is not None, "Hub's local RyoStore replacement is missing")
