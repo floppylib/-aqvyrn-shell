@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"os/exec"
 	"regexp"
 	"strings"
@@ -13,15 +12,18 @@ import (
 
 var packageNamePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9+_.:@-]{0,127}$`)
 
-// CommandRunner is the only process boundary used by the transitional package
-// catalog adapter. Callers cannot supply an executable or arbitrary arguments.
-type CommandRunner interface {
+const legacyHostCommand = "vyrn-host"
+
+// commandRunner is private so API consumers cannot redirect host requests to
+// arbitrary executables. Tests inject a fake implementation inside this
+// package; production always uses execRunner and the fixed command above.
+type commandRunner interface {
 	Run(ctx context.Context, executable string, args ...string) ([]byte, error)
 }
 
-type ExecRunner struct{}
+type execRunner struct{}
 
-func (ExecRunner) Run(ctx context.Context, executable string, args ...string) ([]byte, error) {
+func (execRunner) Run(ctx context.Context, executable string, args ...string) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, executable, args...)
 	return cmd.CombinedOutput()
 }
@@ -32,37 +34,32 @@ type Catalog interface {
 	PackageUnavailableReason(ctx context.Context, name string) (string, error)
 }
 
-// LegacyCatalog adapts the already-installed host command to the VYRN API.
+// legacyCatalog adapts the already-installed host command to the VYRN API.
 // This is intentionally transitional: only two fixed read-only operations are
-// exposed, and no caller can pass a raw command line through this interface.
-type LegacyCatalog struct {
-	command string
-	runner  CommandRunner
+// exposed, and no caller can pass a raw command line or executable path.
+type legacyCatalog struct {
+	runner  commandRunner
 	timeout time.Duration
 }
 
-func NewLegacyCatalog(command string, runner CommandRunner) *LegacyCatalog {
-	if strings.TrimSpace(command) == "" {
-		command = "vyrn-host"
-	}
+func newLegacyCatalog(runner commandRunner) *legacyCatalog {
 	if runner == nil {
-		runner = ExecRunner{}
+		runner = execRunner{}
 	}
-	return &LegacyCatalog{command: command, runner: runner, timeout: 5 * time.Second}
+	return &legacyCatalog{runner: runner, timeout: 5 * time.Second}
 }
 
-func DefaultCatalog() *LegacyCatalog {
-	command := os.Getenv("VYRN_HOST_COMMAND")
-	return NewLegacyCatalog(command, nil)
-}
+// DefaultCatalog returns the production package catalog adapter. Its host
+// executable is fixed to "vyrn-host"; there is no environment override.
+func DefaultCatalog() Catalog { return newLegacyCatalog(nil) }
 
-func (c *LegacyCatalog) PackageAvailable(ctx context.Context, name string) (bool, error) {
+func (c *legacyCatalog) PackageAvailable(ctx context.Context, name string) (bool, error) {
 	if !packageNamePattern.MatchString(name) {
 		return false, fmt.Errorf("invalid package name %q", name)
 	}
 	ctx, cancel := withTimeout(ctx, c.timeout)
 	defer cancel()
-	_, err := c.runner.Run(ctx, c.command, "pkg", "available", name)
+	_, err := c.runner.Run(ctx, legacyHostCommand, "pkg", "available", name)
 	if err == nil {
 		return true, nil
 	}
@@ -75,13 +72,13 @@ func (c *LegacyCatalog) PackageAvailable(ctx context.Context, name string) (bool
 	return false, fmt.Errorf("host package lookup: %w", err)
 }
 
-func (c *LegacyCatalog) PackageUnavailableReason(ctx context.Context, name string) (string, error) {
+func (c *legacyCatalog) PackageUnavailableReason(ctx context.Context, name string) (string, error) {
 	if !packageNamePattern.MatchString(name) {
 		return "", fmt.Errorf("invalid package name %q", name)
 	}
 	ctx, cancel := withTimeout(ctx, c.timeout)
 	defer cancel()
-	out, err := c.runner.Run(ctx, c.command, "pkg", "why", name)
+	out, err := c.runner.Run(ctx, legacyHostCommand, "pkg", "why", name)
 	reason := strings.TrimSpace(string(out))
 	if reason != "" {
 		return reason, nil
