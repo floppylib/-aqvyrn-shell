@@ -154,6 +154,11 @@ func main() {
 			}
 			os.Exit(1)
 		}
+	case "host":
+		if err := runHost(args[1:]); err != nil {
+			fmt.Fprintln(os.Stderr, "vyrn-hub:", err)
+			os.Exit(1)
+		}
 	default:
 		usage()
 		os.Exit(2)
@@ -204,6 +209,7 @@ func usage() {
 	fmt.Fprintln(os.Stderr, "  vyrn-hub rashin status|on|off")
 	fmt.Fprintln(os.Stderr, "  vyrn-hub phone status|on|off|plan-enable|plan-disable|devices|pair|unpair")
 	fmt.Fprintln(os.Stderr, "  vyrn-hub wifi connect <ssid>   (passphrase on stdin)")
+	fmt.Fprintln(os.Stderr, "  vyrn-hub host capabilities      (read-only host API snapshot)")
 	fmt.Fprintln(os.Stderr, "  vyrn-hub wm list")
 	fmt.Fprintln(os.Stderr, "  vyrn-hub wm preview <name>")
 	fmt.Fprintln(os.Stderr, "  vyrn-hub outputs [list]")
