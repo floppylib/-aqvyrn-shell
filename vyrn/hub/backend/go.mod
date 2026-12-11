@@ -13,6 +13,6 @@ require (
 
 require golang.org/x/sys v0.27.0
 
-replace ryostore => ../../../vyrn/apps/ryostore/backend
+replace ryostore => ../../apps/ryostore/backend
 
 replace vyrn-wm => ../../wm
