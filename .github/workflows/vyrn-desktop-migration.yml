@@ -31,7 +31,9 @@ jobs:
             ryoku/hyprland
             ryoku/niri
             ryoku/wm
+            ryoku/apps/ryostore
             vyrn
+            vyrn/apps
             bin
             docs
             release
@@ -45,6 +47,12 @@ jobs:
 
       - name: Migrate desktop source tree
         run: python3 tools/branding/migrate-desktop.py
+
+      - name: Validate first-party dependency migration
+        run: python3 -m py_compile tools/branding/migrate-desktop-dependencies.py
+
+      - name: Migrate first-party vendored dependencies
+        run: python3 tools/branding/migrate-desktop-dependencies.py
 
       - name: Commit the complete desktop namespace migration
         run: |
