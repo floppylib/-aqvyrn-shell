@@ -40,7 +40,11 @@ def check_legacy_references() -> None:
         if not root.is_dir():
             continue
         for path in root.rglob("*"):
-            if not path.is_file() or path.suffix.lower() in SKIP_SUFFIXES:
+            if (not path.is_file() or path.suffix.lower() in SKIP_SUFFIXES
+                    or path.name == "NOTICE"
+                    or path.name.upper().startswith("CHANGELOG")):
+                # Historical changelogs and upstream/legal notices preserve
+                # factual attribution and are intentionally not rewritten.
                 continue
             if any(part in SKIP_DIRS for part in path.parts):
                 # The first-party WM vendoring is checked separately by module path.
