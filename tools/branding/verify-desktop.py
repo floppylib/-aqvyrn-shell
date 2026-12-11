@@ -156,8 +156,8 @@ def check_runtime_contract() -> None:
     host_backend = ROOT / "vyrn/hub/backend/hostapi.go"
     require(host_backend.is_file(), "Hub's VYRN Host API command is missing")
     if host_backend.is_file():
-        require('args[0] != "capabilities"' not in read(host_backend),
-                "Hub host API does not expose capabilities")
+        require('args[0] != "capabilities"' in read(host_backend),
+                "Hub host API does not restrict requests to capabilities")
     desktop = ROOT / "vyrn/hub/ryoku-hub.desktop"
     desktop_new = ROOT / "vyrn/hub/vyrn-hub.desktop"
     require(desktop_new.is_file(), "VYRN Hub desktop entry is missing")
