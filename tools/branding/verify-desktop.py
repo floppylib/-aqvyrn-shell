@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DESKTOP_ROOTS = (
     ROOT / "vyrn/shell",
     ROOT / "vyrn/hub",
+    ROOT / "vyrn/host",
     ROOT / "vyrn/ui",
     ROOT / "vyrn/hyprland",
     ROOT / "vyrn/niri",
@@ -152,6 +153,11 @@ def check_go_modules() -> None:
                 "vendoring manifest does not reference vyrn-wm: " + rel)
 
 def check_runtime_contract() -> None:
+    host_backend = ROOT / "vyrn/hub/backend/hostapi.go"
+    require(host_backend.is_file(), "Hub's VYRN Host API command is missing")
+    if host_backend.is_file():
+        require('args[0] != "capabilities"' not in read(host_backend),
+                "Hub host API does not expose capabilities")
     desktop = ROOT / "vyrn/hub/ryoku-hub.desktop"
     desktop_new = ROOT / "vyrn/hub/vyrn-hub.desktop"
     require(desktop_new.is_file(), "VYRN Hub desktop entry is missing")
