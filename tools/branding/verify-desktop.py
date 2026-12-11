@@ -145,11 +145,33 @@ def check_runtime_contract() -> None:
     ):
         require((ROOT / rel).is_file(), "missing runtime compatibility helper: " + rel)
 
+def check_migration_scripts() -> None:
+    migration = ROOT / "tools/branding/migrate-desktop.py"
+    dependencies = ROOT / "tools/branding/migrate-desktop-dependencies.py"
+    require(migration.is_file(), "desktop migration script is missing")
+    require(dependencies.is_file(), "desktop dependency migration script is missing")
+    if migration.is_file():
+        source = read(migration)
+        for component in ("shell", "hub", "ui", "hyprland", "niri", "wm"):
+            mapping = f'("ryoku/{component}/", "vyrn/{component}/")'
+            require(mapping in source,
+                    "desktop path migration is missing mapping: " + mapping)
+    if dependencies.is_file():
+        source = read(dependencies)
+        require('git_mv(base + "/ryoku-wm", base + "/vyrn-wm")' in source,
+                "first-party WM vendor directory is not renamed")
+        require('("ryoku/apps/ryostore/", "vyrn/apps/ryostore/")' in source,
+                "local store path migration is missing")
+        require('("ryoku-wm", "vyrn-wm")' in source,
+                "first-party WM module migration is missing")
+
+
 def main() -> int:
     check_legacy_references()
     check_qml_modules()
     check_go_modules()
     check_runtime_contract()
+    check_migration_scripts()
     if errors:
         print("VYRN desktop validation failed:")
         for item in errors:
