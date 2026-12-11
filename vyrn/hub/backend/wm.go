@@ -197,7 +197,7 @@ func wmKnown(name string) bool {
 // pkgAvailable reports whether the host's configured repositories provide a
 // package, so an unavailable target is shown honestly instead of offering a
 // switch whose transaction would fail.
-var hostPackageCatalog = hostapi.DefaultCatalog()
+var hostPackageCatalog hostapi.Catalog = hostapi.DefaultCatalog()
 
 func pkgAvailable(pkg string) bool {
 	available, err := hostPackageCatalog.PackageAvailable(context.Background(), pkg)
