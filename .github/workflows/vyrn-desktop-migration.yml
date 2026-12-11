@@ -5,6 +5,10 @@ on:
     branches:
       - aqvyrn/branding-v1
 
+concurrency:
+  group: vyrn-desktop-migration-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -18,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: aqvyrn/branding-v1
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Validate migration script
         run: python3 -m py_compile tools/branding/migrate-desktop.py
