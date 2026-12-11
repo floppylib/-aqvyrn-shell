@@ -24,7 +24,7 @@ cp "$repo/vyrn/shell/quickshell/plugins/discover.sh" "$work/shell/quickshell/plu
 cp "$repo/vyrn/shell/quickshell/plugins/ryoku-plugins-place" "$work/bin/"
 cp "$here/plugin-live-probe.qml" "$work/probe.qml"
 (
-    cd "$repo/ryoku/apps/ryostore/backend"
+    cd "$repo/vyrn/apps/ryostore/backend"
     go build -o "$work/bin/ryostore" .
 )
 

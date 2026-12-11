@@ -4,7 +4,7 @@ pkgs.stdenv.mkDerivation {
   pname = "ryoku-ryostore";
   version = "unstable";
 
-  src = src + "/ryoku/apps/ryostore/backend";
+  src = src + "/vyrn/apps/ryostore/backend";
 
   nativeBuildInputs = [
     pkgs.go

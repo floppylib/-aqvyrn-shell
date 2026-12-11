@@ -93,8 +93,8 @@
         ryoku-hub = ryoku.hub;
         ryoku-desktop-data = ryoku.desktopData;
         ryoku-qml = ryoku.qml;
-        ryoku-wm-hyprland = ryoku.wmHyprland;
-        ryoku-wm-niri = ryoku.wmNiri;
+        vyrn-wm-hyprland = ryoku.wmHyprland;
+        vyrn-wm-niri = ryoku.wmNiri;
         ryoku-ryostore = ryoku.ryostore;
         ryoku-ryogami = ryoku.ryogami;
         default = ryoku.bundle;

@@ -82,7 +82,7 @@ def rewrite_file(path: Path) -> bool:
     if path.as_posix().endswith("vyrn/hub/backend/go.mod"):
         changed = changed.replace(
             "replace ryostore => ../../apps/ryostore/backend",
-            "replace ryostore => ../../../ryoku/apps/ryostore/backend",
+            "replace ryostore => ../../../vyrn/apps/ryostore/backend",
         )
     if changed != original:
         path.write_text(changed, encoding="utf-8", newline="")

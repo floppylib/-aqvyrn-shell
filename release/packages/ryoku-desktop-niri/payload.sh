@@ -19,7 +19,7 @@ package() {
   # niri config tree: config.kdl plus every static file it includes (session
   # startup, lid events, machine seeds, and the user override). A missing include
   # is a hard niri config error, so the whole tree ships as one unit. The
-  # generated settings.kdl/rebinds.kdl are written by `ryoku-wm-niri apply`, not
+  # generated settings.kdl/rebinds.kdl are written by `vyrn-wm-niri apply`, not
   # packaged (see caps.GeneratedFiles). No scripts/ or share picker: niri's leaf
   # keybinds are compositor actions or `spawn ryoku-shell`, and the share picker
   # is a hyprland-only portal helper.
@@ -36,10 +36,10 @@ package() {
   # cp -a kept source modes; the tree is all data, so world-readable is right.
   chmod -R u=rwX,go=rX "$pkgdir/usr/share/ryoku"
 
-  # ryoku-wm-niri: the niri half of the window-manager seam. The shared build
+  # vyrn-wm-niri: the niri half of the window-manager seam. The shared build
   # directory keeps package staging out of the checkout.
-  install -Dm755 "$RYOKU_BUILD_DIR/ryoku-wm-niri" \
-    "$pkgdir/usr/bin/ryoku-wm-niri"
+  install -Dm755 "$RYOKU_BUILD_DIR/vyrn-wm-niri" \
+    "$pkgdir/usr/bin/vyrn-wm-niri"
   if [[ $RYOKU_INIT_MODE == systemd ]]; then
     # The systemd session orders the config bootstrap ahead of niri so the
     # compositor never reads its own defaults on first login.
@@ -52,7 +52,7 @@ build)
   stage_prebuilt && exit 0
   mkdir -p "$RYOKU_BUILD_DIR"
   cd "$_repo/vyrn/wm/niri"
-  go build -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-wm-niri" .
+  go build -mod=vendor -o "$RYOKU_BUILD_DIR/vyrn-wm-niri" .
   ;;
   install)
     pkgdir=${2:?install requires a destination root}

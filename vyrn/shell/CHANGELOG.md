@@ -1211,7 +1211,7 @@
   `ryoku-rashin chat --follow` runs only while an Agent surface wants it
   (`plugin/systemmonitor.*`, `quickshell/shell/services/{Sysinfo,StatsFeed,Recorder,ScreenTime,Media,Music,Needle}.qml`).
 - **Ryogami follows the compositor through one watcher.** The daemon ran two
-  `ryoku-wm-<provider> watch` processes, one for outputs and one for windows,
+  `vyrn-wm-<provider> watch` processes, one for outputs and one for windows,
   workspaces, focus and overview; it now runs one with the union of both and
   hands each frame to the same consumers in order. Playback and workspace
   reactions still wait for startup to finish, as before

@@ -166,7 +166,7 @@ keyboard equivalent.
 Store ownership lives in one folder:
 
 ```text
-ryoku/apps/ryostore/
+vyrn/apps/ryostore/
   backend/
     go.mod
     main.go

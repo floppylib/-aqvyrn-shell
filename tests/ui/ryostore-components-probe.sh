@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/bin"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-cp -a "$repo/ryoku/apps/ryostore/quickshell" "$work/ryostore"
+cp -a "$repo/vyrn/apps/ryostore/quickshell" "$work/ryostore"
 cp "$here/ryostore-components-probe.qml" "$work/probe.qml"
 printf '%s' 'R0lGODlhBAACAPAAALI6SAAAACH5BAAAAAAALAAAAAAEAAIAAAIDhG8FADs=' | base64 -d >"$work/aspect.gif"
 

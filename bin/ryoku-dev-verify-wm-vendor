@@ -20,7 +20,7 @@ seam=ryoku/wm
 shopt -s nullglob
 status=0
 
-mapfile -t dirs < <(git ls-files | grep -E '/vendor/ryoku-wm/[^/]+\.go$' | sed -E 's|/[^/]+$||' | sort -u)
+mapfile -t dirs < <(git ls-files | grep -E '/vendor/vyrn-wm/[^/]+\.go$' | sed -E 's|/[^/]+$||' | sort -u)
 for dir in "${dirs[@]}"; do
   for f in "$dir"/*.go; do
     base="$(basename "$f")"

@@ -21,12 +21,12 @@ let
     inherit pkgs src;
   };
 
-  wmHyprland = import ./ryoku-wm-provider.nix {
+  wmHyprland = import ./vyrn-wm-provider.nix {
     inherit pkgs src;
     provider = "hyprland";
   };
 
-  wmNiri = import ./ryoku-wm-provider.nix {
+  wmNiri = import ./vyrn-wm-provider.nix {
     inherit pkgs src;
     provider = "niri";
   };
@@ -221,7 +221,7 @@ let
   };
 
   wmHyprlandQml = mkPureQmlModule {
-    pname = "ryoku-wm-hyprland-qml";
+    pname = "vyrn-wm-hyprland-qml";
     moduleName = "Wm/Hyprland";
     sourcePath = "/vyrn/wm/hyprland/qml";
     description = "Ryoku Hyprland-specific Qt/QML bridge module";

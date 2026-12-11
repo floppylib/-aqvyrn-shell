@@ -5,7 +5,7 @@
 }:
 
 pkgs.stdenv.mkDerivation {
-  pname = "ryoku-wm-${provider}";
+  pname = "vyrn-wm-${provider}";
   version = "unstable";
 
   inherit src;
@@ -27,7 +27,7 @@ pkgs.stdenv.mkDerivation {
     (
       cd ryoku/wm
       go build -mod=vendor -trimpath \
-        -o "$TMPDIR/ryoku-wm-${provider}" \
+        -o "$TMPDIR/vyrn-wm-${provider}" \
         "./${provider}"
     )
 
@@ -38,8 +38,8 @@ pkgs.stdenv.mkDerivation {
     runHook preInstall
 
     install -Dm755 \
-      "$TMPDIR/ryoku-wm-${provider}" \
-      "$out/bin/ryoku-wm-${provider}"
+      "$TMPDIR/vyrn-wm-${provider}" \
+      "$out/bin/vyrn-wm-${provider}"
 
     runHook postInstall
   '';
@@ -49,6 +49,6 @@ pkgs.stdenv.mkDerivation {
     homepage = "https://github.com/Ryoku-dev/ryoku-arch";
     license = pkgs.lib.licenses.gpl3Only;
     platforms = [ "x86_64-linux" ];
-    mainProgram = "ryoku-wm-${provider}";
+    mainProgram = "vyrn-wm-${provider}";
   };
 }

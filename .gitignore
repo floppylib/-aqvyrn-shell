@@ -5,11 +5,11 @@
 /installation/tests/cache/
 /installation/tui/ryoku-tui
 /vyrn/shell/ipc/ryoku-shell
-/vyrn/wm/hyprland/ryoku-wm-hyprland
+/vyrn/wm/hyprland/vyrn-wm-hyprland
 /vyrn/wm/hyprland/hyprland
-/vyrn/wm/niri/ryoku-wm-niri
+/vyrn/wm/niri/vyrn-wm-niri
 /vyrn/wm/niri/niri
-/vyrn/wm/wayfire/ryoku-wm-wayfire
+/vyrn/wm/wayfire/vyrn-wm-wayfire
 /vyrn/wm/wayfire/wayfire
 /vyrn/hub/backend/ryoku-hub
 /ryoku/rashin/backend/ryoku-rashin
@@ -19,7 +19,7 @@
 /ryoku/apps/ryovm/fetch/ryovm-fetch
 /ryoku/apps/ryovm/remote/ryossh
 /ryoku/apps/ryovm/mon/ryovm-mon
-/ryoku/apps/ryostore/backend/ryostore
+/vyrn/apps/ryostore/backend/ryostore
 /ryoku/palette-bridge/ryoku-palette-bridge
 /ryoku/rashin/app/build/
 /ryoku/rashin/web/node_modules/

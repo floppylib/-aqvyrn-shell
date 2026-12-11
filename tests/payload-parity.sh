@@ -69,10 +69,10 @@ prepare_prebuilt() {
       shopt -u nullglob
       ;;
     ryoku-desktop-niri)
-      fake_binary "$dir/ryoku-wm-niri"
+      fake_binary "$dir/vyrn-wm-niri"
       ;;
     ryoku-desktop-hyprland)
-      fake_binary "$dir/ryoku-wm-hyprland"
+      fake_binary "$dir/vyrn-wm-hyprland"
       ;;
     ryoku-blobs)
       mkdir -p "$dir/qml/Ryoku/Blobs" "$dir/qml/Ryoku/Spatial3D"

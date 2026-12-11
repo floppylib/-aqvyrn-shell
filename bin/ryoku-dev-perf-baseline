@@ -197,7 +197,7 @@ def classify(procs):
         elif unit.startswith("docker-") and unit.endswith(".scope"):
             name = docker.get(unit[len("docker-"):-len(".scope")], "")
             g = "cobalt" if name == "ryoku-cobalt" else "other"
-        elif cmd.startswith("ryoku-wm-") or "/ryoku-wm-" in cmd.split(" ")[0]:
+        elif cmd.startswith("vyrn-wm-") or "/vyrn-wm-" in cmd.split(" ")[0]:
             g = "wm-provider"
         elif "wavecap.py" in cmd or comm == "pw-record":
             g = "visualizer-capture"

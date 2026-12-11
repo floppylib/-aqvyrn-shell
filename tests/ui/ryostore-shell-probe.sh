@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/bin"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-cp -a "$repo/ryoku/apps/ryostore/quickshell" "$work/ryostore"
+cp -a "$repo/vyrn/apps/ryostore/quickshell" "$work/ryostore"
 cp "$here/ryostore-shell-probe.qml" "$work/probe.qml"
 cat >"$work/bin/ryostore" <<'FAKE'
 #!/usr/bin/env bash

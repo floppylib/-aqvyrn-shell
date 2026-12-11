@@ -248,8 +248,8 @@ set -euo pipefail
 EOF
 chmod +x "$tmp/session-bin/loginctl" "$tmp/session-bin/getent" "$tmp/session-bin/pgrep"
 for provider in hyprland niri; do
-  : >"$tmp/provider-bin/ryoku-wm-$provider"
-  chmod +x "$tmp/provider-bin/ryoku-wm-$provider"
+  : >"$tmp/provider-bin/vyrn-wm-$provider"
+  chmod +x "$tmp/provider-bin/vyrn-wm-$provider"
 done
 users="$(
   PATH="$tmp/session-bin:$PATH" RYOKU_CUTOVER_RUNTIME_ROOT="$tmp/runtime" \
@@ -792,14 +792,14 @@ if [[ ${PROOF_AFTER_RETRY:-0} == 1 && ${1:-} == status ]]; then
 fi
 [[ ${1:-} == status && -e $CUTOVER_STATE/proof-${2:-} ]]
 EOF
-cat >"$tmp/bin/ryoku-wm-testwm" <<'EOF'
+cat >"$tmp/bin/vyrn-wm-testwm" <<'EOF'
 #!/usr/bin/env bash
 if [[ ${1:-} == environment ]]; then
   printf 'TESTWM_SOCKET=session-nine\0'
 fi
 EOF
 chmod +x "$tmp/bin/fake" "$tmp/bin/pgrep" "$tmp/qylock-install" \
-  "$tmp/qylock-lock" "$tmp/qylock-proof" "$tmp/bin/ryoku-wm-testwm"
+  "$tmp/qylock-lock" "$tmp/qylock-proof" "$tmp/bin/vyrn-wm-testwm"
 for name in ryoku ryoku-shell ryoku-idle ryoku-clamshell systemctl systemd-run systemd-inhibit elogind-inhibit loginctl dbus-monitor sv; do
   ln -s fake "$tmp/bin/$name"
 done
@@ -1402,8 +1402,8 @@ printf 'systemd-run %s\n' "$*" >>"$SESSION_WATCH_LOG"
 EOF
 chmod +x "$tmp/watch-bin"/*
 mkdir -p "$tmp/watch-provider"
-printf '#!/bin/sh\n' >"$tmp/watch-provider/ryoku-wm-testwm"
-chmod +x "$tmp/watch-provider/ryoku-wm-testwm"
+printf '#!/bin/sh\n' >"$tmp/watch-provider/vyrn-wm-testwm"
+chmod +x "$tmp/watch-provider/vyrn-wm-testwm"
 
 # A removed login1 session cannot leave a retained qylock wrapper holding its
 # generation lease after the compositor and session scope are gone.

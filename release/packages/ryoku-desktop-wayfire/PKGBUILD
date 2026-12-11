@@ -3,7 +3,7 @@
 # ryoku-desktop-wayfire: the wayfire compositor variant of the Ryoku desktop.
 # Carries Wayfire and the XWayland server it spawns, the wlroots portal backend
 # for native screenshots and screencasts, the Wayfire config tree, the
-# ryoku-wm-wayfire provider binary, the Ryoku window-decoration plugin, and the
+# vyrn-wm-wayfire provider binary, the Ryoku window-decoration plugin, and the
 # depthdeck plugin built from the vendored git bundle beside this recipe. It
 # provides the ryoku-desktop-compositor virtual and may be installed beside the
 # other variants, so switching sessions does not require swapping packages.
@@ -19,7 +19,7 @@ pkgname=ryoku-desktop-wayfire
 pkgver=${RYOKU_PKGVER:-0.1.0}
 pkgrel=1
 epoch=1
-pkgdesc="Ryoku desktop: Wayfire, Ryoku window decoration, depthdeck and the ryoku-wm-wayfire provider"
+pkgdesc="Ryoku desktop: Wayfire, Ryoku window decoration, depthdeck and the vyrn-wm-wayfire provider"
 # The Go provider and two native plugins make the payload arch-specific.
 arch=('x86_64')
 url="https://ryoku.dev"
@@ -100,10 +100,10 @@ package() {
   # cp -a kept source modes; the tree is all data, so world-readable is right.
   chmod -R u=rwX,go=rX "$pkgdir/usr/share/ryoku"
 
-  # ryoku-wm-wayfire: the wayfire half of the window-manager seam.
-  ( cd "$_repo/vyrn/wm/wayfire" && go build -o ryoku-wm-wayfire . )
-  install -Dm755 "$_repo/vyrn/wm/wayfire/ryoku-wm-wayfire" \
-    "$pkgdir/usr/bin/ryoku-wm-wayfire"
+  # vyrn-wm-wayfire: the wayfire half of the window-manager seam.
+  ( cd "$_repo/vyrn/wm/wayfire" && go build -o vyrn-wm-wayfire . )
+  install -Dm755 "$_repo/vyrn/wm/wayfire/vyrn-wm-wayfire" \
+    "$pkgdir/usr/bin/vyrn-wm-wayfire"
 
   # depthdeck: wayfire searches /usr/lib/wayfire for plugins and
   # /usr/share/wayfire/metadata for their options, the same two paths the

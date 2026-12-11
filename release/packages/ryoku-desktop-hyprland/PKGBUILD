@@ -2,7 +2,7 @@
 #
 # ryoku-desktop-hyprland: the Hyprland compositor variant of the Ryoku desktop.
 # Carries Hyprland, its plugins, its portal and satellites, the Hyprland config
-# tree, and the ryoku-wm-hyprland provider binary (vyrn/wm/hyprland). It provides
+# tree, and the vyrn-wm-hyprland provider binary (vyrn/wm/hyprland). It provides
 # the ryoku-desktop-compositor virtual, so an installed ryoku-desktop pulls it on
 # the next -Syu with no user action and `ryoku rollback` stays pure metadata.
 # Its sibling may be installed beside it: keeping both makes a switch back
@@ -14,7 +14,7 @@ pkgname=ryoku-desktop-hyprland
 pkgver=${RYOKU_PKGVER:-0.1.0}
 pkgrel=2
 epoch=1
-pkgdesc="Ryoku desktop: the Hyprland compositor, plugins, portal, and the ryoku-wm-hyprland provider"
+pkgdesc="Ryoku desktop: the Hyprland compositor, plugins, portal, and the vyrn-wm-hyprland provider"
 # package() builds the Go provider, so the payload is arch-specific.
 arch=('x86_64')
 url="https://ryoku.dev"

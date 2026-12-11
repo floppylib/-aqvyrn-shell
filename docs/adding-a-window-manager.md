@@ -10,7 +10,7 @@ page is the human version: what to do, in what order, and what will bite you.
 
 ## What you are actually signing up for
 
-You write one program, `ryoku-wm-<name>`, that answers ten questions about your
+You write one program, `vyrn-wm-<name>`, that answers ten questions about your
 compositor. Everything else in Ryoku talks to that program and never learns
 which compositor is running. The shell, the bar, the dock, the launcher, the
 lockscreen and every settings page are already compositor-neutral. You do not
@@ -78,7 +78,7 @@ test caught it on the second compositor.
 compositor exists. Add four things:
 
 - `Provider<Name>`, the name string. This is on-disk contract: it names your
-  binary (`ryoku-wm-<name>`), your settings namespace (`wm.<name>.*`) and your
+  binary (`vyrn-wm-<name>`), your settings namespace (`wm.<name>.*`) and your
   package (`ryoku-desktop-<name>`). Choose it once.
 - The environment handle your session exports, and how to turn it into a socket
   path that can be dialled.

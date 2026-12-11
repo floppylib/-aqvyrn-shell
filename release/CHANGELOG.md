@@ -646,9 +646,9 @@
   `~/Pictures/ryoemblems`, and the Hub's emblem picker lists that folder, so an
   emblem installed from the store shows up in Settings -> Fastfetch beside the
   brand marks and the decors
-  (`ryoku/apps/ryostore/backend/provider_flat_image.go`,
-  `ryoku/apps/ryostore/quickshell/App.qml`,
-  `ryoku/apps/ryostore/quickshell/ProviderTabs.qml`,
+  (`vyrn/apps/ryostore/backend/provider_flat_image.go`,
+  `vyrn/apps/ryostore/quickshell/App.qml`,
+  `vyrn/apps/ryostore/quickshell/ProviderTabs.qml`,
   `ryoku/hub/quickshell/pages/FastfetchPage.qml`).
 - **Every look lives in a box you drag and size anywhere on the desktop.** The
   spectrum was pinned to a screen edge by `position`, `span`, `align` and

@@ -18,7 +18,7 @@ traps that cost time on the second compositor, is in
 signature, or an `isNiri`-style test anywhere else. Consumers ask what the
 compositor *can do*, never which one it is.
 
-A provider is one binary, `ryoku-wm-<name>`, shipped by
+A provider is one binary, `vyrn-wm-<name>`, shipped by
 `ryoku-desktop-<name>`. It implements eleven verbs:
 
 |Verb|Answers|

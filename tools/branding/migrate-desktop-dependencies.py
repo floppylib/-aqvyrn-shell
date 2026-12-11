@@ -39,7 +39,7 @@ def rewrite(path: Path) -> bool:
         line = line.replace("RYOKU_", "VYRN_")
         line = line.replace("Ryoku", "VYRN")
         line = line.replace("RYOKU", "VYRN")
-        line = line.replace("ryoku-wm", "vyrn-wm")
+        line = line.replace("vyrn-wm", "vyrn-wm")
         line = line.replace("ryoku", "vyrn")
         out.append(line)
     changed = "".join(out)
@@ -66,7 +66,7 @@ def main() -> int:
         "vyrn/shell/ryogami/daemon/vendor",
     )
     for base in vendor_dirs:
-        git_mv(base + "/ryoku-wm", base + "/vyrn-wm")
+        git_mv(base + "/vyrn-wm", base + "/vyrn-wm")
 
     changed = 0
     for base in vendor_dirs:
@@ -80,8 +80,8 @@ def main() -> int:
 
     # Update any source/build references to the moved local store component.
     replacements = (
-        ("ryoku/apps/ryostore/", "vyrn/apps/ryostore/"),
-        ("ryoku-wm", "vyrn-wm"),
+        ("vyrn/apps/ryostore/", "vyrn/apps/ryostore/"),
+        ("vyrn-wm", "vyrn-wm"),
     )
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=ROOT

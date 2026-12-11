@@ -33,8 +33,8 @@ install_payload() {
     install -Dm755 "$script" "$pkgdir/usr/bin/${script##*/}"
   done
 
-  install -Dm755 "$RYOKU_BUILD_DIR/ryoku-wm-hyprland" \
-    "$pkgdir/usr/bin/ryoku-wm-hyprland"
+  install -Dm755 "$RYOKU_BUILD_DIR/vyrn-wm-hyprland" \
+    "$pkgdir/usr/bin/vyrn-wm-hyprland"
   install -d "$pkgdir/usr/lib/qt6/qml/Ryoku/Wm/Hyprland"
   cp -a "$_repo/vyrn/wm/hyprland/qml/." \
     "$pkgdir/usr/lib/qt6/qml/Ryoku/Wm/Hyprland/"
@@ -45,7 +45,7 @@ build)
   stage_prebuilt && exit 0
   mkdir -p "$RYOKU_BUILD_DIR"
   cd "$_repo/vyrn/wm/hyprland"
-  go build -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-wm-hyprland" .
+  go build -mod=vendor -o "$RYOKU_BUILD_DIR/vyrn-wm-hyprland" .
   ;;
   install)
     pkgdir=${2:?install requires a destination root}
