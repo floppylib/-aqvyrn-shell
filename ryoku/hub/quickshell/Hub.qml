@@ -38,7 +38,7 @@ import "schema/UpdatesPage.js" as UpdatesSchema
 import "ReloadCoverModel.js" as ReloadCoverModel
 import Ryoku.FrameBars
 
-// Ryoku Settings, assembled. The rail owns navigation and global search; the
+// VYRN Hub, assembled. The rail owns navigation and global search; the
 // head, cells and tabs are drawn once by SchemaPage from a page's schema; the
 // pinned side is the feedback loop (live preview, the dirty-state plate, the
 // pending-write diff); the action bar is the one surface whose absence eats an
@@ -925,7 +925,7 @@ Rectangle {
             property string markText: "力"
             property string markImage: ""
             property bool markTint: true
-            property string name: "Ryoku"
+            property string name: "VYRN"
             property var reloadCover: ReloadCoverModel.empty()
         }
     }
@@ -1133,11 +1133,7 @@ Rectangle {
                         spacing: 1
                         anchors.verticalCenter: parent.verticalCenter
                         Text {
-                            text: I18n.tr(SysInfo.sysDistro.toLowerCase().indexOf("cachyos") >= 0
-                                ? "RYOKU CACHYOS"
-                                : (SysInfo.sysPackageManager === "xbps"
-                                    ? "RYOKU VOID"
-                                    : (SysInfo.sysPackageManager === "dnf" ? "RYOKU FEDORA" : "RYOKU ARCH"))); color: Tokens.ink; font.family: Tokens.ui
+                            text: SysInfo.sysDistro.toUpperCase(); color: Tokens.ink; font.family: Tokens.ui
                             font.pixelSize: 14; font.weight: Font.Medium; font.letterSpacing: 2.4
                         }
                         Text {

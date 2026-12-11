@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Ryoku Hub
-GenericName=Ryoku Settings
-Comment=Configure the Ryoku desktop: appearance, bar, inputs, keybinds and more
+Name=VYRN Hub
+GenericName=Settings
+Comment=Configure the VYRN desktop: appearance, bar, inputs, keybinds and more
 Exec=ryoku-shell hub open
 Terminal=false
-Icon=ryoku-hub
+Icon=preferences-desktop
 Categories=Settings;DesktopSettings;
-Keywords=hub;settings;preferences;ryoku;configure;appearance;keybinds;bar;input;
+Keywords=hub;settings;preferences;vyrn;configure;appearance;keybinds;bar;input;

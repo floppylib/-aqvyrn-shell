@@ -40,7 +40,7 @@ import stage.modules.common as StageIsland
 import stage as Stage
 
 /**
- * The single resident Ryoku shell instance.
+ * The single resident VYRN Shell instance.
  *
  * One ShellRoot for the whole desktop. It brings the shared service singletons
  * online, holds the per-monitor ShellState every surface binds its visibility
@@ -51,7 +51,7 @@ import stage as Stage
  * hides exactly this monitor's copy in-process, where the old shell spawned a
  * ryoku-shell client per press across separate surface processes.
  *
- * The ryoku-shell daemon launches this instance as `qs -c shell`, the live
+ * The shell IPC daemon launches this instance as `qs -c shell`, the live
  * desktop. Where the compositor offers a global-shortcuts protocol its binds
  * dispatch straight to the shortcuts registered here.
  *
@@ -350,7 +350,7 @@ ShellRoot {
 
             // The dock's right-click context menu: a full-screen overlay on the
             // monitor that owns the open menu (the thin dock strip cannot host it).
-            // The Ryoku design and docks installed from RyoStore share it.
+            // The built-in VYRN dock design and catalog designs share it.
             LazyLoader {
                 id: dockMenuLoader
                 property bool open: !root.gokkoRunning
@@ -698,7 +698,7 @@ ShellRoot {
     // spawn drive the identical transition. Names match the compositor binds.
     CustomShortcut {
         name: "barToggle"
-        description: I18n.tr("Toggle the Ryoku frame bar on the active monitor")
+        description: I18n.tr("Toggle the VYRN frame bar on the active monitor")
         onPressed: root.toggleSurface("barToggle")
     }
     CustomShortcut {
@@ -994,7 +994,7 @@ ShellRoot {
         }
     }
 
-    // Ryoku Settings edits the Stage file through the shell's canonical typed
+    // VYRN Hub edits the Stage file through the shell's canonical typed
     // service. The Hub never becomes a second writer for stage.json.
     IpcHandler {
         target: "stage-settings"
