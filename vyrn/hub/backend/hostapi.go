@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	hostapi "vyrn-host-api"
+	hostapi "github.com/floppylib/vyrn-host-api"
 )
 
 // runHost exposes the read-only VYRN Host API to Hub frontends and diagnostics.
