@@ -43,8 +43,8 @@ the current development branch as a clean, distribution-independent install.
 ## Architecture
 
 Read [AQVYRN Desktop Architecture](docs/aqvyrn-architecture.md) for the runtime
-model, component responsibilities, host-integration boundary, engineering
-rules, verification requirements, and development milestones.
+model and [VYRN Host API v1](docs/host-api-v1.md) for the versioned host
+capability contract and current compatibility boundary.
 
 ## Current development state
 
