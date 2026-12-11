@@ -108,12 +108,12 @@ def rename_paths(root: Path) -> int:
 
 def update_external_path_references() -> int:
     replacements = (
-        ("vyrn/shell/", "vyrn/shell/"),
-        ("vyrn/hub/", "vyrn/hub/"),
-        ("vyrn/ui/", "vyrn/ui/"),
-        ("vyrn/hyprland/", "vyrn/hyprland/"),
-        ("vyrn/niri/", "vyrn/niri/"),
-        ("vyrn/wm/", "vyrn/wm/"),
+        ("ryoku/shell/", "vyrn/shell/"),
+        ("ryoku/hub/", "vyrn/hub/"),
+        ("ryoku/ui/", "vyrn/ui/"),
+        ("ryoku/hyprland/", "vyrn/hyprland/"),
+        ("ryoku/niri/", "vyrn/niri/"),
+        ("ryoku/wm/", "vyrn/wm/"),
     )
     changed_count = 0
     tracked = subprocess.check_output(
@@ -132,9 +132,17 @@ def update_external_path_references() -> int:
             original = raw.decode("utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        changed = original
-        for old, new in replacements:
-            changed = changed.replace(old, new)
+        rewritten_lines = []
+        for line in original.splitlines(keepends=True):
+            if ("https://" in line or "http://" in line or
+                    "SPDX-License-Identifier" in line or
+                    "Copyright" in line or "copyright" in line):
+                rewritten_lines.append(line)
+                continue
+            for old, new in replacements:
+                line = line.replace(old, new)
+            rewritten_lines.append(line)
+        changed = "".join(rewritten_lines)
         if changed != original:
             path.write_text(changed, encoding="utf-8", newline="")
             changed_count += 1
@@ -242,8 +250,10 @@ The AQVYRN desktop is composed of three independent layers:
 - **VYRN Hub** — the graphical settings center for the shell and compositor.
 - **VYRN UI** — shared QML components, tokens and visual primitives.
 
-The initial compositor targets are Hyprland and Niri. An i3/X11 provider can
-be added later without changing the shell's shared UI contract.
+Hyprland is the first compositor development target. The Niri source
+integration is the next validation target; feature parity should not be claimed
+until it passes a real session smoke test. An i3/X11 provider can be considered
+later without changing the shell's shared UI contract.
 
 The desktop components live in the vyrn source tree. Configuration is stored
 under ~/.config/vyrn, with a one-time, non-destructive migration from the
