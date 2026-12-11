@@ -1,13 +1,13 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"strings"
 
+	hostapi "vyrn-host-api"
 	wm "vyrn-wm"
 )
 
@@ -197,16 +197,19 @@ func wmKnown(name string) bool {
 // pkgAvailable reports whether the host's configured repositories provide a
 // package, so an unavailable target is shown honestly instead of offering a
 // switch whose transaction would fail.
+var hostPackageCatalog = hostapi.DefaultCatalog()
+
 func pkgAvailable(pkg string) bool {
-	return exec.Command("vyrn-host", "pkg", "available", pkg).Run() == nil
+	available, err := hostPackageCatalog.PackageAvailable(context.Background(), pkg)
+	return err == nil && available
 }
 
 func pkgUnavailableReason(pkg string) string {
-	out, err := exec.Command("vyrn-host", "pkg", "why", pkg).Output()
+	reason, err := hostPackageCatalog.PackageUnavailableReason(context.Background(), pkg)
 	if err != nil {
 		return ""
 	}
-	return strings.TrimSpace(string(out))
+	return reason
 }
 
 // storeKeybindCount is the neutral keybind carry-over: the count `vyrn wm use`
