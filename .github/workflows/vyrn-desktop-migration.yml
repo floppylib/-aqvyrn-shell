@@ -23,6 +23,22 @@ jobs:
         with:
           ref: aqvyrn/branding-v1
           fetch-depth: 1
+          sparse-checkout: |
+            .github
+            tools/branding
+            ryoku/shell
+            ryoku/hub
+            ryoku/ui
+            ryoku/hyprland
+            ryoku/niri
+            ryoku/wm
+            bin
+            docs
+            release
+            tests
+            fedora/packages/rpm
+            nix/packages
+          sparse-checkout-cone-mode: true
 
       - name: Validate migration script
         run: python3 -m py_compile tools/branding/migrate-desktop.py
