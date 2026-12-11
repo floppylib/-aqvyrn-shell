@@ -92,6 +92,7 @@ def check_go_modules() -> None:
         "vyrn/shell/ipc/go.mod": "vyrn-shell",
         "vyrn/hub/backend/go.mod": "vyrn-hub",
         "vyrn/wm/go.mod": "vyrn-wm",
+        "vyrn/host/go.mod": "github.com/floppylib/vyrn-host-api",
     }
     for rel, module in modules.items():
         path = ROOT / rel
@@ -101,6 +102,32 @@ def check_go_modules() -> None:
                     f"{rel} does not declare module {module}")
 
     hub_mod = read(ROOT / "vyrn/hub/backend/go.mod")
+    host_replace = re.search(
+        r"(?m)^replace\s+github\.com/floppylib/vyrn-host-api\s*=>\s*(\S+)\s*$",
+        hub_mod,
+    )
+    require(host_replace is not None, "Hub's local VYRN Host API replacement is missing")
+    if host_replace:
+        target = (ROOT / "vyrn/hub/backend" / host_replace.group(1)).resolve()
+        require(target.is_dir(), "Hub's local VYRN Host API replacement does not resolve: " + str(target))
+
+    host_sources = ROOT / "vyrn/host"
+    host_vendor = ROOT / "vyrn/hub/backend/vendor/github.com/floppylib/vyrn-host-api"
+    for name in ("capabilities.go", "detect.go", "lookpath.go", "catalog.go"):
+        source = host_sources / name
+        vendored = host_vendor / name
+        require(source.is_file(), "missing VYRN Host API source: " + name)
+        require(vendored.is_file(), "missing vendored VYRN Host API file: " + name)
+        if source.is_file() and vendored.is_file():
+            require(read(source) == read(vendored),
+                    "vendored VYRN Host API is stale: " + name)
+    modules_manifest = ROOT / "vyrn/hub/backend/vendor/modules.txt"
+    require(
+        modules_manifest.is_file()
+        and "github.com/floppylib/vyrn-host-api" in read(modules_manifest),
+        "Hub vendor manifest does not reference VYRN Host API",
+    )
+
     store_replace = re.search(r"(?m)^replace\s+ryostore\s*=>\s*(\S+)\s*$", hub_mod)
     require(store_replace is not None, "Hub's local RyoStore replacement is missing")
     if store_replace:
