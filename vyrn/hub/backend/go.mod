@@ -11,8 +11,12 @@ require (
 	ryostore v0.0.0
 )
 
-require golang.org/x/sys v0.27.0
+require (
+	golang.org/x/sys v0.27.0
+	vyrn-host-api v0.0.0
+)
 
 replace ryostore => ../../apps/ryostore/backend
+replace vyrn-host-api => ../../host
 
 replace vyrn-wm => ../../wm
