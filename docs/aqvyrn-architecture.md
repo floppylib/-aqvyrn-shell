@@ -47,22 +47,20 @@ and runtime paths still expect host-side commands and services from the larger
 source tree. A temporary command bridge preserves compatibility with existing
 host installations.
 
-The next implementation milestone is to define and implement a narrow host
-capability interface. It should expose only operations the desktop genuinely
-needs, such as:
+The first VYRN Host API slice is now implemented in `vyrn/host/`. It provides
+a versioned, read-only capability report for host identity, session type,
+compositor, service manager, package managers, and optional desktop features.
+The Hub exposes it through `vyrn-hub host capabilities`.
 
-- session and service supervision;
-- package-manager identification and optional package actions;
-- compositor capability discovery;
-- display, power, and device capabilities where available;
-- safe reporting of unavailable capabilities.
+The compositor chooser also uses a typed package-catalog interface. Its
+transitional adapter still delegates two read-only lookups to the existing
+`vyrn-host` command with validated package names and fixed argument lists.
+Session/service mutation, package installation, and other privileged actions
+remain on the compatibility path and are not part of Host API v1.
 
-The interface must not let QML construct arbitrary privileged commands. Each
-operation should have a typed request, a bounded argument set, explicit
-capability checks, and a clear error response.
-
-Do not remove the compatibility bridge or configuration migration until a
-native replacement exists and an upgrade path has been tested.
+See [VYRN Host API v1](host-api-v1.md) for the data contract and security rules.
+Do not remove the compatibility bridge until native replacements and an
+upgrade path have been implemented and tested.
 
 ## 4. Configuration and state
 
@@ -105,10 +103,10 @@ Before calling a build usable, add and pass:
 
 ## 7. Milestones
 
-1. **Runtime audit:** inventory every external executable, service, D-Bus
-   interface, config path, and privileged action used by Shell and Hub.
-2. **Host API:** define a versioned capability contract and a native host
-   service; keep compatibility adapters while migrating callers.
+1. **Runtime audit:** continue inventorying direct system commands and privileged
+   actions; the first capability and package-query paths are now mapped.
+2. **Host API:** extend the versioned read-only contract, then add typed service
+   and package operations with authorization and native implementations.
 3. **Compositor validation:** stabilize Hyprland first, then bring Niri to
    documented feature parity.
 4. **Packaging:** produce desktop-only packages for explicitly tested host
