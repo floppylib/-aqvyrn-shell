@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	hostapi "vyrn-host-api"
+	hostapi "github.com/floppylib/vyrn-host-api"
 	wm "vyrn-wm"
 )
 
