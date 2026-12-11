@@ -54,6 +54,11 @@ jobs:
       - name: Migrate first-party vendored dependencies
         run: python3 tools/branding/migrate-desktop-dependencies.py
 
+      - name: Validate VYRN desktop namespace
+        run: |
+          python3 -m py_compile tools/branding/verify-desktop.py
+          python3 tools/branding/verify-desktop.py
+
       - name: Commit the complete desktop namespace migration
         run: |
           if [ -z "$(git status --porcelain)" ]; then
