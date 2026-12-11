@@ -196,18 +196,18 @@ level, with an exclusive zone of `-1` so it spans the bar and the dock.
 
 ## Files
 
-- `ryoku/shell/quickshell/shell/modules/gamebar/` the surface, strip, cards,
+- `vyrn/shell/quickshell/shell/modules/gamebar/` the surface, strip, cards,
   look tokens, Discord bridge and companion, and their layout tests.
-- `ryoku/shell/quickshell/shell/services/GameBarStore.qml` persisted state,
+- `vyrn/shell/quickshell/shell/services/GameBarStore.qml` persisted state,
   card order, pins, positions and sizes.
-- `ryoku/shell/quickshell/shell/services/DiscordVoice.qml` the bridge process,
+- `vyrn/shell/quickshell/shell/services/DiscordVoice.qml` the bridge process,
   participant model, reconnect and installer control.
-- `ryoku/shell/quickshell/shell/services/Config.qml` the `gamebar` defaults and
+- `vyrn/shell/quickshell/shell/services/Config.qml` the `gamebar` defaults and
   `setGameBar`, which patches one key through the settings daemon.
-- `ryoku/hub/quickshell/pages/GameBarPage.qml` and
-  `ryoku/hub/quickshell/schema/GameBarPage.js` the Hub page and its rows.
-- `ryoku/wm/binds.go` and each compositor's bind table the `shell.gamebar`
-  shortcut; `ryoku/shell/quickshell/shell/shell.qml` maps it to the surface.
+- `vyrn/hub/quickshell/pages/GameBarPage.qml` and
+  `vyrn/hub/quickshell/schema/GameBarPage.js` the Hub page and its rows.
+- `vyrn/wm/binds.go` and each compositor's bind table the `shell.gamebar`
+  shortcut; `vyrn/shell/quickshell/shell/shell.qml` maps it to the surface.
 - `~/.local/state/ryoku/gamebar.json` the open flag, pinned set, card set,
   positions, sizes and remembered resource tab.
 - `~/.local/share/ryoku/discord-voice/` the companion source build.

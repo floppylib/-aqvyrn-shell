@@ -5,7 +5,7 @@ file next to the one you are editing.
 
 ## Hyprland is Lua
 
-`ryoku/hyprland/` is authored in Lua, never as a raw `hyprland.conf`.
+`vyrn/hyprland/` is authored in Lua, never as a raw `hyprland.conf`.
 
 - `hyprland.lua` is the entry point and `require`s each module by name.
 - `modules/` holds one concern per file: keybinds in `binds.lua`, motion in
@@ -18,12 +18,12 @@ file next to the one you are editing.
 
 ## QML is one component per file
 
-`ryoku/shell/quickshell/` is the UI. Each surface (`pill`, `launcher`, `ryoshot`)
+`vyrn/shell/quickshell/` is the UI. Each surface (`pill`, `launcher`, `ryoshot`)
 is its own directory, and each component is a single
 `.qml` file. Compose components; do not merge unrelated UI into one file.
 
 View and logic stay apart: QML renders and animates, `ryoku-shell` (Go, in
-`ryoku/shell/ipc/`) decides. The UI asks the daemon over its socket; it does not
+`vyrn/shell/ipc/`) decides. The UI asks the daemon over its socket; it does not
 embed policy.
 
 ## Launching a process goes through Spawn

@@ -3,15 +3,15 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$here/../.."
-src="$repo/ryoku/shell/quickshell/shell"
+src="$repo/vyrn/shell/quickshell/shell"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/shell/modules" "$work/cfg/ryoku" \
     "$work/home" "$work/xdg"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-ln -s "$repo/ryoku/shell/quickshell/inir" "$work/inir"
-ln -s "$repo/ryoku/shell/quickshell/stage" "$work/stage"
+ln -s "$repo/vyrn/shell/quickshell/inir" "$work/inir"
+ln -s "$repo/vyrn/shell/quickshell/stage" "$work/stage"
 for child in "$src"/*; do
     name="$(basename "$child")"
     [[ "$name" == modules ]] && continue

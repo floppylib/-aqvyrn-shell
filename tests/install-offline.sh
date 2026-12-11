@@ -269,7 +269,7 @@ for variant in plain cachyos; do
 
   target="$tmp/zsh-$variant"
   mkdir -p "$target/usr/share/ryoku/zsh" "$target/home/ryoku"
-  cp "$root/ryoku/hub/backend/zshrc" "$target/usr/share/ryoku/zsh/zshrc"
+  cp "$root/vyrn/hub/backend/zshrc" "$target/usr/share/ryoku/zsh/zshrc"
   ROOT="$root" TARGET="$target" bash -c '
     # shellcheck source=/dev/null
     source "$ROOT/installation/backend/lib/common.sh"
@@ -281,7 +281,7 @@ for variant in plain cachyos; do
     RYOKU_ACCOUNT_NAMES=(ryoku)
     ryoku_seed_login_shell_config
   ' || fail "$variant zsh seed failed against the fake target"
-  cmp "$root/ryoku/hub/backend/zshrc" "$target/home/ryoku/.zshrc" \
+  cmp "$root/vyrn/hub/backend/zshrc" "$target/home/ryoku/.zshrc" \
     || fail "$variant zsh seed did not copy the packaged template"
 
   printf 'custom zsh config\n' >"$target/home/ryoku/.zshrc"

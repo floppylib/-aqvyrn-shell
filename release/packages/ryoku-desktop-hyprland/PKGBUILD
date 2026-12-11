@@ -2,7 +2,7 @@
 #
 # ryoku-desktop-hyprland: the Hyprland compositor variant of the Ryoku desktop.
 # Carries Hyprland, its plugins, its portal and satellites, the Hyprland config
-# tree, and the ryoku-wm-hyprland provider binary (ryoku/wm/hyprland). It provides
+# tree, and the ryoku-wm-hyprland provider binary (vyrn/wm/hyprland). It provides
 # the ryoku-desktop-compositor virtual, so an installed ryoku-desktop pulls it on
 # the next -Syu with no user action and `ryoku rollback` stays pure metadata.
 # Its sibling may be installed beside it: keeping both makes a switch back

@@ -6,7 +6,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-mon="$here/../ryoku/hyprland/scripts/ryoku-monitor"
+mon="$here/../vyrn/hyprland/scripts/ryoku-monitor"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 # Never read the clamshell state of the machine that runs the test.

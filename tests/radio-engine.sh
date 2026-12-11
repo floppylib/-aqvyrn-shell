@@ -7,7 +7,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-radio="$here/../ryoku/shell/scripts/ryoku-cmd-radio"
+radio="$here/../vyrn/shell/scripts/ryoku-cmd-radio"
 
 command -v jq >/dev/null 2>&1 || { echo "SKIP: jq required" >&2; exit 0; }
 
@@ -185,10 +185,10 @@ mv "$work/bin/mpv.off" "$work/bin/mpv"
 # ---- one title prefix across the stack ----------------------------------------
 # the engine's forced title, the launcher's matcher and the media service's copy
 # must agree, or the broadcast dress silently falls off a surface.
-eng="$here/../ryoku/shell/scripts/ryoku-cmd-radio"
+eng="$here/../vyrn/shell/scripts/ryoku-cmd-radio"
 if grep -q 'force-media-title="LIVE · ' "$eng" \
-  && grep -q 'TITLE_PREFIX = "LIVE · "' "$here/../ryoku/shell/quickshell/shell/modules/launcher/shared/lib/radio.js" \
-  && grep -q '"LIVE · "' "$here/../ryoku/shell/quickshell/shell/services/Media.qml"; then
+  && grep -q 'TITLE_PREFIX = "LIVE · "' "$here/../vyrn/shell/quickshell/shell/modules/launcher/shared/lib/radio.js" \
+  && grep -q '"LIVE · "' "$here/../vyrn/shell/quickshell/shell/services/Media.qml"; then
   ok "LIVE title prefix agrees across engine, launcher, media"
 else
   bad "LIVE title prefix agrees across engine, launcher, media" "grep the three files for 'LIVE · '"

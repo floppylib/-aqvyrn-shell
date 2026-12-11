@@ -6,12 +6,12 @@ The loop, the gates, and how to add things without breaking the rules.
 
 Edit the repo, deploy, test on the running system.
 
-- **Shell (QML + daemon):** `ryoku/shell/dev-run.sh` builds `ryoku-shell` and
-  runs it from the checkout (`qs -p`, hot-reload). `ryoku/hyprland/dev-binds.sh on` binds the
+- **Shell (QML + daemon):** `vyrn/shell/dev-run.sh` builds `ryoku-shell` and
+  runs it from the checkout (`qs -p`, hot-reload). `vyrn/hyprland/dev-binds.sh on` binds the
   shell keys for the session; `dev-stop.sh` stops it. Your own `~/.config` is not
   touched.
 - **Configs:** `ryoku deploy` builds the binaries and lays the repo into
-  `~/.config` from a checkout (it runs `ryoku/shell/deploy.sh`); on an installed
+  `~/.config` from a checkout (it runs `vyrn/shell/deploy.sh`); on an installed
   system `ryoku materialize` copies the base config in. Never edit `~/.config`
   and copy back.
 - **Shaders:** a `.frag` needs `qsb --qt6 -o <name>.frag.qsb <name>.frag` beside
@@ -63,18 +63,18 @@ After displayed copy changes, regenerate translations by dispatching the
 - **A package:** the right set in `system/packages/` (`base` for everyone,
   `dev` for toolchains, `hardware` per profile, `aur` for the AUR). Prefer the
   official repos over the AUR when both have it.
-- **A keybind:** `ryoku/hyprland/modules/binds.lua`.
-- **A Hyprland concern:** a new module under `ryoku/hyprland/modules/` plus one
+- **A keybind:** `vyrn/hyprland/modules/binds.lua`.
+- **A Hyprland concern:** a new module under `vyrn/hyprland/modules/` plus one
   `require` in `hyprland.lua`. Do not grow an unrelated module.
-- **A shell surface:** a new component under `ryoku/shell/quickshell/`, with any
-  state wired through `ryoku-shell` (`ryoku/shell/ipc/`).
+- **A shell surface:** a new component under `vyrn/shell/quickshell/`, with any
+  state wired through `ryoku-shell` (`vyrn/shell/ipc/`).
 - **A QML plugin (C++):** build it against the installed Qt and rebuild it on
   every Qt update. Qt's private API carries no cross-version promise, so a stale
   module (or a stale `quickshell` from the AUR) fails to load and takes the whole
   surface down to a black screen. `deploy.sh` stamps `Ryoku.Blobs` with the Qt it
   built against and rebuilds when that changes; `ryoku doctor` reports a renderer
   or module that cannot load.
-- **A deploy build step:** wrap the work in `ryoku/shell/deploy.sh` with
+- **A deploy build step:** wrap the work in `vyrn/shell/deploy.sh` with
   `piece <key> <label>` and `piece_end`; send Go builds through `build_go`.
   Add the label to the `pieceLabels` map in
   `ryoku/cli/internal/updater/pieces.go` so it can be translated.

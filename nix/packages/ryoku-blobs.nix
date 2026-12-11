@@ -6,7 +6,7 @@ pkgs.stdenv.mkDerivation {
 
   dontWrapQtApps = true;
 
-  src = src + "/ryoku/shell/plugin";
+  src = src + "/vyrn/shell/plugin";
 
   nativeBuildInputs = [
     pkgs.cmake

@@ -9,7 +9,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/Ryoku" "$work/bin" "$work/run"
 chmod 700 "$work/run"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-cp -a "$repo/ryoku/hub/quickshell" "$work/hub"
+cp -a "$repo/vyrn/hub/quickshell" "$work/hub"
 cp "$here/hub-pages-probe.qml" "$work/hub/probe.qml"
 
 # The Hub asks its backends for settings and remembers the last section; stub

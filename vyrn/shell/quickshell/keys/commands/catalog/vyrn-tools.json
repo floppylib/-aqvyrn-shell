@@ -1,0 +1,3582 @@
+{
+  "schema": 1,
+  "library": "vyrn",
+  "commands": [
+    {
+      "id": "vyrn.vyrn-kit.open",
+      "group": "vyrn-shell",
+      "title": "Open Kit",
+      "command": "vyrn-kit",
+      "description": "Opens Kit, optionally on a specific tab and rail section.",
+      "tool": "vyrn-kit",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-kit.phone",
+      "group": "vyrn-phone",
+      "title": "Open phone tools",
+      "command": "vyrn-kit phone",
+      "description": "Opens Kit directly on phone pairing, sharing, calls, and screen tools.",
+      "tool": "vyrn-kit",
+      "level": "basic",
+      "featured": true,
+      "tags": ["kde connect", "scrcpy", "mirror"]
+    },
+    {
+      "id": "vyrn.vyrn-kit.commands",
+      "group": "vyrn-shell",
+      "title": "Open command reference",
+      "command": "vyrn-kit commands",
+      "description": "Opens Kit directly on the searchable command reference.",
+      "tool": "vyrn-kit",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-app.open",
+      "group": "vyrn-apps",
+      "title": "Open a preferred app",
+      "command": "vyrn-app <role>",
+      "description": "Opens the app chosen for that role in VYRN Hub, or the shipped default.",
+      "tool": "vyrn-app",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-app.run-in-terminal",
+      "group": "vyrn-apps",
+      "title": "Run a terminal program",
+      "command": "vyrn-app terminal -- <program> <arguments>",
+      "description": "Opens the chosen terminal and runs the program inside it.",
+      "tool": "vyrn-app",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-bluetooth-link.connect",
+      "group": "vyrn-network",
+      "title": "Pair a Bluetooth device",
+      "command": "vyrn-bluetooth-link <address>",
+      "description": "Pairs, trusts, and connects the Bluetooth address. A stale bond may be replaced if connection fails.",
+      "tool": "vyrn-bluetooth-link",
+      "level": "advanced",
+      "tags": ["pair", "trust"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-brightness.adjust",
+      "group": "vyrn-power",
+      "title": "Adjust screen brightness",
+      "command": "vyrn-cmd-brightness <change>",
+      "description": "Raises or lowers the internal panel and supported external displays by a percentage.",
+      "tool": "vyrn-cmd-brightness",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.status",
+      "group": "vyrn-power",
+      "title": "Check keep-awake mode",
+      "command": "vyrn-cmd-caffeine status",
+      "description": "Reports success when VYRN is currently preventing idle sleep.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.start",
+      "group": "vyrn-power",
+      "title": "Keep the computer awake",
+      "command": "vyrn-cmd-caffeine start",
+      "description": "Keeps the desktop awake and remembers the choice across shell restarts.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.stop",
+      "group": "vyrn-power",
+      "title": "Allow automatic sleep",
+      "command": "vyrn-cmd-caffeine stop",
+      "description": "Clears the saved keep-awake request and releases its idle block.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.restore",
+      "group": "vyrn-power",
+      "title": "Restore keep-awake mode",
+      "command": "vyrn-cmd-caffeine restore",
+      "description": "Recreates the idle block only when keep-awake mode was previously saved.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.hold",
+      "group": "vyrn-power",
+      "title": "Hold sleep temporarily",
+      "command": "vyrn-cmd-caffeine hold",
+      "description": "Blocks idle sleep without changing the saved keep-awake preference.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.release",
+      "group": "vyrn-power",
+      "title": "Release temporary wake hold",
+      "command": "vyrn-cmd-caffeine release",
+      "description": "Drops a temporary hold while preserving any saved keep-awake request.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-caffeine.toggle",
+      "group": "vyrn-power",
+      "title": "Toggle keep-awake mode",
+      "command": "vyrn-cmd-caffeine toggle",
+      "description": "Switches persistent keep-awake mode on or off.",
+      "tool": "vyrn-cmd-caffeine",
+      "level": "basic",
+      "featured": true,
+      "tags": ["sleep", "idle"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-calc.calculate",
+      "group": "vyrn-capture",
+      "title": "Calculate an expression",
+      "command": "vyrn-cmd-calc <expression>",
+      "description": "Evaluates arithmetic, functions, percentages, units, or currencies when the full calculator is installed.",
+      "tool": "vyrn-cmd-calc",
+      "level": "basic",
+      "tags": ["math", "calculator"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-color-picker.pick",
+      "group": "vyrn-capture",
+      "title": "Pick a screen colour",
+      "command": "vyrn-cmd-color-picker",
+      "description": "Lets you click a screen colour and copies its value. Repeat mode continues until cancelled.",
+      "tool": "vyrn-cmd-color-picker",
+      "level": "basic",
+      "featured": true,
+      "requires": "hyprpicker",
+      "tags": ["hex", "clipboard"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-folders.tint",
+      "group": "vyrn-look",
+      "title": "Tint folder icons",
+      "command": "vyrn-cmd-folders",
+      "description": "Builds a small folder-icon theme from the given colour or the current wallpaper palette.",
+      "tool": "vyrn-cmd-folders",
+      "level": "advanced",
+      "requires": "papirus-icon-theme"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.status",
+      "group": "vyrn-power",
+      "title": "Check game mode",
+      "command": "vyrn-cmd-game-mode status",
+      "description": "Reports success when VYRN game mode is active.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.start",
+      "group": "vyrn-power",
+      "title": "Start game mode",
+      "command": "vyrn-cmd-game-mode start",
+      "description": "Applies the desktop and system latency settings used while playing games.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.on",
+      "group": "vyrn-power",
+      "title": "Turn game mode on",
+      "command": "vyrn-cmd-game-mode on",
+      "description": "Alias for starting VYRN game mode.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.stop",
+      "group": "vyrn-power",
+      "title": "Stop game mode",
+      "command": "vyrn-cmd-game-mode stop",
+      "description": "Restores the desktop and system values saved before game mode started.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.off",
+      "group": "vyrn-power",
+      "title": "Turn game mode off",
+      "command": "vyrn-cmd-game-mode off",
+      "description": "Alias for stopping VYRN game mode.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-cmd-game-mode.toggle",
+      "group": "vyrn-power",
+      "title": "Toggle game mode",
+      "command": "vyrn-cmd-game-mode toggle",
+      "description": "Starts game mode when off, or restores the prior state when on.",
+      "tool": "vyrn-cmd-game-mode",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-cmd-google-lens.search",
+      "group": "vyrn-capture",
+      "title": "Search an image",
+      "command": "vyrn-cmd-google-lens",
+      "description": "Captures a region or uses an image file, uploads it for visual search, and opens the result.",
+      "tool": "vyrn-cmd-google-lens",
+      "level": "basic",
+      "tags": ["lens", "reverse image"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.status",
+      "group": "vyrn-look",
+      "title": "Check night light",
+      "command": "vyrn-cmd-nightlight status",
+      "description": "Prints whether night light is on and its saved colour temperature.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.on",
+      "group": "vyrn-look",
+      "title": "Warm the display",
+      "command": "vyrn-cmd-nightlight on",
+      "description": "Turns night light on at the saved or requested colour temperature.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.off",
+      "group": "vyrn-look",
+      "title": "Turn night light off",
+      "command": "vyrn-cmd-nightlight off",
+      "description": "Returns the display to its normal colour temperature.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.toggle",
+      "group": "vyrn-look",
+      "title": "Toggle night light",
+      "command": "vyrn-cmd-nightlight toggle",
+      "description": "Switches the display between normal and the saved warm colour temperature.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "basic",
+      "featured": true,
+      "tags": ["warm", "temperature"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.restore",
+      "group": "vyrn-look",
+      "title": "Restore night light",
+      "command": "vyrn-cmd-nightlight restore",
+      "description": "Reapplies night light after login only when it was previously enabled.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.temperature",
+      "group": "vyrn-look",
+      "title": "Toggle a warm temperature",
+      "command": "vyrn-cmd-nightlight <temperature>",
+      "description": "Turns night light on at the requested temperature, or off when it is already active.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-ocr.read",
+      "group": "vyrn-capture",
+      "title": "Copy text from an image",
+      "command": "vyrn-cmd-ocr",
+      "description": "Reads text from a captured region or image file and copies it to the clipboard.",
+      "tool": "vyrn-cmd-ocr",
+      "level": "basic",
+      "requires": "tesseract",
+      "tags": ["text", "clipboard"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-qr-scan.scan",
+      "group": "vyrn-capture",
+      "title": "Scan a QR code",
+      "command": "vyrn-cmd-qr-scan",
+      "description": "Reads a QR code from a captured region or image, copies the result, and opens web links.",
+      "tool": "vyrn-cmd-qr-scan",
+      "level": "basic",
+      "requires": "zbar",
+      "tags": ["barcode", "clipboard"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.stations",
+      "group": "vyrn-audio",
+      "title": "List radio stations",
+      "command": "vyrn-cmd-radio stations",
+      "description": "Prints the built-in radio station catalogue as JSON rows.",
+      "tool": "vyrn-cmd-radio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.status",
+      "group": "vyrn-audio",
+      "title": "Check internet radio",
+      "command": "vyrn-cmd-radio status",
+      "description": "Prints the current station and playback state as JSON.",
+      "tool": "vyrn-cmd-radio",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.start",
+      "group": "vyrn-audio",
+      "title": "Play internet radio",
+      "command": "vyrn-cmd-radio start",
+      "description": "Starts the requested station, replacing any station already playing.",
+      "tool": "vyrn-cmd-radio",
+      "level": "basic",
+      "requires": "mpv"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.stop",
+      "group": "vyrn-audio",
+      "title": "Stop internet radio",
+      "command": "vyrn-cmd-radio stop",
+      "description": "Stops the station. Aside mode remembers it for a later resume.",
+      "tool": "vyrn-cmd-radio",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.resume",
+      "group": "vyrn-audio",
+      "title": "Resume internet radio",
+      "command": "vyrn-cmd-radio resume",
+      "description": "Restarts the station most recently stopped with aside mode.",
+      "tool": "vyrn-cmd-radio",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.toggle",
+      "group": "vyrn-audio",
+      "title": "Toggle internet radio",
+      "command": "vyrn-cmd-radio toggle",
+      "description": "Stops the current station or starts the requested one.",
+      "tool": "vyrn-cmd-radio",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.toggle",
+      "group": "vyrn-capture",
+      "title": "Toggle screen recording",
+      "command": "vyrn-cmd-record",
+      "description": "Starts a full-screen recording when idle, or finalizes the current recording.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.start",
+      "group": "vyrn-capture",
+      "title": "Start a screen recording",
+      "command": "vyrn-cmd-record start",
+      "description": "Records the full display, a region, or one monitor with optional audio. Discord mode also creates a smaller copy.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic",
+      "featured": true,
+      "requires": "gpu-screen-recorder",
+      "tags": ["video", "screen"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.stop",
+      "group": "vyrn-capture",
+      "title": "Finish a screen recording",
+      "command": "vyrn-cmd-record stop",
+      "description": "Stops the recorder cleanly and prints the saved video path.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.pause",
+      "group": "vyrn-capture",
+      "title": "Pause screen recording",
+      "command": "vyrn-cmd-record pause",
+      "description": "Pauses the current recording without finalizing its file.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.resume",
+      "group": "vyrn-capture",
+      "title": "Resume screen recording",
+      "command": "vyrn-cmd-record resume",
+      "description": "Continues a paused recording.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.status",
+      "group": "vyrn-capture",
+      "title": "Check recording state",
+      "command": "vyrn-cmd-record status",
+      "description": "Prints whether the screen recorder is recording or idle.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.info",
+      "group": "vyrn-capture",
+      "title": "Inspect recorder support",
+      "command": "vyrn-cmd-record info",
+      "description": "Prints the selected capture backend, encoder, quality, and frame settings as JSON.",
+      "tool": "vyrn-cmd-record",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-songrec.recognize",
+      "group": "vyrn-audio",
+      "title": "Recognize playing music",
+      "command": "vyrn-cmd-songrec",
+      "description": "Listens to current audio, identifies the song, and copies the result.",
+      "tool": "vyrn-cmd-songrec",
+      "level": "basic",
+      "requires": "songrec",
+      "tags": ["shazam", "music"]
+    },
+    {
+      "id": "vyrn.vyrn-eq.get",
+      "group": "vyrn-audio",
+      "title": "Show equalizer state",
+      "command": "vyrn-eq get",
+      "description": "Prints the saved bands, preset, output target, and running state as JSON.",
+      "tool": "vyrn-eq",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-eq.set-band",
+      "group": "vyrn-audio",
+      "title": "Adjust an equalizer band",
+      "command": "vyrn-eq set-band <1-10> <-12..12>",
+      "description": "Sets one band in whole decibels and enables the custom equalizer curve.",
+      "tool": "vyrn-eq",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-eq.preset",
+      "group": "vyrn-audio",
+      "title": "Choose an equalizer preset",
+      "command": "vyrn-eq preset <preset>",
+      "description": "Applies the named ten-band curve. Flat bypasses the equalizer.",
+      "tool": "vyrn-eq",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-eq.on",
+      "group": "vyrn-audio",
+      "title": "Turn the equalizer on",
+      "command": "vyrn-eq on",
+      "description": "Enables the saved equalizer curve on the current default output.",
+      "tool": "vyrn-eq",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-eq.off",
+      "group": "vyrn-audio",
+      "title": "Turn the equalizer off",
+      "command": "vyrn-eq off",
+      "description": "Removes the equalizer filter while preserving its saved curve.",
+      "tool": "vyrn-eq",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-eq.apply",
+      "group": "vyrn-audio",
+      "title": "Reapply the equalizer",
+      "command": "vyrn-eq apply",
+      "description": "Rebuilds the audio filter from the saved equalizer state.",
+      "tool": "vyrn-eq",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-eq.retarget",
+      "group": "vyrn-audio",
+      "title": "Move EQ to current output",
+      "command": "vyrn-eq retarget",
+      "description": "Moves an active equalizer to the current default audio output.",
+      "tool": "vyrn-eq",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-sysinfo.show",
+      "group": "vyrn-repair",
+      "title": "Read desktop system info",
+      "command": "vyrn-sysinfo",
+      "description": "Prints the compact machine dossier consumed by VYRN's system card.",
+      "tool": "vyrn-sysinfo",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.check",
+      "group": "vyrn-look",
+      "title": "Check image editing support",
+      "command": "ryostage check",
+      "description": "Reports whether the Stage image engine and its models are ready.",
+      "tool": "ryostage",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryostage.models",
+      "group": "vyrn-look",
+      "title": "List image models",
+      "command": "ryostage models",
+      "description": "Lists the supported cutout and inpainting models and their install state.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.cut",
+      "group": "vyrn-look",
+      "title": "Cut out an image subject",
+      "command": "ryostage cut <input> <output.png>",
+      "description": "Removes an image background with the selected local model and writes a PNG.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.inpaint",
+      "group": "vyrn-look",
+      "title": "Fill a masked image area",
+      "command": "ryostage inpaint <image> <mask> <output.png>",
+      "description": "Uses the local image engine to reconstruct the masked area into a new PNG.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.install",
+      "group": "vyrn-look",
+      "title": "Install image models",
+      "command": "ryostage install",
+      "description": "Downloads and prepares the selected Stage models, or the default model set.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.remove",
+      "group": "vyrn-look",
+      "title": "Remove an image model",
+      "command": "ryostage remove <model>",
+      "description": "Deletes the selected local Stage model. It must be downloaded again before reuse.",
+      "tool": "ryostage",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.localsend.sh.discover",
+      "group": "vyrn-network",
+      "title": "Find nearby LocalSend devices",
+      "command": "localsend.sh discover",
+      "description": "Searches the local network and prints compatible receiving devices as JSON.",
+      "tool": "localsend.sh",
+      "level": "advanced",
+      "requires": "localsend"
+    },
+    {
+      "id": "vyrn.localsend.sh.send",
+      "group": "vyrn-network",
+      "title": "Send a file nearby",
+      "command": "localsend.sh send <file> <ip-address>",
+      "description": "Transfers one file directly to a LocalSend device on the local network.",
+      "tool": "localsend.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.localsend.sh.send-all",
+      "group": "vyrn-network",
+      "title": "Send a folder nearby",
+      "command": "localsend.sh send-all <directory> <ip-address>",
+      "description": "Transfers every supported file in a directory to a LocalSend device.",
+      "tool": "localsend.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.localsend.sh.receive",
+      "group": "vyrn-network",
+      "title": "Receive nearby files",
+      "command": "localsend.sh receive",
+      "description": "Advertises this computer on the local network and receives LocalSend transfers.",
+      "tool": "localsend.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-cobalt-server.sh.status",
+      "group": "vyrn-apps",
+      "title": "Check the Cobalt helper",
+      "command": "stash-cobalt-server.sh status",
+      "description": "Prints Docker access and the local Cobalt download service state.",
+      "tool": "stash-cobalt-server.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-cobalt-server.sh.up",
+      "group": "vyrn-apps",
+      "title": "Start the Cobalt helper",
+      "command": "stash-cobalt-server.sh up",
+      "description": "Provisions or starts VYRN's local Cobalt download container. It may request administrator access.",
+      "tool": "stash-cobalt-server.sh",
+      "level": "advanced",
+      "privileged": true,
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.stash-cobalt-server.sh.down",
+      "group": "vyrn-apps",
+      "title": "Stop the Cobalt helper",
+      "command": "stash-cobalt-server.sh down",
+      "description": "Stops VYRN's local Cobalt container without removing its image or data.",
+      "tool": "stash-cobalt-server.sh",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.stash-cobalt.sh.download",
+      "group": "vyrn-apps",
+      "title": "Download media to Stash",
+      "command": "stash-cobalt.sh download <url>",
+      "description": "Downloads media through the configured Cobalt service or local fallback into the Stash folder.",
+      "tool": "stash-cobalt.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-cobalt.sh.remux",
+      "group": "vyrn-apps",
+      "title": "Repair a stashed video",
+      "command": "stash-cobalt.sh remux <file>",
+      "description": "Repackages a downloaded video into a playback-friendly MP4 without replacing the source first.",
+      "tool": "stash-cobalt.sh",
+      "level": "advanced",
+      "requires": "ffmpeg"
+    },
+    {
+      "id": "vyrn.stash-cobalt.sh.sites",
+      "group": "vyrn-apps",
+      "title": "List supported media sites",
+      "command": "stash-cobalt.sh sites",
+      "description": "Prints the sites supported by the configured Stash download engine.",
+      "tool": "stash-cobalt.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-compress.sh.compress",
+      "group": "vyrn-apps",
+      "title": "Compress stashed media",
+      "command": "stash-compress.sh",
+      "description": "Writes smaller copies beside one file or every supported file in Stash. Original files remain unchanged.",
+      "tool": "stash-compress.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-download.sh.download",
+      "group": "vyrn-apps",
+      "title": "Download a link to Stash",
+      "command": "stash-download.sh <url>",
+      "description": "Downloads media from a URL into the Stash folder with the local downloader.",
+      "tool": "stash-download.sh",
+      "level": "advanced",
+      "requires": "yt-dlp"
+    },
+    {
+      "id": "vyrn.stash-install.sh.install",
+      "group": "vyrn-apps",
+      "title": "Install files from Stash",
+      "command": "stash-install.sh",
+      "description": "Installs one supported app or package, or everything supported in Stash. Successful sources are removed unless preservation is requested in the environment.",
+      "tool": "stash-install.sh",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-keysounds-import.import",
+      "group": "vyrn-input",
+      "title": "Import a key-sound pack",
+      "command": "vyrn-keysounds-import <pack-directory>",
+      "description": "Validates and converts a key-sound pack into a VYRN typing profile.",
+      "tool": "vyrn-keysounds-import",
+      "level": "advanced",
+      "compositors": ["hyprland"],
+      "requires": "ffmpeg"
+    },
+    {
+      "id": "vyrn.vyrn-monitor.autoscale",
+      "group": "vyrn-wm",
+      "title": "Scale displays automatically",
+      "command": "vyrn-monitor autoscale",
+      "description": "Chooses display scales from physical density, applies them, and saves the layout.",
+      "tool": "vyrn-monitor",
+      "level": "basic",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.persist",
+      "group": "vyrn-wm",
+      "title": "Save the live display layout",
+      "command": "vyrn-monitor persist",
+      "description": "Writes the current live display arrangement without changing its scale.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.settle",
+      "group": "vyrn-wm",
+      "title": "Repair display mode drift",
+      "command": "vyrn-monitor settle",
+      "description": "Reasserts intended display modes after a bad link negotiation. Check mode reports drift without changing it.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.mirror",
+      "group": "vyrn-wm",
+      "title": "Mirror all displays",
+      "command": "vyrn-monitor mirror",
+      "description": "Mirrors every other display from the named or currently focused source.",
+      "tool": "vyrn-monitor",
+      "level": "basic",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.extend",
+      "group": "vyrn-wm",
+      "title": "Extend across displays",
+      "command": "vyrn-monitor extend",
+      "description": "Stops mirroring and lays connected displays side by side with density-aware scaling.",
+      "tool": "vyrn-monitor",
+      "level": "basic",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.toggle",
+      "group": "vyrn-wm",
+      "title": "Toggle mirror or extend",
+      "command": "vyrn-monitor toggle",
+      "description": "Switches connected displays between mirrored and extended layouts.",
+      "tool": "vyrn-monitor",
+      "level": "basic",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.list",
+      "group": "vyrn-wm",
+      "title": "List connected displays",
+      "command": "vyrn-monitor list",
+      "description": "Prints connected display details as JSON.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.apply",
+      "group": "vyrn-wm",
+      "title": "Apply a display layout",
+      "command": "vyrn-monitor apply <json>",
+      "description": "Applies an explicit display layout after snapping each scale to a supported value.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.save",
+      "group": "vyrn-wm",
+      "title": "Save a display profile",
+      "command": "vyrn-monitor save <name> <json>",
+      "description": "Applies a layout and saves it against the connected display hardware.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.load",
+      "group": "vyrn-wm",
+      "title": "Load a display profile",
+      "command": "vyrn-monitor load <name>",
+      "description": "Applies a saved display profile by matching the connected hardware.",
+      "tool": "vyrn-monitor",
+      "level": "basic",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.profiles",
+      "group": "vyrn-wm",
+      "title": "List display profiles",
+      "command": "vyrn-monitor profiles",
+      "description": "Prints saved display profiles as JSON and marks those matching current hardware.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.rm",
+      "group": "vyrn-wm",
+      "title": "Delete a display profile",
+      "command": "vyrn-monitor rm <name>",
+      "description": "Deletes the named saved display profile. Its layout cannot be restored from VYRN afterward.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "danger": true,
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.desktop",
+      "group": "vyrn-wm",
+      "title": "Show the workspace page",
+      "command": "vyrn-workspace desktop",
+      "description": "Prints the current numbered workspace page for the fixed grid model.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.focus",
+      "group": "vyrn-wm",
+      "title": "Focus a workspace slot",
+      "command": "vyrn-workspace focus <slot>",
+      "description": "Focuses a numbered slot on the current workspace page.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.move",
+      "group": "vyrn-wm",
+      "title": "Move a window to a slot",
+      "command": "vyrn-workspace move <slot>",
+      "description": "Moves the focused window to a workspace slot and follows it.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.movesilent",
+      "group": "vyrn-wm",
+      "title": "Send a window to a slot",
+      "command": "vyrn-workspace movesilent <slot>",
+      "description": "Moves the focused window to a workspace slot without following it.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.hide",
+      "group": "vyrn-wm",
+      "title": "Hide the focused window",
+      "command": "vyrn-workspace hide",
+      "description": "Moves the focused window into or out of VYRN's scratch workspace.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-workspace.scratch",
+      "group": "vyrn-wm",
+      "title": "Toggle hidden windows",
+      "command": "vyrn-workspace scratch",
+      "description": "Shows or hides the scratch workspace while preserving normal workspace focus.",
+      "tool": "vyrn-workspace",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.cards",
+      "group": "vyrn-audio",
+      "title": "List Bluetooth audio cards",
+      "command": "vyrn-bt-audio cards",
+      "description": "Prints each connected Bluetooth address and its audio card name.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.list",
+      "group": "vyrn-audio",
+      "title": "List Bluetooth codecs",
+      "command": "vyrn-bt-audio list",
+      "description": "Lists active and available codecs for one device or every connected Bluetooth audio device.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.set",
+      "group": "vyrn-audio",
+      "title": "Choose a Bluetooth codec",
+      "command": "vyrn-bt-audio set <address> <codec>",
+      "description": "Switches the device to an offered codec and remembers it for reconnection.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.forget",
+      "group": "vyrn-audio",
+      "title": "Forget a codec choice",
+      "command": "vyrn-bt-audio forget <address>",
+      "description": "Deletes the saved codec preference for the Bluetooth device.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.apply",
+      "group": "vyrn-audio",
+      "title": "Apply saved Bluetooth codecs",
+      "command": "vyrn-bt-audio apply",
+      "description": "Reapplies saved codec choices to connected Bluetooth audio devices.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.watch",
+      "group": "vyrn-audio",
+      "title": "Watch Bluetooth audio",
+      "command": "vyrn-bt-audio watch",
+      "description": "Keeps running and reapplies saved codecs when Bluetooth audio cards reconnect.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-mic.apply",
+      "group": "vyrn-audio",
+      "title": "Cap microphone gain",
+      "command": "vyrn-mic apply",
+      "description": "Lowers an overdriven default microphone to its zero-decibel base volume to prevent clipping.",
+      "tool": "vyrn-mic",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-mic.status",
+      "group": "vyrn-audio",
+      "title": "Check microphone gain",
+      "command": "vyrn-mic status",
+      "description": "Reports the default microphone's current and base volume.",
+      "tool": "vyrn-mic",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-volume.up",
+      "group": "vyrn-audio",
+      "title": "Raise the volume",
+      "command": "vyrn-volume up",
+      "description": "Raises the default output volume with VYRN's stepped volume curve.",
+      "tool": "vyrn-volume",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-volume.down",
+      "group": "vyrn-audio",
+      "title": "Lower the volume",
+      "command": "vyrn-volume down",
+      "description": "Lowers the default output volume with VYRN's stepped volume curve.",
+      "tool": "vyrn-volume",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-hw-backlight.detect",
+      "group": "vyrn-power",
+      "title": "Find the panel backlight",
+      "command": "vyrn-hw-backlight",
+      "description": "Prints the backlight device that actually drives the connected internal panel.",
+      "tool": "vyrn-hw-backlight",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-hw-backlight-fix.apply",
+      "group": "vyrn-power",
+      "title": "Repair a stuck laptop backlight",
+      "command": "vyrn-hw-backlight-fix",
+      "description": "Applies a hardware-gated boot setting for affected dual-GPU ASUS panels. A wrong boot setting can leave brightness controls unusable until removed.",
+      "tool": "vyrn-hw-backlight-fix",
+      "level": "advanced",
+      "privileged": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-gpu.detect",
+      "group": "vyrn-power",
+      "title": "Detect graphics devices",
+      "command": "vyrn-gpu detect",
+      "description": "Lists graphics devices in strength order and identifies integrated, discrete, and external devices.",
+      "tool": "vyrn-gpu",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-gpu.order",
+      "group": "vyrn-power",
+      "title": "Show graphics device order",
+      "command": "vyrn-gpu order",
+      "description": "Prints the preferred render-device order, optionally including the effective saved value.",
+      "tool": "vyrn-gpu",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-gpu.persist",
+      "group": "vyrn-power",
+      "title": "Save graphics device order",
+      "command": "vyrn-gpu persist",
+      "description": "Writes the strongest-GPU render order into the selected configuration path.",
+      "tool": "vyrn-gpu",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu.install-udev",
+      "group": "vyrn-power",
+      "title": "Install stable GPU links",
+      "command": "vyrn-gpu install-udev",
+      "description": "Installs device rules that keep graphics device names stable across boots.",
+      "tool": "vyrn-gpu",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu.status",
+      "group": "vyrn-power",
+      "title": "Show graphics configuration",
+      "command": "vyrn-gpu status",
+      "description": "Reports detected graphics hardware, selected mode, and effective render order.",
+      "tool": "vyrn-gpu",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-gpu.disable",
+      "group": "vyrn-power",
+      "title": "Disable graphics pinning",
+      "command": "vyrn-gpu disable",
+      "description": "Removes the saved strongest-GPU render order so the system chooses devices again.",
+      "tool": "vyrn-gpu",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu.clear",
+      "group": "vyrn-power",
+      "title": "Clear graphics pinning",
+      "command": "vyrn-gpu clear",
+      "description": "Alias for removing the saved render-device order.",
+      "tool": "vyrn-gpu",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu.check-pin",
+      "group": "vyrn-power",
+      "title": "Audit graphics pinning",
+      "command": "vyrn-gpu check-pin",
+      "description": "Checks whether the saved render order still matches current graphics hardware.",
+      "tool": "vyrn-gpu",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-gpu.mode",
+      "group": "vyrn-power",
+      "title": "Choose a graphics mode",
+      "command": "vyrn-gpu mode <mode>",
+      "description": "Changes which graphics device owns rendering or is reserved for a virtual machine. The wrong mode can blank accelerated apps until changed back.",
+      "tool": "vyrn-gpu",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu-mux.status",
+      "group": "vyrn-power",
+      "title": "Show hardware graphics mode",
+      "command": "vyrn-gpu-mux status",
+      "description": "Reports hardware switch support, current mode, and whether a reboot is pending.",
+      "tool": "vyrn-gpu-mux",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-gpu-mux.get",
+      "group": "vyrn-power",
+      "title": "Read the hardware GPU switch",
+      "command": "vyrn-gpu-mux get",
+      "description": "Prints the current hybrid or discrete hardware graphics mode.",
+      "tool": "vyrn-gpu-mux",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-gpu-mux.set",
+      "group": "vyrn-power",
+      "title": "Set the hardware GPU switch",
+      "command": "vyrn-gpu-mux set <mode>",
+      "description": "Changes which GPU drives the internal panel. The change requires a reboot and may increase battery use.",
+      "tool": "vyrn-gpu-mux",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-gpu-mux.capable",
+      "group": "vyrn-power",
+      "title": "Check hardware GPU switching",
+      "command": "vyrn-gpu-mux capable",
+      "description": "Returns success when this machine exposes a supported hardware GPU switch.",
+      "tool": "vyrn-gpu-mux",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.status",
+      "group": "vyrn-power",
+      "title": "Show power settings",
+      "command": "vyrn-power status",
+      "description": "Reports battery charge limits, PCIe power policy, and hardware support.",
+      "tool": "vyrn-power",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-power.charge-limit.get",
+      "group": "vyrn-power",
+      "title": "Read the charge limit",
+      "command": "vyrn-power charge-limit get",
+      "description": "Prints the saved battery end threshold or unset.",
+      "tool": "vyrn-power",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-power.charge-limit.set",
+      "group": "vyrn-power",
+      "title": "Set a battery charge limit",
+      "command": "vyrn-power charge-limit set <50-100>",
+      "description": "Caps battery charging at the chosen percentage when the hardware supports it.",
+      "tool": "vyrn-power",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power.charge-limit.clear",
+      "group": "vyrn-power",
+      "title": "Clear the charge limit",
+      "command": "vyrn-power charge-limit clear",
+      "description": "Restores a full charge target and deletes the saved limit.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-power.aspm.get",
+      "group": "vyrn-power",
+      "title": "Read PCIe power policy",
+      "command": "vyrn-power aspm get",
+      "description": "Prints the selected PCIe link power-saving policy.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.aspm.set",
+      "group": "vyrn-power",
+      "title": "Set PCIe power policy",
+      "command": "vyrn-power aspm set <policy>",
+      "description": "Changes PCIe link power saving. Aggressive saving can expose device firmware problems.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power.capabilities",
+      "group": "vyrn-power",
+      "title": "Inspect power capabilities",
+      "command": "vyrn-power capabilities --json",
+      "description": "Prints the CPU, platform, battery, and PCIe controls this machine exposes.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.profile.get",
+      "group": "vyrn-power",
+      "title": "Read power profiles",
+      "command": "vyrn-power profile get",
+      "description": "Prints one saved CPU power profile or all of them.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.profile.set",
+      "group": "vyrn-power",
+      "title": "Define a power profile value",
+      "command": "vyrn-power profile set <profile> <key> <value>",
+      "description": "Stores one CPU or firmware value in a named power profile.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.profile.clear",
+      "group": "vyrn-power",
+      "title": "Clear a power profile value",
+      "command": "vyrn-power profile clear <profile>",
+      "description": "Deletes one saved value or the entire profile so firmware defaults take over.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-power.apply-profile",
+      "group": "vyrn-power",
+      "title": "Apply a power profile",
+      "command": "vyrn-power apply-profile <profile>",
+      "description": "Writes the saved profile values to the current CPU and platform controls.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power.idle.get",
+      "group": "vyrn-power",
+      "title": "Read idle policy",
+      "command": "vyrn-power idle get",
+      "description": "Prints the complete idle policy or one saved setting.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.idle.set",
+      "group": "vyrn-power",
+      "title": "Change idle policy",
+      "command": "vyrn-power idle set <dotted-path> <value>",
+      "description": "Saves an idle enable switch or battery and AC timeout, then refreshes idle handling.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.apply",
+      "group": "vyrn-power",
+      "title": "Apply saved power settings",
+      "command": "vyrn-power apply",
+      "description": "Converges supported hardware to the power values saved in VYRN's configuration.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-dns.dhcp",
+      "group": "vyrn-network",
+      "title": "Use network-provided DNS",
+      "command": "vyrn-dns dhcp",
+      "description": "Returns DNS resolution to the servers supplied by the current network.",
+      "tool": "vyrn-dns",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-dns.cloudflare",
+      "group": "vyrn-network",
+      "title": "Use Cloudflare DNS",
+      "command": "vyrn-dns cloudflare",
+      "description": "Sets the system resolver to Cloudflare's public DNS servers.",
+      "tool": "vyrn-dns",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-dns.google",
+      "group": "vyrn-network",
+      "title": "Use Google DNS",
+      "command": "vyrn-dns google",
+      "description": "Sets the system resolver to Google's public DNS servers.",
+      "tool": "vyrn-dns",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-dns.custom",
+      "group": "vyrn-network",
+      "title": "Use custom DNS servers",
+      "command": "vyrn-dns custom <server>",
+      "description": "Sets the system resolver to the supplied addresses. Invalid servers can stop name resolution until changed back.",
+      "tool": "vyrn-dns",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-network-kill.on",
+      "group": "vyrn-network",
+      "title": "Block all network traffic",
+      "command": "vyrn-network-kill on",
+      "description": "Enables VYRN's network kill switch and disconnects current networking until it is turned off.",
+      "tool": "vyrn-network-kill",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-network-kill.off",
+      "group": "vyrn-network",
+      "title": "Restore network traffic",
+      "command": "vyrn-network-kill off",
+      "description": "Disables the kill switch and restores normal network management.",
+      "tool": "vyrn-network-kill",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-network-kill.status",
+      "group": "vyrn-network",
+      "title": "Check the network kill switch",
+      "command": "vyrn-network-kill status",
+      "description": "Prints whether VYRN's traffic block is on or off.",
+      "tool": "vyrn-network-kill",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-network-kill.boot",
+      "group": "vyrn-network",
+      "title": "Restore the saved network block",
+      "command": "vyrn-network-kill boot",
+      "description": "Reapplies the saved kill-switch state during startup.",
+      "tool": "vyrn-network-kill",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-backend.get",
+      "group": "vyrn-network",
+      "title": "Show the Wi-Fi backend",
+      "command": "vyrn-wifi-backend get",
+      "description": "Prints which Wi-Fi service NetworkManager currently uses.",
+      "tool": "vyrn-wifi-backend",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-wifi-backend.iwd",
+      "group": "vyrn-network",
+      "title": "Use the iwd Wi-Fi backend",
+      "command": "vyrn-wifi-backend iwd",
+      "description": "Switches NetworkManager to iwd and restarts networking. The connection drops briefly.",
+      "tool": "vyrn-wifi-backend",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-backend.wpa-supplicant",
+      "group": "vyrn-network",
+      "title": "Use the WPA Wi-Fi backend",
+      "command": "vyrn-wifi-backend wpa_supplicant",
+      "description": "Switches NetworkManager to its WPA supplicant backend and restarts networking. The connection drops briefly.",
+      "tool": "vyrn-wifi-backend",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-powersave.off",
+      "group": "vyrn-network",
+      "title": "Disable Wi-Fi power saving",
+      "command": "vyrn-wifi-powersave off",
+      "description": "Keeps Wi-Fi radios awake to reduce latency and saves their previous state. Battery use increases.",
+      "tool": "vyrn-wifi-powersave",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-powersave.on",
+      "group": "vyrn-network",
+      "title": "Restore Wi-Fi power saving",
+      "command": "vyrn-wifi-powersave on",
+      "description": "Restores each Wi-Fi radio's saved power-saving state.",
+      "tool": "vyrn-wifi-powersave",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-powersave.status",
+      "group": "vyrn-network",
+      "title": "Check Wi-Fi power saving",
+      "command": "vyrn-wifi-powersave status",
+      "description": "Prints the current power-saving state for each Wi-Fi device.",
+      "tool": "vyrn-wifi-powersave",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-wifi-regdom.get",
+      "group": "vyrn-network",
+      "title": "Read the Wi-Fi country",
+      "command": "vyrn-wifi-regdom get",
+      "description": "Prints the configured two-letter Wi-Fi country and where it came from.",
+      "tool": "vyrn-wifi-regdom",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-wifi-regdom.set",
+      "group": "vyrn-network",
+      "title": "Set the Wi-Fi country",
+      "command": "vyrn-wifi-regdom set <country-code>",
+      "description": "Persists the regulatory country and refreshes Wi-Fi. A wrong country can hide legal channels or enable illegal ones.",
+      "tool": "vyrn-wifi-regdom",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-regdom.apply",
+      "group": "vyrn-network",
+      "title": "Apply the saved Wi-Fi country",
+      "command": "vyrn-wifi-regdom apply",
+      "description": "Reasserts the saved regulatory country and the preferred 5 GHz ranking.",
+      "tool": "vyrn-wifi-regdom",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-wifi-regdom.status",
+      "group": "vyrn-network",
+      "title": "Audit Wi-Fi channels",
+      "command": "vyrn-wifi-regdom status",
+      "description": "Reports the active country and counts usable and blocked 5 GHz channels.",
+      "tool": "vyrn-wifi-regdom",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-docker.state",
+      "group": "vyrn-apps",
+      "title": "Check Docker access",
+      "command": "vyrn-docker state",
+      "description": "Reports whether Docker is installed, running, and reachable.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-docker.provision",
+      "group": "vyrn-apps",
+      "title": "Prepare Docker for VYRN",
+      "command": "vyrn-docker provision",
+      "description": "Enables Docker and prepares access for VYRN's local service containers.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "privileged": true,
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-docker.container-status",
+      "group": "vyrn-apps",
+      "title": "Check the Cobalt container",
+      "command": "vyrn-docker container-status",
+      "description": "Reports whether VYRN's local Cobalt container is absent, stopped, or running.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-docker.container-up",
+      "group": "vyrn-apps",
+      "title": "Start the Cobalt container",
+      "command": "vyrn-docker container-up",
+      "description": "Creates or starts VYRN's fixed local Cobalt container on the requested loopback port.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "privileged": true,
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-docker.container-down",
+      "group": "vyrn-apps",
+      "title": "Stop the Cobalt container",
+      "command": "vyrn-docker container-down",
+      "description": "Stops VYRN's local Cobalt container without deleting it.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "privileged": true,
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-fastfetch.show",
+      "group": "vyrn-apps",
+      "title": "Show the VYRN system card",
+      "command": "vyrn-fastfetch",
+      "description": "Runs Fastfetch with VYRN's current layout, renderer, and wallpaper-derived palette.",
+      "tool": "vyrn-fastfetch",
+      "level": "basic",
+      "requires": "fastfetch"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.langs",
+      "group": "vyrn-import",
+      "title": "List VYRN languages",
+      "command": "vyrn-i18n langs",
+      "description": "Prints the language codes in VYRN's shared language table.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.extract",
+      "group": "vyrn-import",
+      "title": "Extract English UI text",
+      "command": "vyrn-i18n extract",
+      "description": "Scans the checkout and rewrites the English translation catalogue from source strings.",
+      "tool": "vyrn-i18n",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-i18n.sync",
+      "group": "vyrn-import",
+      "title": "Update translations",
+      "command": "vyrn-i18n sync",
+      "description": "Translates missing catalogue strings, or every string with force. Automated translation can overwrite weak machine output, though human overrides remain protected.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.check",
+      "group": "vyrn-import",
+      "title": "Check translation length",
+      "command": "vyrn-i18n check",
+      "description": "Reports translations likely to overflow their controls and optionally fails when any are found.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.llm",
+      "group": "vyrn-import",
+      "title": "Generate a language locally",
+      "command": "vyrn-i18n llm",
+      "description": "Uses the configured model to generate complete user-layer translation files. API use may incur charges.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.ensure",
+      "group": "vyrn-import",
+      "title": "Create translation settings",
+      "command": "vyrn-i18n ensure",
+      "description": "Creates the user translation-model configuration template when it is absent.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-i18n.cost",
+      "group": "vyrn-import",
+      "title": "Estimate translation cost",
+      "command": "vyrn-i18n cost",
+      "description": "Estimates input tokens, output tokens, and price for the next model translation pass without sending it.",
+      "tool": "vyrn-i18n",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-palette-bridge-doctor.check",
+      "group": "vyrn-look",
+      "title": "Check app colour sharing",
+      "command": "vyrn-palette-bridge-doctor",
+      "description": "Checks the palette file, background service, local endpoint, and published colours.",
+      "tool": "vyrn-palette-bridge-doctor",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-palette-bridge-remove-integrations.spotify",
+      "group": "vyrn-look",
+      "title": "Stop colouring Spotify",
+      "command": "vyrn-palette-bridge-remove-integrations --spotify",
+      "description": "Removes VYRN-owned Spotify colour integration files and settings.",
+      "tool": "vyrn-palette-bridge-remove-integrations",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-palette-bridge-remove-integrations.vesktop",
+      "group": "vyrn-look",
+      "title": "Stop colouring Vesktop",
+      "command": "vyrn-palette-bridge-remove-integrations --vesktop",
+      "description": "Removes VYRN-owned Vesktop theme files, updates its theme list, and reapplies desktop colours.",
+      "tool": "vyrn-palette-bridge-remove-integrations",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-palette-bridge-remove-integrations.zen",
+      "group": "vyrn-look",
+      "title": "Stop colouring Zen",
+      "command": "vyrn-palette-bridge-remove-integrations --zen",
+      "description": "Removes VYRN-owned Zen browser colour files and reapplies desktop colours.",
+      "tool": "vyrn-palette-bridge-remove-integrations",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-qylock-lock.lock",
+      "group": "vyrn-security",
+      "title": "Lock the session",
+      "command": "vyrn-qylock-lock",
+      "description": "Starts the current Qylock generation under VYRN's guarded lock lifecycle.",
+      "tool": "vyrn-qylock-lock",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.vyrn-windows-entry.detect",
+      "group": "vyrn-wm",
+      "title": "Find the Windows boot entry",
+      "command": "vyrn-windows-entry detect",
+      "description": "Prints the partition identifier and device for a detected Windows boot manager.",
+      "tool": "vyrn-windows-entry",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-windows-entry.emit",
+      "group": "vyrn-wm",
+      "title": "Print a Windows boot block",
+      "command": "vyrn-windows-entry emit <partition-guid>",
+      "description": "Prints a Limine chainload block for the given partition identifier without changing files.",
+      "tool": "vyrn-windows-entry",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-windows-entry.sync",
+      "group": "vyrn-wm",
+      "title": "Sync external boot entries",
+      "command": "sudo vyrn-windows-entry sync",
+      "description": "Adds or updates managed Windows and neighboring-system entries. Editing the wrong boot configuration can prevent those entries from starting.",
+      "tool": "vyrn-windows-entry",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-base-os.detect",
+      "group": "vyrn-internal",
+      "title": "Detect the base system",
+      "command": "vyrn-base-os",
+      "description": "Prints the base distribution family used by other VYRN helpers.",
+      "tool": "vyrn-base-os",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-discord-compress.compress",
+      "group": "vyrn-internal",
+      "title": "Compress a recording",
+      "command": "vyrn-cmd-discord-compress --input <video>",
+      "description": "Re-encodes a recording into a size budget and leaves the original untouched.",
+      "tool": "vyrn-cmd-discord-compress",
+      "level": "internal",
+      "requires": "ffmpeg"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.supervise",
+      "group": "vyrn-internal",
+      "title": "Supervise radio playback",
+      "command": "vyrn-cmd-radio _supervise <station> <token>",
+      "description": "Maintains one radio stream for the current private playback token.",
+      "tool": "vyrn-cmd-radio",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-recording-saved.notify",
+      "group": "vyrn-internal",
+      "title": "Announce a saved recording",
+      "command": "vyrn-cmd-recording-saved <file> <kind>",
+      "description": "Shows the post-save notification and its open, folder, and copy actions for a finished capture.",
+      "tool": "vyrn-cmd-recording-saved",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-profile-stats.read",
+      "group": "vyrn-internal",
+      "title": "Read extended profile stats",
+      "command": "vyrn-profile-stats",
+      "description": "Prints the ordered machine statistics consumed by VYRN Hub's profile dossier.",
+      "tool": "vyrn-profile-stats",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-reload-cover.begin",
+      "group": "vyrn-internal",
+      "title": "Begin the reload cover",
+      "command": "vyrn-reload-cover begin",
+      "description": "Creates a reload or boot cover token and starts the matching protective surface.",
+      "tool": "vyrn-reload-cover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-reload-cover.finish",
+      "group": "vyrn-internal",
+      "title": "Finish the reload cover",
+      "command": "vyrn-reload-cover finish <token>",
+      "description": "Releases the matching cover after a successful desktop reload.",
+      "tool": "vyrn-reload-cover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-reload-cover.fail",
+      "group": "vyrn-internal",
+      "title": "Fail the reload cover",
+      "command": "vyrn-reload-cover fail <token>",
+      "description": "Releases the matching cover through its failure path.",
+      "tool": "vyrn-reload-cover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-session-intro.welcome",
+      "group": "vyrn-internal",
+      "title": "Show the first-session welcome",
+      "command": "vyrn-session-intro welcome",
+      "description": "Consumes the default-rice marker and opens the welcome surface when this account has not seen it.",
+      "tool": "vyrn-session-intro",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-session-intro.keys-hint",
+      "group": "vyrn-internal",
+      "title": "Show the keys hint",
+      "command": "vyrn-session-intro keys-hint",
+      "description": "Shows the first-session reminder for opening Kit's key reference.",
+      "tool": "vyrn-session-intro",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-stage-colors.preview",
+      "group": "vyrn-internal",
+      "title": "Preview a Stage colour scheme",
+      "command": "vyrn-stage-colors --path <image> --scheme <scheme> --index <index> --preview",
+      "description": "Asks the palette engine for one wallpaper-derived Stage preview swatch.",
+      "tool": "vyrn-stage-colors",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-stage-colors.all-previews",
+      "group": "vyrn-internal",
+      "title": "Preview all Stage schemes",
+      "command": "vyrn-stage-colors --path <image> --mode <mode> --index <index> --all-previews <output>",
+      "description": "Generates every supported wallpaper colour scheme as Stage-compatible JSON.",
+      "tool": "vyrn-stage-colors",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-stage-wallpaper.apply",
+      "group": "vyrn-internal",
+      "title": "Apply a Stage wallpaper",
+      "command": "vyrn-stage-wallpaper --image <file>",
+      "description": "Translates the Stage editor's wallpaper request into VYRN's wallpaper service while ignoring unsupported compatibility flags.",
+      "tool": "vyrn-stage-wallpaper",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-summon.open",
+      "group": "vyrn-internal",
+      "title": "Summon a single window",
+      "command": "vyrn-summon <window-title> <program> <arguments>",
+      "description": "Moves an existing titled window to the current workspace, or launches it when absent.",
+      "tool": "vyrn-summon",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-restart-audio.restart",
+      "group": "vyrn-internal",
+      "title": "Restart the audio stack",
+      "command": "vyrn-restart-audio",
+      "description": "Restarts user audio services and may reset a wedged USB audio device. Active playback is interrupted.",
+      "tool": "vyrn-restart-audio",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-bluetooth-tune.apply",
+      "group": "vyrn-internal",
+      "title": "Apply Bluetooth defaults",
+      "command": "vyrn-bluetooth-tune",
+      "description": "Converges the system Bluetooth configuration to VYRN's battery, reconnect, repair, and profile defaults.",
+      "tool": "vyrn-bluetooth-tune",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-nvidia-guard.reconcile",
+      "group": "vyrn-internal",
+      "title": "Guard graphics driver updates",
+      "command": "vyrn-nvidia-guard",
+      "description": "Repairs a missing kernel graphics module path and rebuilds boot images after relevant package changes.",
+      "tool": "vyrn-nvidia-guard",
+      "level": "internal",
+      "privileged": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-gpu-detect.load",
+      "group": "vyrn-internal",
+      "title": "Load GPU detection helpers",
+      "command": "vyrn-gpu-detect",
+      "description": "Defines VYRN's shared graphics detection functions; direct execution intentionally prints nothing.",
+      "tool": "vyrn-gpu-detect",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-gpu-lib32.install",
+      "group": "vyrn-internal",
+      "title": "Install 32-bit graphics drivers",
+      "command": "vyrn-gpu-lib32",
+      "description": "Installs 32-bit graphics libraries matching detected hardware for Wine and Proton games.",
+      "tool": "vyrn-gpu-lib32",
+      "level": "internal",
+      "privileged": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-hw-asus-aura.detect",
+      "group": "vyrn-internal",
+      "title": "Detect ASUS lighting hardware",
+      "command": "vyrn-hw-asus-aura",
+      "description": "Returns success when the machine exposes a supported ASUS laptop lighting interface.",
+      "tool": "vyrn-hw-asus-aura",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-hw-qmk.detect",
+      "group": "vyrn-internal",
+      "title": "Detect QMK keyboards",
+      "command": "vyrn-hw-qmk",
+      "description": "Returns success when a connected keyboard or the named device exposes the QMK/VIA control interface.",
+      "tool": "vyrn-hw-qmk",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.daemon",
+      "group": "vyrn-internal",
+      "title": "Run clamshell policy",
+      "command": "vyrn-clamshell daemon",
+      "description": "Owns lid handling and watches power and display changes for docked laptops.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.start",
+      "group": "vyrn-internal",
+      "title": "Start clamshell policy",
+      "command": "vyrn-clamshell start",
+      "description": "Alias for running the clamshell policy daemon.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.stop",
+      "group": "vyrn-internal",
+      "title": "Stop clamshell policy",
+      "command": "vyrn-clamshell stop",
+      "description": "Releases lid ownership and stops this user's clamshell daemon.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.session-active",
+      "group": "vyrn-internal",
+      "title": "Update clamshell session state",
+      "command": "vyrn-clamshell session-active <state>",
+      "description": "Releases or reacquires lid ownership as the login session enters or leaves the foreground.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.policy",
+      "group": "vyrn-internal",
+      "title": "Apply a clamshell event",
+      "command": "vyrn-clamshell policy <lid-state>",
+      "description": "Applies lock, suspend, and dock-preservation policy for a compositor lid event.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.lid",
+      "group": "vyrn-internal",
+      "title": "Apply shared lid state",
+      "command": "vyrn-clamshell lid <lid-state>",
+      "description": "Applies shared lid policy and updates the internal panel without replacing its saved layout.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.status",
+      "group": "vyrn-internal",
+      "title": "Read clamshell state",
+      "command": "vyrn-clamshell status",
+      "description": "Prints device, power, display, lid, session, owner, and inhibitor state.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-clamshell.is-laptop",
+      "group": "vyrn-internal",
+      "title": "Check clamshell hardware",
+      "command": "vyrn-clamshell is-laptop",
+      "description": "Returns success when the shared hardware detector classifies this machine as a laptop.",
+      "tool": "vyrn-clamshell",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-game-tune.apply",
+      "group": "vyrn-internal",
+      "title": "Apply gaming system tuning",
+      "command": "vyrn-game-tune apply",
+      "description": "Saves current kernel values and applies VYRN's measured low-latency gaming settings.",
+      "tool": "vyrn-game-tune",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-game-tune.restore",
+      "group": "vyrn-internal",
+      "title": "Restore system tuning",
+      "command": "vyrn-game-tune restore",
+      "description": "Restores every kernel value saved before gaming tuning was applied.",
+      "tool": "vyrn-game-tune",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-game-tune.status",
+      "group": "vyrn-internal",
+      "title": "Check gaming system tuning",
+      "command": "vyrn-game-tune status",
+      "description": "Returns success while a saved gaming tune is active.",
+      "tool": "vyrn-game-tune",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-hw-laptop.is-laptop",
+      "group": "vyrn-internal",
+      "title": "Detect a laptop",
+      "command": "vyrn-hw-laptop is-laptop",
+      "description": "Returns success when chassis, battery, input, or lid evidence identifies a laptop.",
+      "tool": "vyrn-hw-laptop",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-hw-laptop.detect",
+      "group": "vyrn-internal",
+      "title": "Detect portable hardware",
+      "command": "vyrn-hw-laptop detect",
+      "description": "Alias for the laptop detection status check.",
+      "tool": "vyrn-hw-laptop",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-hw-laptop.is-desktop",
+      "group": "vyrn-internal",
+      "title": "Detect a desktop",
+      "command": "vyrn-hw-laptop is-desktop",
+      "description": "Returns success when the machine is not classified as a laptop.",
+      "tool": "vyrn-hw-laptop",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-hw-laptop.status",
+      "group": "vyrn-internal",
+      "title": "Print the device class",
+      "command": "vyrn-hw-laptop status",
+      "description": "Prints laptop or desktop from VYRN's shared hardware detector.",
+      "tool": "vyrn-hw-laptop",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.start",
+      "group": "vyrn-internal",
+      "title": "Start idle handling",
+      "command": "vyrn-idle start",
+      "description": "Renders the idle policy and starts the available idle daemon when policy allows.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.stop",
+      "group": "vyrn-internal",
+      "title": "Stop idle handling",
+      "command": "vyrn-idle stop",
+      "description": "Stops every current-user idle daemon and verifies it is gone.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.apply",
+      "group": "vyrn-internal",
+      "title": "Refresh idle handling",
+      "command": "vyrn-idle apply",
+      "description": "Renders current policy and restarts idle handling when it is already running.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.render",
+      "group": "vyrn-internal",
+      "title": "Render idle configuration",
+      "command": "vyrn-idle render",
+      "description": "Writes the idle daemon configuration from power settings without touching the daemon.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.status",
+      "group": "vyrn-internal",
+      "title": "Read idle status",
+      "command": "vyrn-idle status",
+      "description": "Prints device class, daemon availability, running state, policy state, and config path.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.is-laptop",
+      "group": "vyrn-internal",
+      "title": "Check idle device class",
+      "command": "vyrn-idle is-laptop",
+      "description": "Returns the shared laptop detector's status for idle policy gates.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.on-battery",
+      "group": "vyrn-internal",
+      "title": "Check battery power",
+      "command": "vyrn-idle on-battery",
+      "description": "Returns success when the machine is currently using battery power.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.on-ac",
+      "group": "vyrn-internal",
+      "title": "Check wall power",
+      "command": "vyrn-idle on-ac",
+      "description": "Returns success when the machine is currently using external power.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.brightness-dim",
+      "group": "vyrn-internal",
+      "title": "Dim idle display",
+      "command": "vyrn-idle brightness-dim",
+      "description": "Lowers the panel to at most 20% and records its exact pre-idle level once.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.brightness-restore",
+      "group": "vyrn-internal",
+      "title": "Restore idle brightness",
+      "command": "vyrn-idle brightness-restore",
+      "description": "Restores the exact panel level saved by the active idle-dim transaction.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.output-off",
+      "group": "vyrn-internal",
+      "title": "Turn idle displays off",
+      "command": "vyrn-idle output-off",
+      "description": "Starts a new idle-display generation and powers outputs down through the active provider.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-idle.output-on",
+      "group": "vyrn-internal",
+      "title": "Wake idle displays",
+      "command": "vyrn-idle output-on",
+      "description": "Retries output wake for the current idle-display generation unless a newer off request supersedes it.",
+      "tool": "vyrn-idle",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.prepare-package",
+      "group": "vyrn-internal",
+      "title": "Prepare a power package cutover",
+      "command": "vyrn-power-cutover prepare-package",
+      "description": "Prepares lock, shell, and service state before a package-owned power lifecycle cutover.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.package",
+      "group": "vyrn-internal",
+      "title": "Run a power package cutover",
+      "command": "vyrn-power-cutover package",
+      "description": "Performs the guarded package-side transition for VYRN power and lock services.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.package-deferred",
+      "group": "vyrn-internal",
+      "title": "Finish a deferred cutover",
+      "command": "vyrn-power-cutover package-deferred",
+      "description": "Completes package cutover work deferred until the user session can participate.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.user",
+      "group": "vyrn-internal",
+      "title": "Run the user power cutover",
+      "command": "vyrn-power-cutover user",
+      "description": "Performs the current user's half of a guarded power-service transition.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.wait-qylock",
+      "group": "vyrn-internal",
+      "title": "Wait for the lock client",
+      "command": "vyrn-power-cutover wait-qylock",
+      "description": "Waits for Qylock lifecycle work to reach a safe transition point.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.wait-lock-clients",
+      "group": "vyrn-internal",
+      "title": "Wait for lock clients",
+      "command": "vyrn-power-cutover wait-lock-clients",
+      "description": "Waits until incompatible lock clients have drained before replacing their generation.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.generation-guard-start",
+      "group": "vyrn-internal",
+      "title": "Start the generation guard",
+      "command": "vyrn-power-cutover generation-guard-start",
+      "description": "Acquires the exclusive guard used while replacing a lockscreen generation.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.generation-guard-ready",
+      "group": "vyrn-internal",
+      "title": "Check the generation guard",
+      "command": "vyrn-power-cutover generation-guard-ready",
+      "description": "Returns success when the exclusive lockscreen generation guard is ready.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.generation-guard-stop",
+      "group": "vyrn-internal",
+      "title": "Stop the generation guard",
+      "command": "vyrn-power-cutover generation-guard-stop",
+      "description": "Releases the lockscreen generation guard.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.launch-guard-start",
+      "group": "vyrn-internal",
+      "title": "Start the lock launch guard",
+      "command": "vyrn-power-cutover launch-guard-start",
+      "description": "Closes lock-client admission while a compatible staged generation takes over.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.launch-guard-ready",
+      "group": "vyrn-internal",
+      "title": "Check the lock launch guard",
+      "command": "vyrn-power-cutover launch-guard-ready",
+      "description": "Returns success when lock-client launch admission is safely guarded.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.launch-guard-stop",
+      "group": "vyrn-internal",
+      "title": "Stop the lock launch guard",
+      "command": "vyrn-power-cutover launch-guard-stop",
+      "description": "Reopens lock-client launch admission after cutover.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.qylock-guards-stop",
+      "group": "vyrn-internal",
+      "title": "Stop all Qylock guards",
+      "command": "vyrn-power-cutover qylock-guards-stop",
+      "description": "Releases both lockscreen generation and launch guards after recovery or completion.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.shell-quiesce",
+      "group": "vyrn-internal",
+      "title": "Quiesce the shell",
+      "command": "vyrn-power-cutover shell-quiesce",
+      "description": "Asks the shell to stop admitting lock work before a guarded transition.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.session-start",
+      "group": "vyrn-internal",
+      "title": "Start session lifecycle guards",
+      "command": "vyrn-power-cutover session-start",
+      "description": "Starts the per-session power and lock lifecycle state used after login.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.session-bind",
+      "group": "vyrn-internal",
+      "title": "Bind lifecycle to the session",
+      "command": "vyrn-power-cutover session-bind",
+      "description": "Binds power lifecycle ownership to the current login session.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.session-check",
+      "group": "vyrn-internal",
+      "title": "Check lifecycle session state",
+      "command": "vyrn-power-cutover session-check",
+      "description": "Checks that lifecycle ownership still matches the active login session.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-power-cutover.watch-session",
+      "group": "vyrn-internal",
+      "title": "Watch lifecycle session state",
+      "command": "vyrn-power-cutover watch-session",
+      "description": "Keeps power and lock ownership synchronized as login session activity changes.",
+      "tool": "vyrn-power-cutover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-present.check",
+      "group": "vyrn-internal",
+      "title": "Check whether a command exists",
+      "command": "vyrn-cmd-present <command>",
+      "description": "Returns success when the named executable is available on PATH.",
+      "tool": "vyrn-cmd-present",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-pkg-add.install",
+      "group": "vyrn-internal",
+      "title": "Install official packages",
+      "command": "vyrn-pkg-add <package>",
+      "description": "Installs translated official-repository packages through the host package manager.",
+      "tool": "vyrn-pkg-add",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-pkg-aur-add.install",
+      "group": "vyrn-internal",
+      "title": "Install community packages",
+      "command": "vyrn-pkg-aur-add <package>",
+      "description": "Builds community packages one at a time as the current user. Package build scripts can execute arbitrary code.",
+      "tool": "vyrn-pkg-aur-add",
+      "level": "internal",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-pkg-cachyos.enable",
+      "group": "vyrn-internal",
+      "title": "Enable the CachyOS kernel source",
+      "command": "vyrn-pkg-cachyos",
+      "description": "Adds the v3 kernel repository and signing key without replacing the Arch userland.",
+      "tool": "vyrn-pkg-cachyos",
+      "level": "internal",
+      "privileged": true,
+      "editions": ["arch"]
+    },
+    {
+      "id": "vyrn.vyrn-pkg-multilib.enable",
+      "group": "vyrn-internal",
+      "title": "Enable 32-bit packages",
+      "command": "vyrn-pkg-multilib",
+      "description": "Enables the multilib package repository and refreshes package databases.",
+      "tool": "vyrn-pkg-multilib",
+      "level": "internal",
+      "privileged": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-pkg-remove.remove",
+      "group": "vyrn-internal",
+      "title": "Remove packages",
+      "command": "vyrn-pkg-remove <package>",
+      "description": "Removes translated packages and may also remove dependencies no longer needed.",
+      "tool": "vyrn-pkg-remove",
+      "level": "internal",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryostore-install.status",
+      "group": "vyrn-internal",
+      "title": "Read Ryostore install state",
+      "command": "ryostore-install status",
+      "description": "Reports installed and missing items, optionally for one bundle.",
+      "tool": "ryostore-install",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryostore-install.install.bundle",
+      "group": "vyrn-internal",
+      "title": "Install a Ryostore bundle",
+      "command": "ryostore-install install bundle <id>",
+      "description": "Installs every required item in a catalogue bundle or only the selected names.",
+      "tool": "ryostore-install",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryostore-install.install.item",
+      "group": "vyrn-internal",
+      "title": "Install one Ryostore item",
+      "command": "ryostore-install install item <id> <name>",
+      "description": "Installs one named item from a catalogue bundle.",
+      "tool": "ryostore-install",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryostore-install.remove.bundle",
+      "group": "vyrn-internal",
+      "title": "Remove a Ryostore bundle",
+      "command": "ryostore-install remove bundle <id>",
+      "description": "Removes every managed item in the bundle. User data owned by those packages may become unavailable.",
+      "tool": "ryostore-install",
+      "level": "internal",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryostore-install.remove.item",
+      "group": "vyrn-internal",
+      "title": "Remove one Ryostore item",
+      "command": "ryostore-install remove item <id> <name>",
+      "description": "Removes one managed item from a bundle.",
+      "tool": "ryostore-install",
+      "level": "internal",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.desktop-widget",
+      "group": "vyrn-internal",
+      "title": "Place a desktop plugin",
+      "command": "vyrn-plugins-place <id> desktopWidget <x> <y>",
+      "description": "Writes a plugin's desktop position and optional visual settings.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.frame-popout",
+      "group": "vyrn-internal",
+      "title": "Place a frame popout",
+      "command": "vyrn-plugins-place <id> framePopout <edge> <align> <hover-width> <hover-height>",
+      "description": "Writes a plugin's frame edge, alignment, and activation geometry.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.sidebar-card",
+      "group": "vyrn-internal",
+      "title": "Place a sidebar card",
+      "command": "vyrn-plugins-place <id> sidebarCard <tab> <order>",
+      "description": "Writes a plugin card's sidebar tab, order, label, and glyph.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.host",
+      "group": "vyrn-internal",
+      "title": "Set a plugin host",
+      "command": "vyrn-plugins-place <id> host <name>",
+      "description": "Changes the surface that hosts an installed plugin.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.enabled",
+      "group": "vyrn-internal",
+      "title": "Set plugin availability",
+      "command": "vyrn-plugins-place <id> enabled <enabled>",
+      "description": "Enables or disables a plugin and seeds its defaults when first enabled.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.settings",
+      "group": "vyrn-internal",
+      "title": "Merge plugin settings",
+      "command": "vyrn-plugins-place <id> settings <json>",
+      "description": "Merges the supplied JSON object into an installed plugin's settings.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.seed",
+      "group": "vyrn-internal",
+      "title": "Seed plugin defaults",
+      "command": "vyrn-plugins-place <id> seed",
+      "description": "Creates the plugin's placement and settings entry from its manifest defaults.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.restore",
+      "group": "vyrn-internal",
+      "title": "Restore plugin placement",
+      "command": "vyrn-plugins-place <id> restore <entry> <file-existed>",
+      "description": "Restores the exact prior plugin entry and removes a newly created empty store when needed.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.forget",
+      "group": "vyrn-internal",
+      "title": "Forget plugin placement",
+      "command": "vyrn-plugins-place <id> forget",
+      "description": "Deletes the plugin's placement and settings entry.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-qylock-activate.activate",
+      "group": "vyrn-internal",
+      "title": "Activate the staged lockscreen",
+      "command": "vyrn-qylock-activate",
+      "description": "Atomically replaces the live Qylock generation under lifecycle guards.",
+      "tool": "vyrn-qylock-activate",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-qylock-activate.prepare-stop",
+      "group": "vyrn-internal",
+      "title": "Prepare lockscreen replacement",
+      "command": "vyrn-qylock-activate --prepare-stop",
+      "description": "Closes lock admission and drains incompatible clients before activation.",
+      "tool": "vyrn-qylock-activate",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-qylock-unlock-prepare.prepare",
+      "group": "vyrn-internal",
+      "title": "Prepare a guarded unlock",
+      "command": "vyrn-qylock-unlock-prepare <session-id>",
+      "description": "Creates a durable sleep guard and verifies the session is safe to unlock.",
+      "tool": "vyrn-qylock-unlock-prepare",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-boot-apply.apply",
+      "group": "vyrn-internal",
+      "title": "Apply the VYRN boot look",
+      "command": "vyrn-boot-apply",
+      "description": "Synchronizes boot branding, splash settings, and boot images after a package update.",
+      "tool": "vyrn-boot-apply",
+      "level": "internal",
+      "privileged": true,
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-polkit-reload.reload",
+      "group": "vyrn-internal",
+      "title": "Reload authorization rules",
+      "command": "vyrn-polkit-reload",
+      "description": "Reloads the active authorization daemon without dropping registered desktop agents.",
+      "tool": "vyrn-polkit-reload",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.claude-usage.collect",
+      "group": "vyrn-internal",
+      "title": "Collect Claude usage",
+      "command": "claude-usage",
+      "description": "Refreshes the local Claude quota and token cache consumed by the bar.",
+      "tool": "claude-usage",
+      "level": "internal",
+      "requires": "claude-code"
+    },
+    {
+      "id": "vyrn.codex-usage.collect",
+      "group": "vyrn-internal",
+      "title": "Collect Codex usage",
+      "command": "codex-usage",
+      "description": "Refreshes the local Codex quota, activity, and token cache consumed by the bar.",
+      "tool": "codex-usage",
+      "level": "internal",
+      "requires": "codex"
+    },
+    {
+      "id": "vyrn.opencode-usage.collect",
+      "group": "vyrn-internal",
+      "title": "Collect OpenCode usage",
+      "command": "opencode-usage",
+      "description": "Aggregates local OpenCode sessions into the usage cache consumed by the bar.",
+      "tool": "opencode-usage",
+      "level": "internal",
+      "requires": "opencode"
+    },
+    {
+      "id": "vyrn.ryovm.caps",
+      "group": "vyrn-apps",
+      "title": "Check virtual machine support",
+      "command": "ryovm caps",
+      "description": "Reports the installed virtual machine engine, acceleration, viewer, and helper capabilities as JSON.",
+      "tool": "ryovm",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryovm.setup",
+      "group": "vyrn-apps",
+      "title": "Set up virtual machines",
+      "command": "ryovm setup",
+      "description": "Installs the virtual machine engine, viewer, image builder, and supporting packages.",
+      "tool": "ryovm",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryovm.catalog",
+      "group": "vyrn-apps",
+      "title": "List installable systems",
+      "command": "ryovm catalog",
+      "description": "Prints the Quickemu operating-system catalogue as JSON, refreshing its cache when requested.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.cloud-catalog",
+      "group": "vyrn-apps",
+      "title": "List instant VM images",
+      "command": "ryovm cloud-catalog",
+      "description": "Prints the curated cloud-image catalogue used for instant virtual machines.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.list",
+      "group": "vyrn-apps",
+      "title": "List virtual machines",
+      "command": "ryovm list",
+      "description": "Prints every managed virtual machine and its current state as JSON.",
+      "tool": "ryovm",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryovm.get",
+      "group": "vyrn-apps",
+      "title": "Inspect a virtual machine",
+      "command": "ryovm get <name>",
+      "description": "Prints one machine's system, resources, display, storage, snapshots, and running state as JSON.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.create",
+      "group": "vyrn-apps",
+      "title": "Create a virtual machine",
+      "command": "ryovm create <system> <release>",
+      "description": "Downloads installation media and creates a machine configuration from the Quickemu catalogue.",
+      "tool": "ryovm",
+      "level": "basic",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.instant",
+      "group": "vyrn-apps",
+      "title": "Create an instant VM",
+      "command": "ryovm instant <system>",
+      "description": "Builds a thin cloud-image machine, seeds its VYRN account and tools, then starts it headlessly.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.template",
+      "group": "vyrn-apps",
+      "title": "Create a VM template",
+      "command": "ryovm template <machine>",
+      "description": "Flattens a stopped machine into a read-only template used by fast thin clones.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.templates",
+      "group": "vyrn-apps",
+      "title": "List VM templates",
+      "command": "ryovm templates",
+      "description": "Prints every saved virtual machine template as JSON.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.spawn",
+      "group": "vyrn-apps",
+      "title": "Spawn a VM from a template",
+      "command": "ryovm spawn <template>",
+      "description": "Creates a thin overlay from a saved template and starts it headlessly.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.import",
+      "group": "vyrn-apps",
+      "title": "Import a VM from an ISO",
+      "command": "ryovm import <name> <iso>",
+      "description": "Creates a managed machine from a local ISO outside the download catalogue.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.virtio",
+      "group": "vyrn-apps",
+      "title": "Download Windows VM drivers",
+      "command": "ryovm virtio",
+      "description": "Downloads the VirtIO driver image used by Windows virtual machines.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.launch",
+      "group": "vyrn-apps",
+      "title": "Start a virtual machine",
+      "command": "ryovm launch <name>",
+      "description": "Starts a managed machine with the selected display. Disposable mode discards every disk change at shutdown.",
+      "tool": "ryovm",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryovm.console",
+      "group": "vyrn-apps",
+      "title": "Open a VM console",
+      "command": "ryovm console <name>",
+      "description": "Attaches a graphical SPICE viewer to a running virtual machine.",
+      "tool": "ryovm",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryovm.stop",
+      "group": "vyrn-apps",
+      "title": "Stop a virtual machine",
+      "command": "ryovm stop <name>",
+      "description": "Requests a clean shutdown and waits for disk locks to clear. Force mode can lose unsaved guest data.",
+      "tool": "ryovm",
+      "level": "basic"
+    },
+    {
+      "id": "vyrn.ryovm.config",
+      "group": "vyrn-apps",
+      "title": "Change a VM setting",
+      "command": "ryovm config <name> <key> <value>",
+      "description": "Changes one allowed scalar setting while the machine is stopped. Auto clears the override.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.rename",
+      "group": "vyrn-apps",
+      "title": "Rename a virtual machine",
+      "command": "ryovm rename <old-name> <new-name>",
+      "description": "Renames a stopped machine, its managed directory, and matching disk and media paths.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.resize",
+      "group": "vyrn-apps",
+      "title": "Grow a virtual disk",
+      "command": "ryovm resize <name> <size>",
+      "description": "Grows a stopped machine's virtual disk to a larger M or G size. Shrinking is refused.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.snapshot.list",
+      "group": "vyrn-apps",
+      "title": "List VM snapshots",
+      "command": "ryovm snapshot <name> list",
+      "description": "Prints snapshots stored inside the machine's virtual disk.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.snapshot.create",
+      "group": "vyrn-apps",
+      "title": "Snapshot a virtual machine",
+      "command": "ryovm snapshot <name> create <tag>",
+      "description": "Creates a named disk snapshot while the machine is stopped.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.snapshot.restore",
+      "group": "vyrn-apps",
+      "title": "Restore a VM snapshot",
+      "command": "ryovm snapshot <name> restore <tag>",
+      "description": "Replaces the stopped machine's current disk state with the snapshot. Newer guest changes are lost.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.snapshot.delete",
+      "group": "vyrn-apps",
+      "title": "Delete a VM snapshot",
+      "command": "ryovm snapshot <name> delete <tag>",
+      "description": "Permanently deletes the named disk snapshot.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.seal",
+      "group": "vyrn-apps",
+      "title": "Seal a virtual machine",
+      "command": "ryovm seal <name>",
+      "description": "Marks a stopped machine's current disk state as its reusable clean baseline.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.restore-seal",
+      "group": "vyrn-apps",
+      "title": "Restore a sealed VM",
+      "command": "ryovm restore-seal <name>",
+      "description": "Rolls a stopped machine back to its sealed baseline. Every later guest change is lost.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.usb.list",
+      "group": "vyrn-apps",
+      "title": "List VM USB devices",
+      "command": "ryovm usb list <name>",
+      "description": "Prints host USB devices and whether each is assigned to the named machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.usb.set",
+      "group": "vyrn-apps",
+      "title": "Assign a USB device to a VM",
+      "command": "ryovm usb set <name> <vendor:product> <state>",
+      "description": "Adds or removes a USB device assignment for the next launch of a stopped machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.portfwd.list",
+      "group": "vyrn-apps",
+      "title": "List VM port forwards",
+      "command": "ryovm portfwd list <name>",
+      "description": "Prints host-to-guest port mappings for the named machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.portfwd.add",
+      "group": "vyrn-apps",
+      "title": "Forward a port to a VM",
+      "command": "ryovm portfwd add <name> <host-port:guest-port>",
+      "description": "Adds or replaces a host port mapping for the next launch of a stopped machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.portfwd.remove",
+      "group": "vyrn-apps",
+      "title": "Remove a VM port forward",
+      "command": "ryovm portfwd remove <name> <host-port:guest-port>",
+      "description": "Deletes a host-to-guest port mapping from a stopped machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.ssh",
+      "group": "vyrn-apps",
+      "title": "Print a VM SSH command",
+      "command": "ryovm ssh <name>",
+      "description": "Prints a ready-to-run SSH command with the machine's forwarded port and host-key policy.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.delete",
+      "group": "vyrn-apps",
+      "title": "Delete a virtual machine",
+      "command": "ryovm delete <name>",
+      "description": "Deletes the machine or only its virtual disk. Removed guest data cannot be recovered.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.folder",
+      "group": "vyrn-apps",
+      "title": "Show a VM data folder",
+      "command": "ryovm folder",
+      "description": "Prints the data directory for one machine or the complete virtual machine library.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.icon",
+      "group": "vyrn-internal",
+      "title": "Resolve a VM system icon",
+      "command": "ryovm icon <system>",
+      "description": "Returns a cached system logo, fetching and tinting it when needed.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.prefetch",
+      "group": "vyrn-internal",
+      "title": "Prefetch VM system icons",
+      "command": "ryovm prefetch",
+      "description": "Warms the catalogue icon cache in parallel and prints the available paths as JSON.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.paths",
+      "group": "vyrn-internal",
+      "title": "Read Ryovm data paths",
+      "command": "ryovm paths",
+      "description": "Prints the machine, cache, icon, catalogue, and provider paths as JSON.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.mon.stats",
+      "group": "vyrn-internal",
+      "title": "Read live VM metrics",
+      "command": "ryovm mon <name> stats",
+      "description": "Reads running machine statistics from its monitor and guest-agent sockets.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.mon.power",
+      "group": "vyrn-internal",
+      "title": "Send a VM power action",
+      "command": "ryovm mon <name> power <action>",
+      "description": "Sends a live power action through the machine monitor. Reset can lose unsaved guest data.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.mon.balloon",
+      "group": "vyrn-internal",
+      "title": "Set live VM memory",
+      "command": "ryovm mon <name> balloon <megabytes>",
+      "description": "Changes a running machine's memory balloon target.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.mon.pin",
+      "group": "vyrn-internal",
+      "title": "Pin VM processor threads",
+      "command": "ryovm mon <name> pin <layout>",
+      "description": "Pins running machine threads to the requested processor layout.",
+      "tool": "ryovm",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.lg.open",
+      "group": "vyrn-apps",
+      "title": "Open a GPU passthrough VM",
+      "command": "ryovm lg <name>",
+      "description": "Starts the named GPU-passthrough machine and opens its Looking Glass display.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryovm.lg.list",
+      "group": "vyrn-apps",
+      "title": "List GPU passthrough VMs",
+      "command": "ryovm lg list",
+      "description": "Lists VYRN-managed GPU-passthrough virtual machines.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.lg.create",
+      "group": "vyrn-apps",
+      "title": "Create a GPU passthrough VM",
+      "command": "ryovm lg create --name <name> --os <system> --iso <iso>",
+      "description": "Creates a tuned GPU-passthrough machine through VYRN Hub's hardware backend.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryovm.lg.start",
+      "group": "vyrn-apps",
+      "title": "Start a GPU passthrough VM",
+      "command": "ryovm lg start --name <name>",
+      "description": "Starts a managed GPU-passthrough machine and its Looking Glass display.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryovm.lg.stop",
+      "group": "vyrn-apps",
+      "title": "Stop a GPU passthrough VM",
+      "command": "ryovm lg stop --name <name>",
+      "description": "Stops a managed GPU-passthrough machine.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryovm.lg.remove",
+      "group": "vyrn-apps",
+      "title": "Remove a GPU passthrough VM",
+      "command": "ryovm lg remove --name <name>",
+      "description": "Removes a managed GPU-passthrough machine and can destroy its guest storage.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.lg.status",
+      "group": "vyrn-apps",
+      "title": "Check a GPU passthrough VM",
+      "command": "ryovm lg status --name <name>",
+      "description": "Reports the configuration and lifecycle state of a GPU-passthrough machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.lg.stats",
+      "group": "vyrn-apps",
+      "title": "Read passthrough VM metrics",
+      "command": "ryovm lg stats <name>",
+      "description": "Prints live CPU, memory, disk, and network counters for a running passthrough machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryoport.open",
+      "group": "vyrn-apps",
+      "title": "Open a Ryoport machine",
+      "command": "ryoport <name>",
+      "description": "Starts the named GPU-passthrough machine and opens Looking Glass.",
+      "tool": "ryoport",
+      "level": "basic",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryoport.list",
+      "group": "vyrn-apps",
+      "title": "List Ryoport machines",
+      "command": "ryoport list",
+      "description": "Lists VYRN-managed GPU-passthrough machines.",
+      "tool": "ryoport",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryoport.create",
+      "group": "vyrn-apps",
+      "title": "Create a Ryoport machine",
+      "command": "ryoport create --name <name> --os <system> --iso <iso>",
+      "description": "Creates a tuned GPU-passthrough machine through VYRN's hardware backend.",
+      "tool": "ryoport",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryoport.start",
+      "group": "vyrn-apps",
+      "title": "Start a Ryoport machine",
+      "command": "ryoport start --name <name>",
+      "description": "Starts a managed GPU-passthrough machine and its Looking Glass display.",
+      "tool": "ryoport",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryoport.stop",
+      "group": "vyrn-apps",
+      "title": "Stop a Ryoport machine",
+      "command": "ryoport stop --name <name>",
+      "description": "Stops a managed GPU-passthrough machine.",
+      "tool": "ryoport",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.ryoport.remove",
+      "group": "vyrn-apps",
+      "title": "Remove a Ryoport machine",
+      "command": "ryoport remove --name <name>",
+      "description": "Removes a GPU-passthrough machine and can destroy its guest storage.",
+      "tool": "ryoport",
+      "level": "advanced",
+      "privileged": true,
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryoport.status",
+      "group": "vyrn-apps",
+      "title": "Check a Ryoport machine",
+      "command": "ryoport status --name <name>",
+      "description": "Reports the configuration and lifecycle state of a GPU-passthrough machine.",
+      "tool": "ryoport",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.apply",
+      "group": "vyrn-look",
+      "title": "Recolour the dynamic pointer",
+      "command": "vyrn-cursor-material-recolor",
+      "description": "Rebuilds the selected Material pointer from the wallpaper accent or supplied colour and applies it live.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.full",
+      "group": "vyrn-look",
+      "title": "Rebuild the complete pointer",
+      "command": "vyrn-cursor-material-recolor --full",
+      "description": "Rebuilds both native Wayland and compatibility pointer assets synchronously. The raster pass can take several seconds.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.x11only",
+      "group": "vyrn-internal",
+      "title": "Rebuild compatibility cursors",
+      "command": "vyrn-cursor-material-recolor --x11only",
+      "description": "Runs the locked background raster pass for compatibility applications.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "internal",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-cmd-color-picker.repeat",
+      "group": "vyrn-capture",
+      "title": "Pick several screen colours",
+      "command": "vyrn-cmd-color-picker --repeat",
+      "description": "Keeps copying clicked screen colours until you cancel the picker.",
+      "tool": "vyrn-cmd-color-picker",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-folders.tint-colour",
+      "group": "vyrn-look",
+      "title": "Tint folders with a colour",
+      "command": "vyrn-cmd-folders <hex-colour>",
+      "description": "Builds the folder-icon theme from the supplied hexadecimal colour instead of the wallpaper palette.",
+      "tool": "vyrn-cmd-folders",
+      "level": "advanced",
+      "requires": "papirus-icon-theme"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-google-lens.file",
+      "group": "vyrn-capture",
+      "title": "Search an existing image",
+      "command": "vyrn-cmd-google-lens --file <image>",
+      "description": "Uploads the selected image for visual search and opens the result.",
+      "tool": "vyrn-cmd-google-lens",
+      "level": "advanced",
+      "requires": "curl"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-nightlight.on-temperature",
+      "group": "vyrn-look",
+      "title": "Warm to a temperature",
+      "command": "vyrn-cmd-nightlight on <temperature>",
+      "description": "Turns night light on at the requested colour temperature.",
+      "tool": "vyrn-cmd-nightlight",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-ocr.file",
+      "group": "vyrn-capture",
+      "title": "Copy text from an image file",
+      "command": "vyrn-cmd-ocr --file <image>",
+      "description": "Reads text from the selected image file and copies it to the clipboard.",
+      "tool": "vyrn-cmd-ocr",
+      "level": "advanced",
+      "requires": "tesseract"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-qr-scan.file",
+      "group": "vyrn-capture",
+      "title": "Scan a saved QR image",
+      "command": "vyrn-cmd-qr-scan --file <image>",
+      "description": "Reads a QR code from the selected image, copies its value, and opens web links.",
+      "tool": "vyrn-cmd-qr-scan",
+      "level": "advanced",
+      "requires": "zbar"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.start-station",
+      "group": "vyrn-audio",
+      "title": "Play a chosen radio station",
+      "command": "vyrn-cmd-radio start <station-id>",
+      "description": "Starts the named station and replaces any station already playing.",
+      "tool": "vyrn-cmd-radio",
+      "level": "advanced",
+      "requires": "mpv"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.stop-aside",
+      "group": "vyrn-audio",
+      "title": "Set the radio aside",
+      "command": "vyrn-cmd-radio stop --aside",
+      "description": "Stops playback while remembering the station for the resume command.",
+      "tool": "vyrn-cmd-radio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-radio.toggle-station",
+      "group": "vyrn-audio",
+      "title": "Toggle a chosen station",
+      "command": "vyrn-cmd-radio toggle <station-id>",
+      "description": "Stops the current broadcast or starts the named station.",
+      "tool": "vyrn-cmd-radio",
+      "level": "advanced",
+      "requires": "mpv"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.start-region",
+      "group": "vyrn-capture",
+      "title": "Record a selected region",
+      "command": "vyrn-cmd-record start --region",
+      "description": "Lets you select a screen region, then records it. Desktop audio, microphone audio, and Discord compression can be added with their named flags.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic",
+      "requires": "gpu-screen-recorder"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.start-geometry",
+      "group": "vyrn-capture",
+      "title": "Record an exact region",
+      "command": "vyrn-cmd-record start --region --geometry <geometry>",
+      "description": "Records the supplied width, height, and screen position without opening the region picker.",
+      "tool": "vyrn-cmd-record",
+      "level": "advanced",
+      "requires": "gpu-screen-recorder"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-record.start-monitor",
+      "group": "vyrn-capture",
+      "title": "Record one monitor",
+      "command": "vyrn-cmd-record start --monitor <monitor>",
+      "description": "Records only the named monitor. Desktop audio, microphone audio, and Discord compression can be added with their named flags.",
+      "tool": "vyrn-cmd-record",
+      "level": "basic",
+      "requires": "gpu-screen-recorder"
+    },
+    {
+      "id": "vyrn.ryostage.models-json",
+      "group": "vyrn-look",
+      "title": "Export the image model list",
+      "command": "ryostage models --json",
+      "description": "Prints the Stage model catalogue and install state as JSON.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.cut-model",
+      "group": "vyrn-look",
+      "title": "Cut out with a chosen model",
+      "command": "ryostage cut <input> <output.png> --model <id>",
+      "description": "Removes the image background with the selected local model.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.cut-matting",
+      "group": "vyrn-look",
+      "title": "Cut out fine image detail",
+      "command": "ryostage cut <input> <output.png> --matting",
+      "description": "Uses the matting path to preserve fine hair and translucent image edges.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryostage.install-model",
+      "group": "vyrn-look",
+      "title": "Install one image model",
+      "command": "ryostage install <model>",
+      "description": "Downloads and prepares the named Stage model.",
+      "tool": "ryostage",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.localsend.sh.receive-alias",
+      "group": "vyrn-network",
+      "title": "Receive files under an alias",
+      "command": "localsend.sh receive <alias>",
+      "description": "Advertises the supplied device name on the local network and receives LocalSend transfers.",
+      "tool": "localsend.sh",
+      "level": "advanced",
+      "requires": "curl"
+    },
+    {
+      "id": "vyrn.stash-cobalt.sh.download-mode",
+      "group": "vyrn-apps",
+      "title": "Download media in a mode",
+      "command": "stash-cobalt.sh download <url> <mode>",
+      "description": "Downloads through Cobalt using auto, audio-only, or muted-video mode.",
+      "tool": "stash-cobalt.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-compress.sh.file",
+      "group": "vyrn-apps",
+      "title": "Compress one stashed file",
+      "command": "stash-compress.sh <file>",
+      "description": "Writes a smaller copy beside the selected file and leaves the original unchanged.",
+      "tool": "stash-compress.sh",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.stash-install.sh.file",
+      "group": "vyrn-apps",
+      "title": "Install one stashed file",
+      "command": "stash-install.sh <file>",
+      "description": "Installs the selected supported app or package and removes its source after success unless preservation is enabled.",
+      "tool": "stash-install.sh",
+      "level": "advanced",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-monitor.autoscale-profile",
+      "group": "vyrn-wm",
+      "title": "Autoscale a display profile",
+      "command": "vyrn-monitor autoscale <profile>",
+      "description": "Chooses physical-density scales and saves them under the supplied profile name.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.settle-check",
+      "group": "vyrn-wm",
+      "title": "Check display mode drift",
+      "command": "vyrn-monitor settle --check",
+      "description": "Reports a bad display-link negotiation without changing the live layout.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-monitor.mirror-source",
+      "group": "vyrn-wm",
+      "title": "Mirror a chosen display",
+      "command": "vyrn-monitor mirror <source>",
+      "description": "Mirrors every other connected display from the named source.",
+      "tool": "vyrn-monitor",
+      "level": "advanced",
+      "compositors": ["hyprland"]
+    },
+    {
+      "id": "vyrn.vyrn-bt-audio.list-address",
+      "group": "vyrn-audio",
+      "title": "List one device's codecs",
+      "command": "vyrn-bt-audio list <address>",
+      "description": "Lists active and available codecs for one Bluetooth audio device.",
+      "tool": "vyrn-bt-audio",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-hw-backlight-fix.dry-run",
+      "group": "vyrn-power",
+      "title": "Preview the backlight repair",
+      "command": "vyrn-hw-backlight-fix --dry-run",
+      "description": "Reports the hardware-gated boot repair without changing boot settings.",
+      "tool": "vyrn-hw-backlight-fix",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-gpu.detect-json",
+      "group": "vyrn-power",
+      "title": "Export graphics devices",
+      "command": "vyrn-gpu detect --json",
+      "description": "Prints graphics-device roles and strength order as JSON.",
+      "tool": "vyrn-gpu",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-gpu.order-effective",
+      "group": "vyrn-power",
+      "title": "Show effective graphics order",
+      "command": "vyrn-gpu order --effective",
+      "description": "Prints both the preferred render-device order and the currently saved effective value.",
+      "tool": "vyrn-gpu",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.status-json",
+      "group": "vyrn-power",
+      "title": "Export power settings",
+      "command": "vyrn-power status --json",
+      "description": "Prints battery, PCIe power, and hardware support state as JSON.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.profile.get-one",
+      "group": "vyrn-power",
+      "title": "Read one power profile",
+      "command": "vyrn-power profile get <profile>",
+      "description": "Prints the saved CPU and firmware settings for one profile.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-power.profile.clear-key",
+      "group": "vyrn-power",
+      "title": "Clear one power profile value",
+      "command": "vyrn-power profile clear <profile> <key>",
+      "description": "Deletes one saved profile value so the firmware default takes over.",
+      "tool": "vyrn-power",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.vyrn-power.idle.get-one",
+      "group": "vyrn-power",
+      "title": "Read one idle setting",
+      "command": "vyrn-power idle get <dotted-path>",
+      "description": "Prints one saved setting from the idle policy.",
+      "tool": "vyrn-power",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-docker.container-up-port",
+      "group": "vyrn-apps",
+      "title": "Start Cobalt on a port",
+      "command": "vyrn-docker container-up <port>",
+      "description": "Creates or starts VYRN's fixed local Cobalt container on the requested loopback port.",
+      "tool": "vyrn-docker",
+      "level": "advanced",
+      "privileged": true,
+      "requires": "docker"
+    },
+    {
+      "id": "vyrn.vyrn-cmd-recording-saved.default",
+      "group": "vyrn-internal",
+      "title": "Announce a saved video",
+      "command": "vyrn-cmd-recording-saved <file>",
+      "description": "Shows the normal recording-saved notification for the supplied video.",
+      "tool": "vyrn-cmd-recording-saved",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-reload-cover.begin-boot",
+      "group": "vyrn-internal",
+      "title": "Begin the boot cover",
+      "command": "vyrn-reload-cover begin boot",
+      "description": "Creates a boot cover token and starts the protective surface.",
+      "tool": "vyrn-reload-cover",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-bluetooth-tune.dry-run",
+      "group": "vyrn-internal",
+      "title": "Preview Bluetooth tuning",
+      "command": "vyrn-bluetooth-tune --dry-run",
+      "description": "Reports the Bluetooth configuration changes without applying them.",
+      "tool": "vyrn-bluetooth-tune",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-gpu-lib32.dry-run",
+      "group": "vyrn-internal",
+      "title": "Preview 32-bit GPU packages",
+      "command": "vyrn-gpu-lib32 --dry-run",
+      "description": "Prints the matching 32-bit graphics packages without installing them.",
+      "tool": "vyrn-gpu-lib32",
+      "level": "internal",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-hw-qmk.path",
+      "group": "vyrn-internal",
+      "title": "Check one QMK device",
+      "command": "vyrn-hw-qmk <hidraw-sysfs-path>",
+      "description": "Checks whether the named input device exposes the QMK or VIA control interface.",
+      "tool": "vyrn-hw-qmk",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryostore-install.status-bundle",
+      "group": "vyrn-internal",
+      "title": "Read one bundle's state",
+      "command": "ryostore-install status bundle <id>",
+      "description": "Reports installed and missing items for one catalogue bundle.",
+      "tool": "ryostore-install",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryostore-install.install.bundle-only",
+      "group": "vyrn-internal",
+      "title": "Install selected bundle items",
+      "command": "ryostore-install install bundle <id> --only <names>",
+      "description": "Installs only the comma-separated item names from a catalogue bundle.",
+      "tool": "ryostore-install",
+      "level": "internal",
+      "privileged": true
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.desktop-widget-full",
+      "group": "vyrn-internal",
+      "title": "Place and style a desktop plugin",
+      "command": "vyrn-plugins-place <id> desktopWidget <x> <y> <scale> <locked> <opacity>",
+      "description": "Writes a plugin's desktop position, scale, lock state, and opacity.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.vyrn-plugins-place.sidebar-card-full",
+      "group": "vyrn-internal",
+      "title": "Place and label a sidebar card",
+      "command": "vyrn-plugins-place <id> sidebarCard <tab> <order> <label> <glyph>",
+      "description": "Writes a plugin card's sidebar tab, order, label, and glyph.",
+      "tool": "vyrn-plugins-place",
+      "level": "internal"
+    },
+    {
+      "id": "vyrn.ryovm.catalog-refresh",
+      "group": "vyrn-apps",
+      "title": "Refresh installable systems",
+      "command": "ryovm catalog --refresh",
+      "description": "Refreshes the Quickemu operating-system cache and prints it as JSON.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.create-edition",
+      "group": "vyrn-apps",
+      "title": "Create a VM edition",
+      "command": "ryovm create <system> <release> <edition>",
+      "description": "Downloads installation media and creates the chosen operating-system edition.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.instant-disposable",
+      "group": "vyrn-apps",
+      "title": "Create a disposable instant VM",
+      "command": "ryovm instant <system> --disposable",
+      "description": "Builds and starts a cloud-image machine whose disk changes are discarded after use.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.instant-sealed",
+      "group": "vyrn-apps",
+      "title": "Create a sealed instant VM",
+      "command": "ryovm instant <system> --sealed",
+      "description": "Builds a cloud-image machine and records its clean state as a reusable rollback seal.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "requires": "quickemu"
+    },
+    {
+      "id": "vyrn.ryovm.spawn-disposable",
+      "group": "vyrn-apps",
+      "title": "Spawn a disposable template VM",
+      "command": "ryovm spawn <template> --disposable",
+      "description": "Starts a thin template clone whose disk changes are discarded after use.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.launch-mode",
+      "group": "vyrn-apps",
+      "title": "Start a VM display mode",
+      "command": "ryovm launch <name> <display-mode>",
+      "description": "Starts a managed machine in window, SPICE, or headless display mode.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.ryovm.launch-disposable",
+      "group": "vyrn-apps",
+      "title": "Start a disposable VM",
+      "command": "ryovm launch <name> --disposable",
+      "description": "Starts the machine with a temporary disk overlay and discards every guest change at shutdown.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.stop-force",
+      "group": "vyrn-apps",
+      "title": "Force a virtual machine off",
+      "command": "ryovm stop <name> --force",
+      "description": "Kills the machine when a clean shutdown fails. Unsaved guest data can be lost.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.delete-disk-only",
+      "group": "vyrn-apps",
+      "title": "Delete only a VM disk",
+      "command": "ryovm delete <name> --disk-only",
+      "description": "Permanently removes the machine's virtual disk while retaining its configuration.",
+      "tool": "ryovm",
+      "level": "advanced",
+      "danger": true
+    },
+    {
+      "id": "vyrn.ryovm.folder-machine",
+      "group": "vyrn-apps",
+      "title": "Show one VM data folder",
+      "command": "ryovm folder <name>",
+      "description": "Prints the data directory for the named virtual machine.",
+      "tool": "ryovm",
+      "level": "advanced"
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.apply-colour",
+      "group": "vyrn-look",
+      "title": "Recolour the pointer manually",
+      "command": "vyrn-cursor-material-recolor <hex-colour>",
+      "description": "Rebuilds and applies the selected Material pointer from the supplied colour.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.apply-force",
+      "group": "vyrn-look",
+      "title": "Force dynamic pointer colours",
+      "command": "vyrn-cursor-material-recolor --force",
+      "description": "Rebuilds and applies the Material pointer even when it is not the selected theme.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    },
+    {
+      "id": "vyrn.vyrn-cursor-material-recolor.full-colour",
+      "group": "vyrn-look",
+      "title": "Rebuild a complete pointer colour",
+      "command": "vyrn-cursor-material-recolor <hex-colour> --full",
+      "description": "Synchronously rebuilds both native Wayland and compatibility pointer assets from the supplied colour.",
+      "tool": "vyrn-cursor-material-recolor",
+      "level": "advanced",
+      "editions": ["arch", "cachyos"]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 `Decor` and `Placard` render a shared art set from `ryodecors/` under the
 configured Pictures folder (seeded from `ryoku/assets/ryodecors`; resolved by
-`ryoku/ui/Singletons/Ryodecors.qml`). Every file there is reduced to Ryoku
+`vyrn/ui/Singletons/Ryodecors.qml`). Every file there is reduced to Ryoku
 **bone** (`#e8d8c9`) on a transparent ground, so it composites on any surface
 and reads as one set. These scripts do the reducing.
 

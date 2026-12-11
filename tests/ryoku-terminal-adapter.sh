@@ -17,14 +17,14 @@ done
 
 export HOME="$tmp/home"
 export XDG_CONFIG_HOME="$tmp/config"
-export PATH="$tmp/bin:$repo/ryoku/shell/scripts:/usr/bin"
+export PATH="$tmp/bin:$repo/vyrn/shell/scripts:/usr/bin"
 export RYOKU_TERMINAL_ADAPTER_ARGS="$tmp/args"
 
 run_terminal() {
 	local choice=$1
 	shift
 	printf '{"desktop":{"apps":{"terminal":"%s"}}}\n' "$choice" >"$tmp/config/ryoku/desktop.json"
-	(cd "$tmp/workdir" && "$repo/ryoku/shell/scripts/ryoku-terminal" -- "$@")
+	(cd "$tmp/workdir" && "$repo/vyrn/shell/scripts/ryoku-terminal" -- "$@")
 }
 
 run_terminal kitty
@@ -42,7 +42,7 @@ cmp -s "$tmp/expected" "$tmp/args" || {
 }
 
 rm "$tmp/config/ryoku/desktop.json"
-(cd "$tmp/workdir" && "$repo/ryoku/shell/scripts/ryoku-terminal")
+(cd "$tmp/workdir" && "$repo/vyrn/shell/scripts/ryoku-terminal")
 printf '%s\0kitty\0' "$tmp/workdir" >"$tmp/expected"
 cmp "$tmp/expected" "$tmp/args"
 
@@ -62,7 +62,7 @@ workdir.mkdir()
 arguments = ["program with spaces", "single'quote", 'double"quote', "$HOME",
              "$(touch injected)", "semi;colon", "new\nline", ""]
 command = shlex.join(arguments)
-adapter = repo / "ryoku/shell/scripts/ryoku-terminal"
+adapter = repo / "vyrn/shell/scripts/ryoku-terminal"
 store = tmp / "config/ryoku/desktop.json"
 store.write_text(json.dumps({"desktop": {"apps": {"terminal": "kitty --single-instance"}}}))
 expected = b"\0".join(os.fsencode(s) for s in

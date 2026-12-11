@@ -39,7 +39,7 @@ pkgs.stdenv.mkDerivation {
     # ── Hyprland ───────────────────────────────────────────────
 
     mkdir -p "$cfg/hypr"
-    cp -a ryoku/hyprland/. "$cfg/hypr/"
+    cp -a vyrn/hyprland/. "$cfg/hypr/"
 
     # Qt QML modules are exposed through the system profile on NixOS.
     substituteInPlace "$cfg/hypr/modules/env.lua" \
@@ -50,7 +50,7 @@ pkgs.stdenv.mkDerivation {
     # ── Niri ──────────────────────────────────────────────────
 
     mkdir -p "$cfg/niri"
-    cp -a ryoku/niri/. "$cfg/niri/"
+    cp -a vyrn/niri/. "$cfg/niri/"
 
     # NixOS owns graphical-session lifecycle through its declarative user
     # units. Route every compositor's upstream session handoff through the
@@ -80,7 +80,7 @@ pkgs.stdenv.mkDerivation {
     # ── Main Quickshell shell ──────────────────────────────────
 
     mkdir -p "$cfg/quickshell"
-    cp -a ryoku/shell/quickshell/. "$cfg/quickshell/"
+    cp -a vyrn/shell/quickshell/. "$cfg/quickshell/"
 
     phone_dir="$cfg/quickshell/shell/modules/phone"
     # Not every phone file uses both forms, so a miss per file is expected; the
@@ -118,13 +118,13 @@ pkgs.stdenv.mkDerivation {
     # Nomarchy is a shell-owned compatibility payload. Arch exposes it under
     # /usr/share/ryoku; Nix keeps the same data layout inside desktop-data.
     mkdir -p "$out/share/ryoku/nomarchy"
-    cp -a ryoku/shell/nomarchy/. "$out/share/ryoku/nomarchy/"
+    cp -a vyrn/shell/nomarchy/. "$out/share/ryoku/nomarchy/"
     patchShebangs "$out/share/ryoku/nomarchy"
 
     # ── Ryoku Settings / Hub ───────────────────────────────────
 
     mkdir -p "$cfg/quickshell/hub"
-    cp -a ryoku/hub/quickshell/. "$cfg/quickshell/hub/"
+    cp -a vyrn/hub/quickshell/. "$cfg/quickshell/hub/"
 
     # ── First-party Ryoku apps ─────────────────────────────────
     #
@@ -188,18 +188,18 @@ pkgs.stdenv.mkDerivation {
     # ── Matugen / palette pipeline ─────────────────────────────
 
     mkdir -p "$cfg/matugen"
-    cp -a ryoku/shell/matugen/. "$cfg/matugen/"
+    cp -a vyrn/shell/matugen/. "$cfg/matugen/"
 
     # ── Qt / GTK appearance ────────────────────────────────────
 
     mkdir -p "$cfg/qt6ct"
-    cp ryoku/shell/qt6ct/qt6ct.conf "$cfg/qt6ct/qt6ct.conf"
+    cp vyrn/shell/qt6ct/qt6ct.conf "$cfg/qt6ct/qt6ct.conf"
 
     mkdir -p "$cfg/gtk-3.0"
-    cp ryoku/shell/gtk-3.0/settings.ini "$cfg/gtk-3.0/settings.ini"
+    cp vyrn/shell/gtk-3.0/settings.ini "$cfg/gtk-3.0/settings.ini"
 
     mkdir -p "$cfg/gtk-4.0"
-    cp ryoku/shell/gtk-4.0/settings.ini "$cfg/gtk-4.0/settings.ini"
+    cp vyrn/shell/gtk-4.0/settings.ini "$cfg/gtk-4.0/settings.ini"
 
     # ── Application configs ────────────────────────────────────
 
@@ -278,7 +278,7 @@ pkgs.stdenv.mkDerivation {
 
     # ── Helper binaries used by binds / shell ──────────────────
 
-    for helper in ryoku/hyprland/scripts/ryoku-*; do
+    for helper in vyrn/hyprland/scripts/ryoku-*; do
       [ -f "$helper" ] || continue
 
       install -Dm755 \
@@ -287,9 +287,9 @@ pkgs.stdenv.mkDerivation {
     done
 
     # Keep Awake is compositor-neutral upstream now, so it lives under
-    # ryoku/shell/scripts rather than the Hyprland helper directory.
+    # vyrn/shell/scripts rather than the Hyprland helper directory.
     install -Dm755 \
-      ryoku/shell/scripts/ryoku-cmd-caffeine \
+      vyrn/shell/scripts/ryoku-cmd-caffeine \
       "$out/bin/ryoku-cmd-caffeine"
 
     # NixOS coreutils is a multicall binary and dispatches by argv[0].
@@ -303,7 +303,7 @@ pkgs.stdenv.mkDerivation {
         "exec sleep infinity"
 
     install -Dm755 \
-      ryoku/shell/quickshell/plugins/ryoku-plugins-place \
+      vyrn/shell/quickshell/plugins/ryoku-plugins-place \
       "$out/bin/ryoku-plugins-place"
 
     install -Dm755 \

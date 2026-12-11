@@ -8,7 +8,7 @@ plays free music from YouTube Music. It is a full rebuild of the old pill
 app-list, dropped from the pill so it has the room a Raycast/Alfred-class palette
 needs.
 
-It lives in `ryoku/shell/quickshell/launcher/`, a Quickshell component supervised
+It lives in `vyrn/shell/quickshell/launcher/`, a Quickshell component supervised
 by the `ryoku-shell` daemon (a peer of `pill`/`ryoshot`), kept warm so it opens
 instantly and toggles with `ryoku-shell launcher`.
 

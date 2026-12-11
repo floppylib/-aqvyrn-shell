@@ -75,9 +75,9 @@ EOF
 
   # Quickshell desktop components, Hub's config nested under hub/.
   install -d "$cfg/quickshell"
-  cp -a "$_repo/ryoku/shell/quickshell/." "$cfg/quickshell/"
+  cp -a "$_repo/vyrn/shell/quickshell/." "$cfg/quickshell/"
   install -d "$cfg/quickshell/hub"
-  cp -a "$_repo/ryoku/hub/quickshell/." "$cfg/quickshell/hub/"
+  cp -a "$_repo/vyrn/hub/quickshell/." "$cfg/quickshell/hub/"
 
   # First-party GUI apps: a Quickshell app (ryovm, ryostore) ships its
   # quickshell/ tree as qs -c <name>; a compiled app has a
@@ -142,14 +142,14 @@ EOF
   # content. pure QML, lives on the system import path next to Ryoku.Blobs so
   # plugins (loaded from outside the shell tree) can import it.
   install -d "$pkgdir/usr/lib/qt6/qml/Ryoku/PluginKit"
-  cp -a "$_repo/ryoku/shell/quickshell/plugins/kit/." "$pkgdir/usr/lib/qt6/qml/Ryoku/PluginKit/"
+  cp -a "$_repo/vyrn/shell/quickshell/plugins/kit/." "$pkgdir/usr/lib/qt6/qml/Ryoku/PluginKit/"
   rm -f "$pkgdir/usr/lib/qt6/qml/Ryoku/PluginKit/install.sh"
 
   # Ryoku.Ui: the design system the shell, the Hub and the apps all import.
   # In /usr/lib/qt6/qml so Qt resolves it without an import path, whichever
   # way a surface was launched.
   install -d "$pkgdir/usr/lib/qt6/qml/Ryoku/Ui"
-  cp -a "$_repo/ryoku/ui/." "$pkgdir/usr/lib/qt6/qml/Ryoku/Ui/"
+  cp -a "$_repo/vyrn/ui/." "$pkgdir/usr/lib/qt6/qml/Ryoku/Ui/"
   # install.sh is an authoring-time helper, not runtime QML, so it stays off
   # the Qt import path. The catalog it used to carry now lives once at
   # /usr/share/ryoku/i18n, which every runtime reads.
@@ -165,12 +165,12 @@ EOF
   # bare Hyprland desktop. Pure QML + JS like Ryoku.Ui/PluginKit; strip the
   # authoring-time install.sh and the JS unit test.
   install -d "$pkgdir/usr/lib/qt6/qml/Ryoku/FrameBars"
-  cp -a "$_repo/ryoku/shell/framebars/." "$pkgdir/usr/lib/qt6/qml/Ryoku/FrameBars/"
+  cp -a "$_repo/vyrn/shell/framebars/." "$pkgdir/usr/lib/qt6/qml/Ryoku/FrameBars/"
   rm -f "$pkgdir/usr/lib/qt6/qml/Ryoku/FrameBars/install.sh" "$pkgdir"/usr/lib/qt6/qml/Ryoku/FrameBars/*.test.mjs
 
   # matugen templates (colors.json + kitty + Hyprland from a palette).
   install -d "$cfg/matugen"
-  cp -a "$_repo/ryoku/shell/matugen/." "$cfg/matugen/"
+  cp -a "$_repo/vyrn/shell/matugen/." "$cfg/matugen/"
 
   # browser extension (Ryoku Theme): source plus two assembled unpacked dirs the
   # browser loads from. Native-messaging host is `ryoku-shell browser-host`; the
@@ -193,7 +193,7 @@ EOF
   install -Dm644 "$_repo/ryoku/apps/xfce4/helpers.rc" "$cfg/xfce4/helpers.rc"
   install -Dm644 "$_repo/ryoku/apps/xfce4/helpers/ryoku-terminal.desktop" \
     "$pkgdir/usr/share/xfce4/helpers/ryoku-terminal.desktop"
-  install -Dm644 "$_repo/ryoku/shell/qt6ct/qt6ct.conf"     "$cfg/qt6ct/qt6ct.conf"
+  install -Dm644 "$_repo/vyrn/shell/qt6ct/qt6ct.conf"     "$cfg/qt6ct/qt6ct.conf"
   install -Dm644 "$_repo/ryoku/apps/terminal-shell/env.sh"  "$cfg/ryoku-terminal/env.sh"
   install -Dm644 "$_repo/ryoku/apps/terminal-shell/desktop-display.sh" \
     "$cfg/ryoku-terminal/desktop-display.sh"
@@ -201,11 +201,11 @@ EOF
   install -Dm644 "$_repo/ryoku/apps/bash/rashin.bash"       "$cfg/bash/rashin.bash"
   install -Dm644 "$_repo/ryoku/apps/zsh/ryoku.zsh"          "$cfg/zsh/ryoku.zsh"
   install -Dm644 "$_repo/ryoku/apps/zsh/rashin.zsh"         "$cfg/zsh/rashin.zsh"
-  install -Dm644 "$_repo/ryoku/hub/backend/zshrc"              "$pkgdir/usr/share/ryoku/zsh/zshrc"
+  install -Dm644 "$_repo/vyrn/hub/backend/zshrc"              "$pkgdir/usr/share/ryoku/zsh/zshrc"
   # GTK toolkit baseline for the xsettings-less Wayland session (see the header
   # of each file); materialized and pruned by `ryoku materialize` like qt6ct.conf.
-  install -Dm644 "$_repo/ryoku/shell/gtk-3.0/settings.ini" "$cfg/gtk-3.0/settings.ini"
-  install -Dm644 "$_repo/ryoku/shell/gtk-4.0/settings.ini" "$cfg/gtk-4.0/settings.ini"
+  install -Dm644 "$_repo/vyrn/shell/gtk-3.0/settings.ini" "$cfg/gtk-3.0/settings.ini"
+  install -Dm644 "$_repo/vyrn/shell/gtk-4.0/settings.ini" "$cfg/gtk-4.0/settings.ini"
   install -Dm644 "$_repo/ryoku/apps/btop/btop.conf"       "$cfg/btop/btop.conf"
   install -Dm644 "$_repo/ryoku/apps/starship/starship.toml" "$cfg/starship.toml"
   install -d "$cfg/starship/layouts"
@@ -214,7 +214,7 @@ EOF
     "$cfg/starship/ryoku-colors.toml"
   # session environment: Hyprland sets its own from env.lua, which never reaches
   # niri; the user manager reads this at login, so both compositors get it.
-  install -Dm644 "$_repo/ryoku/shell/environment.d/ryoku-session.conf" \
+  install -Dm644 "$_repo/vyrn/shell/environment.d/ryoku-session.conf" \
     "$cfg/environment.d/ryoku-session.conf"
   install -Dm644 "$_repo/ryoku/apps/fastfetch/config.jsonc" "$cfg/fastfetch/config.jsonc"
   install -Dm644 "$_repo/ryoku/apps/fastfetch/ryoku-colors.json" \
@@ -270,7 +270,7 @@ EOF
     "$pkgdir/usr/share/applications/install-app.desktop"
   # Ryoku Hub: a launcher-searchable entry for the settings surface, so it shows
   # in the app launcher alongside its Super+comma keybind.
-  install -Dm644 "$_repo/ryoku/hub/ryoku-hub.desktop" \
+  install -Dm644 "$_repo/vyrn/hub/ryoku-hub.desktop" \
     "$pkgdir/usr/share/applications/ryoku-hub.desktop"
   install -Dm644 "$_repo/ryoku/assets/brand/logo.svg" \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/ryoku-hub.svg"
@@ -338,13 +338,13 @@ EOF
     local unit
     for unit in ryoku-bootstrap.service ryoku-session.target ryoku-shell.service \
       ryoku-idle.service ryoku-clamshell.service; do
-      install -Dm644 "$_repo/ryoku/shell/systemd/user/$unit" \
+      install -Dm644 "$_repo/vyrn/shell/systemd/user/$unit" \
         "$pkgdir/usr/lib/systemd/user/$unit"
     done
 
     # Materialized copies let a checkout deploy override packaged units.
     install -dm755 "$cfg/systemd/user"
-    cp -a "$_repo/ryoku/shell/systemd/user/." "$cfg/systemd/user/"
+    cp -a "$_repo/vyrn/shell/systemd/user/." "$cfg/systemd/user/"
   fi
 
   # The AI-usage collectors behind the qsbar AI pill ship with ryoku-rashin.
@@ -353,18 +353,18 @@ EOF
     # compositor reads it; the remaining session units are installed above.
 
     # the same file for every user, so a session that never materialized still has it
-    install -Dm644 "$_repo/ryoku/shell/environment.d/ryoku-session.conf" \
+    install -Dm644 "$_repo/vyrn/shell/environment.d/ryoku-session.conf" \
       "$pkgdir/usr/lib/environment.d/99-ryoku-session.conf"
 
     # Route Secret Service activation through the socket-backed user unit.
-    install -Dm644 "$_repo/ryoku/shell/systemd/environment.d/98-ryoku-dbus.conf" \
+    install -Dm644 "$_repo/vyrn/shell/systemd/environment.d/98-ryoku-dbus.conf" \
       "$pkgdir/usr/lib/environment.d/98-ryoku-dbus.conf"
     install -Dm644 \
-      "$_repo/ryoku/shell/xdg/dbus-1/services/org.freedesktop.secrets.service" \
+      "$_repo/vyrn/shell/xdg/dbus-1/services/org.freedesktop.secrets.service" \
       "$pkgdir/usr/share/ryoku/xdg/dbus-1/services/org.freedesktop.secrets.service"
 
     # Resolve localized XDG directories into the systemd user environment.
-    install -Dm755 "$_repo/ryoku/shell/systemd/user-environment-generators/60-ryoku-xdg-dirs" \
+    install -Dm755 "$_repo/vyrn/shell/systemd/user-environment-generators/60-ryoku-xdg-dirs" \
       "$pkgdir/usr/lib/systemd/user-environment-generators/60-ryoku-xdg-dirs"
   fi
 
@@ -410,11 +410,11 @@ EOF
 
   # plugin placement helper: desktop drag + Ryoku Settings call it to persist
   # a plugin's host/position into ~/.config/ryoku/plugins.json.
-  install -Dm755 "$_repo/ryoku/shell/quickshell/plugins/ryoku-plugins-place" \
+  install -Dm755 "$_repo/vyrn/shell/quickshell/plugins/ryoku-plugins-place" \
     "$pkgdir/usr/bin/ryoku-plugins-place"
 
   # The translation catalog, at the one path every runtime reads: the QML
-  # singleton (ryoku/ui/Singletons/I18n.qml), the Go runtime the ryoku CLI and
+  # singleton (vyrn/ui/Singletons/I18n.qml), the Go runtime the ryoku CLI and
   # the installers link (ryoku/i18n/i18n.go) and the installer's shell
   # (installation/backend/lib/i18n.sh). langs.json rides along because it is
   # the list the Hub's language picker draws from.
@@ -519,7 +519,7 @@ EOF
     install -Dm644 "$_repo/system/hardware/bluetooth/54-ryoku-bluetooth-a2dp.rules" \
       "$pkgdir/usr/share/polkit-1/rules.d/54-ryoku-bluetooth-a2dp.rules"
 
-    install -Dm644 "$_repo/ryoku/shell/systemd/user/ryoku-bt-agent.service" \
+    install -Dm644 "$_repo/vyrn/shell/systemd/user/ryoku-bt-agent.service" \
       "$pkgdir/usr/lib/systemd/user/ryoku-bt-agent.service"
   fi
 

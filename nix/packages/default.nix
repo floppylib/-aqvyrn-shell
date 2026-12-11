@@ -209,21 +209,21 @@ let
   pluginKit = mkPureQmlModule {
     pname = "ryoku-plugin-kit";
     moduleName = "PluginKit";
-    sourcePath = "/ryoku/shell/quickshell/plugins/kit";
+    sourcePath = "/vyrn/shell/quickshell/plugins/kit";
     description = "Ryoku shell plugin Qt/QML framework";
   };
 
   frameBars = mkPureQmlModule {
     pname = "ryoku-framebars";
     moduleName = "FrameBars";
-    sourcePath = "/ryoku/shell/framebars";
+    sourcePath = "/vyrn/shell/framebars";
     description = "Ryoku FrameBars Qt/QML module";
   };
 
   wmHyprlandQml = mkPureQmlModule {
     pname = "ryoku-wm-hyprland-qml";
     moduleName = "Wm/Hyprland";
-    sourcePath = "/ryoku/wm/hyprland/qml";
+    sourcePath = "/vyrn/wm/hyprland/qml";
     description = "Ryoku Hyprland-specific Qt/QML bridge module";
   };
 

@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/ryoku/hub"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-cp -a "$repo/ryoku/hub/quickshell" "$work/ryoku/hub"
+cp -a "$repo/vyrn/hub/quickshell" "$work/ryoku/hub"
 cp "$here/fastfetch-store-probe.qml" "$work/ryoku/probe.qml"
 
 QML2_IMPORT_PATH="$work:${QML2_IMPORT_PATH:-$HOME/.local/lib/qt6/qml}" \

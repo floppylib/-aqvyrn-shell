@@ -40,10 +40,10 @@ provider to do.
 
 ## Step 1: the provider
 
-Make `ryoku/wm/<name>/`, a `package main` in Go. Copy the shape of whichever
+Make `vyrn/wm/<name>/`, a `package main` in Go. Copy the shape of whichever
 existing provider is closer to yours, and do not invent a second shape:
-`ryoku/wm/niri/` if your compositor has a socket and a declarative config,
-`ryoku/wm/hyprland/` if it has a CLI and a scripted config.
+`vyrn/wm/niri/` if your compositor has a socket and a declarative config,
+`vyrn/wm/hyprland/` if it has a CLI and a scripted config.
 
 The ten verbs, in plain terms:
 
@@ -74,7 +74,7 @@ test caught it on the second compositor.
 
 ## Step 2: register the name
 
-`ryoku/wm/detect.go` is the only file in the whole repo allowed to know your
+`vyrn/wm/detect.go` is the only file in the whole repo allowed to know your
 compositor exists. Add four things:
 
 - `Provider<Name>`, the name string. This is on-disk contract: it names your

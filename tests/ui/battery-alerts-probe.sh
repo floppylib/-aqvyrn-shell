@@ -6,7 +6,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/services" "$work/Ryoku/Ui/Singletons" "$work/bin" "$work/run"
 chmod 700 "$work/run"
-cp "$repo/ryoku/shell/quickshell/shell/services/"{BatteryAlerts.qml,BatteryAlertPolicy.js} "$work/services/"
+cp "$repo/vyrn/shell/quickshell/shell/services/"{BatteryAlerts.qml,BatteryAlertPolicy.js} "$work/services/"
 cat > "$work/services/qmldir" <<'QML'
 singleton BatteryAlerts BatteryAlerts.qml
 singleton Battery Battery.qml

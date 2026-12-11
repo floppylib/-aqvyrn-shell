@@ -11,7 +11,7 @@ pkgs.stdenv.mkDerivation {
   pname = "ryoku-shell";
   version = "unstable";
 
-  src = src + "/ryoku/shell/ipc";
+  src = src + "/vyrn/shell/ipc";
 
   nativeBuildInputs = [
     pkgs.go

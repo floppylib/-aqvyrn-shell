@@ -16,7 +16,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-script="$here/../ryoku/shell/scripts/stash-cobalt.sh"
+script="$here/../vyrn/shell/scripts/stash-cobalt.sh"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 fail() {

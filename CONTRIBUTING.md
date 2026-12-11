@@ -23,8 +23,8 @@ Read these first, then keep them open while you work:
   appears once. Search before adding; if a thing exists, reference it rather than
   copying it.
 - **A compositor's config is in its own language.** Hyprland is Lua modules
-  under `ryoku/hyprland/`, niri is KDL under `ryoku/niri/`, one concern per file
-  and never a hand-written `hyprland.conf`. Nothing outside `ryoku/wm/` may name
+  under `vyrn/hyprland/`, niri is KDL under `vyrn/niri/`, one concern per file
+  and never a hand-written `hyprland.conf`. Nothing outside `vyrn/wm/` may name
   a compositor: ask capabilities.
 - **One concern per file.** A Lua module does one thing; a QML component is one
   component in one file.
@@ -41,10 +41,10 @@ Ryoku is developed on a running Ryoku machine, or Arch running Hyprland or niri.
 Edit the repository, deploy, and test live:
 
 ```bash
-ryoku/shell/dev-run.sh       # build ryoku-shell and run it from the checkout (hot reload)
-ryoku/shell/dev-binds.sh on  # bind the shell keys for this session
-ryoku/shell/dev-stop.sh      # stop the dev shell
-ryoku/shell/deploy.sh        # lay the repo configs into ~/.config one way
+vyrn/shell/dev-run.sh       # build ryoku-shell and run it from the checkout (hot reload)
+vyrn/shell/dev-binds.sh on  # bind the shell keys for this session
+vyrn/shell/dev-stop.sh      # stop the dev shell
+vyrn/shell/deploy.sh        # lay the repo configs into ~/.config one way
 ```
 
 `dev-run.sh` leaves your own `~/.config` untouched. Use `deploy.sh` to apply the
@@ -56,25 +56,25 @@ full set, or let the installer's deploy step do it on a fresh machine.
   for toolchains, `hardware` per profile, `aur` for the AUR). Prefer the official
   repositories over the AUR when both have it.
 - A **keybind or compositor concern**: a module in the active compositor's
-  config (`ryoku/hyprland/modules/` in Lua, `ryoku/niri/` in KDL), one concern
+  config (`vyrn/hyprland/modules/` in Lua, `vyrn/niri/` in KDL), one concern
   per file. A capability the desktop must learn is a new field on the provider's
-  `caps`, never a name test outside `ryoku/wm/`.
-- A **shell surface**: a new component under `ryoku/shell/quickshell/`, with any
-  state wired through `ryoku-shell` (`ryoku/shell/ipc/`).
+  `caps`, never a name test outside `vyrn/wm/`.
+- A **shell surface**: a new component under `vyrn/shell/quickshell/`, with any
+  state wired through `ryoku-shell` (`vyrn/shell/ipc/`).
 - A **system helper**: a `ryoku-<thing>` script under `system/hardware/.../`,
   installed via `install_bin` in `installation/backend/lib/deploy.sh`, and invoked
   by name from Lua autostart or a keybind.
 
 ## Working on a compositor
 
-The desktop reaches a compositor only through the seam at `ryoku/wm/`, and that
+The desktop reaches a compositor only through the seam at `vyrn/wm/`, and that
 is the only place a compositor name may appear. The shell, Hub, CLI and
 lockscreen ask what a compositor *can do*, never which one is running.
 
 | Compositor | Provider | Config payload |
 |---|---|---|
-| niri | `ryoku/wm/niri/` | `ryoku/niri/` (KDL) |
-| Hyprland | `ryoku/wm/hyprland/` | `ryoku/hyprland/` (Lua) |
+| niri | `vyrn/wm/niri/` | `vyrn/niri/` (KDL) |
+| Hyprland | `vyrn/wm/hyprland/` | `vyrn/hyprland/` (Lua) |
 
 A provider declares its own settings rows (`schema`), keybinds (`binds`) and
 package list (`caps`). The Hub renders the rows through the shared renderer, so
@@ -101,12 +101,12 @@ Then run the gates that match what you touched. They are not optional; the hooks
 run them too:
 
 - `bin/ryoku-dev-verify-wm-isolation` no compositor name leaks outside
-  `ryoku/wm/`.
+  `vyrn/wm/`.
 - `bin/ryoku-dev-verify-delivery` every shipped config reaches users.
 - `bin/ryoku-dev-lint-qml <config-root>` the QML you changed still loads (on a
   dev box after `ryoku deploy`, where the Qt modules resolve).
 - `go build ./... && go vet ./... && go test ./...` in each Go module you
-  touched (`ryoku/wm`, `ryoku/cli`, `ryoku/shell/ipc`, `ryoku/hub/backend`,
+  touched (`ryoku/wm`, `ryoku/cli`, `vyrn/shell/ipc`, `vyrn/hub/backend`,
   ...).
 
 Go programs (the TUI, `ryoku-shell`, `ryoku-hub`) and the `Ryoku.Blobs` QML plugin

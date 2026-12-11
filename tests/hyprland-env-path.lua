@@ -1,4 +1,4 @@
-local source = "ryoku/hyprland/modules/env.lua"
+local source = "vyrn/hyprland/modules/env.lua"
 local home = "/home/ryoku-test"
 local local_bin = home .. "/.local/bin"
 

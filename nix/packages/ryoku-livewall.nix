@@ -4,7 +4,7 @@ pkgs.stdenv.mkDerivation {
   pname = "ryoku-livewall";
   version = "unstable";
 
-  src = src + "/ryoku/shell/livewall";
+  src = src + "/vyrn/shell/livewall";
 
   nativeBuildInputs = [
     pkgs.pkg-config

@@ -28,8 +28,8 @@ ex=(
 	':(exclude).prowl/'
 	':(exclude)*/vendor/*'
 	':(exclude)ryoku/i18n/catalog/'
-	':(exclude)ryoku/shell/quickshell/shima-overlay/*.patch'
-	':(exclude)ryoku/shell/quickshell/inir/patches/*.patch'
+	':(exclude)vyrn/shell/quickshell/shima-overlay/*.patch'
+	':(exclude)vyrn/shell/quickshell/inir/patches/*.patch'
 )
 
 fail=0
@@ -53,10 +53,10 @@ report() {
 #    and the leaf scripts that speak its IPC) delivered by ryoku-desktop-hyprland;
 #    tests/ and the launcher's qa/ harness stub or drive a live compositor to
 #    exercise it, the way a human tester would. The compositor-neutral helpers
-#    live in ryoku/shell/scripts and reach a compositor only through `ryoku wm`.
+#    live in vyrn/shell/scripts and reach a compositor only through `ryoku wm`.
 report 'hyprctl / HYPRLAND_INSTANCE_SIGNATURE / .socket2.sock (route through wm.Client)' \
 	'hyprctl|HYPRLAND_INSTANCE_SIGNATURE|\.socket2\.sock' \
-	':(exclude)ryoku/wm/*' ':(exclude)ryoku/hyprland/*' \
+	':(exclude)vyrn/wm/*' ':(exclude)vyrn/hyprland/*' \
 	':(exclude)tests/*' ':(exclude)*/qa/*'
 
 # 2. the compositor's own QML: the Ryoku.Wm.<name> facade replaces it everywhere
@@ -64,7 +64,7 @@ report 'hyprctl / HYPRLAND_INSTANCE_SIGNATURE / .socket2.sock (route through wm.
 #    singleton, so keying on it also covers every Hyprland.<member> call.
 report 'import Quickshell.Hyprland (import Ryoku.Wm.Hyprland instead)' \
 	'import[[:space:]]+Quickshell\.Hyprland' \
-	'*.qml' ':(exclude)ryoku/wm/hyprland/qml/*'
+	'*.qml' ':(exclude)vyrn/wm/hyprland/qml/*'
 
 # 3. compositor identity in a conditional: gate on a capability, not on which
 #    compositor it is. A name in a string or a path (a migrator naming what it
@@ -73,7 +73,7 @@ report 'import Quickshell.Hyprland (import Ryoku.Wm.Hyprland instead)' \
 #    is the Hyprland payload; ryoku-shell-installer reads foreign configs by name.
 report 'isHyprland / isNiri or a compositor name compared or switched on' \
 	'\b[iI]s(Hyprland|Niri)\b|[=!]=+[[:space:]]*"(hyprland|niri)"|"(hyprland|niri)"[[:space:]]*[=!]=+|[=!]=+[[:space:]]*(hyprland|niri)([[:space:]);]|$)|^[[:space:]]*"?(hyprland|niri)"?\)|\bcase[[:space:]]+"?(hyprland|niri)"?[[:space:]:)]' \
-	':(exclude)ryoku/hyprland/*' ':(exclude)ryoku-shell-installer/*'
+	':(exclude)vyrn/hyprland/*' ':(exclude)ryoku-shell-installer/*'
 
 # 4. a capability named after a compositor (the niriBackdropSupported mistake):
 #    capabilities describe behaviour, never a compositor. Allowed nowhere.

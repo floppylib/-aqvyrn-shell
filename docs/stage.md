@@ -10,9 +10,9 @@ Names, so the parts are findable:
 
 | Part | Name | Where |
 |---|---|---|
-| The feature and editor | **Stage** | `ryoku/shell/quickshell/shell/modules/stage/`, `ryoku/shell/quickshell/stage/` |
-| The cut-out engine helper | **`ryostage`** | `ryoku/shell/scripts/ryostage`, shipped to `/usr/bin` |
-| The daemon module | `stage` topic and verbs | `ryoku/shell/ipc/stage.go`, `stage_job.go` |
+| The feature and editor | **Stage** | `vyrn/shell/quickshell/shell/modules/stage/`, `vyrn/shell/quickshell/stage/` |
+| The cut-out engine helper | **`ryostage`** | `vyrn/shell/scripts/ryostage`, shipped to `/usr/bin` |
+| The daemon module | `stage` topic and verbs | `vyrn/shell/ipc/stage.go`, `stage_job.go` |
 | The settings | `~/.config/ryoku/stage.json` | user-owned, GUI-managed, never materialized |
 | Per-wallpaper scene state | `~/.local/state/ryoku/stage-walls.json` | daemon-owned |
 | Artifacts | `~/Pictures/Stage/<stem>/` | the user's files, one folder per wallpaper |

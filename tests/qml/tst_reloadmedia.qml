@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../../ryoku/shell/quickshell/reload-cover" as Reload
+import "../../vyrn/shell/quickshell/reload-cover" as Reload
 
 Item {
     id: root
@@ -45,7 +45,7 @@ Item {
         }
 
         function test_missing_enabled_defaults_to_custom_media() {
-            const source = Qt.resolvedUrl("../../ryoku/shell/quickshell/reload-cover/assets/logo.png")
+            const source = Qt.resolvedUrl("../../vyrn/shell/quickshell/reload-cover/assets/logo.png")
             const item = makeMedia({ path: String(source), name: "logo.png", kind: "image", bytes: 1 })
             tryCompare(item, "customReady", true, 3000)
             compare(item.showingDefault, false)
@@ -58,7 +58,7 @@ Item {
         }
 
         function test_disabled_custom_image_keeps_default_and_releases_decoders() {
-            const source = Qt.resolvedUrl("../../ryoku/shell/quickshell/reload-cover/assets/logo.png")
+            const source = Qt.resolvedUrl("../../vyrn/shell/quickshell/reload-cover/assets/logo.png")
             const enabled = { path: String(source), name: "logo.png", kind: "image", bytes: 1, enabled: true }
             const item = makeMedia({ path: enabled.path, name: enabled.name, kind: enabled.kind, bytes: enabled.bytes, enabled: false })
             wait(500)
@@ -89,7 +89,7 @@ Item {
         }
 
         function test_animated_image_becomes_custom_media() {
-            const source = Qt.resolvedUrl("../../ryoku/hub/quickshell/art/tiling-dwindle.gif")
+            const source = Qt.resolvedUrl("../../vyrn/hub/quickshell/art/tiling-dwindle.gif")
             const item = makeMedia({ path: String(source), name: "tiling-dwindle.gif", kind: "animated", bytes: 1 })
             tryCompare(item, "customReady", true, 3000)
             compare(item.showingDefault, false)
@@ -103,7 +103,7 @@ Item {
         }
 
         function test_failure_phase_forces_default() {
-            const source = Qt.resolvedUrl("../../ryoku/shell/quickshell/reload-cover/assets/logo.png")
+            const source = Qt.resolvedUrl("../../vyrn/shell/quickshell/reload-cover/assets/logo.png")
             const item = makeMedia({ path: String(source), name: "logo.png", kind: "image", bytes: 1 })
             tryCompare(item, "customReady", true, 3000)
             item.forceDefault = true

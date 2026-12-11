@@ -121,7 +121,7 @@ plugin nobody in Ryoku has seen still gets a native control for every option.
 
 ## Key sounds
 
-`ryoku/hyprland/plugins/keysounds/` is the one compositor plugin authored in
+`vyrn/hyprland/plugins/keysounds/` is the one compositor plugin authored in
 this repo: a sound on every key press through libcanberra, from a profile of
 samples. `main.cpp` is the plugin; the eleven shipped profiles are recordings
 of real switches (Cherry MX blue/brown/black/red, Topre, NK Cream, Holy Panda,
@@ -181,6 +181,6 @@ ryoku-hub desktop plugins remove <id>
 
 `rebuild` and `add` log to stderr and print a JSON summary
 (`{"built","skipped","failed"}`) on stdout. The bundled registry, the receipts
-and the roster live in `ryoku/hub/backend/hyprplugins.go`; the builder in
+and the roster live in `vyrn/hub/backend/hyprplugins.go`; the builder in
 `hyprplugins_build.go`; the store fields (`plugins.keysounds`,
 `plugins.extra`) and the Lua emission in `hypr.go`.

@@ -1,6 +1,6 @@
 import QtQuick
-import "../ryoku/shell/quickshell/shell/modules/desktop" as Desktop
-import "../ryoku/shell/quickshell/shell/modules/wallpaper" as Wallpaper
+import "../vyrn/shell/quickshell/shell/modules/desktop" as Desktop
+import "../vyrn/shell/quickshell/shell/modules/wallpaper" as Wallpaper
 
 Item {
     id: root

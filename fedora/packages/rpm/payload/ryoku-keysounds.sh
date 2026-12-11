@@ -7,7 +7,7 @@ _repo="$startdir/../../../.."
 # (ryoku-keysounds-profiles), shared with niri's engine, so this package depends
 # on that one instead of owning a second copy of /usr/share/ryoku/keysounds.
 build() {
-  cp -a "$_repo/ryoku/hyprland/plugins/keysounds" "$srcdir/keysounds"
+  cp -a "$_repo/vyrn/hyprland/plugins/keysounds" "$srcdir/keysounds"
   make -C "$srcdir/keysounds" keysounds.so
 }
 
@@ -16,8 +16,8 @@ package() {
     "$pkgdir/usr/lib/hyprland/plugins/keysounds.so"
   install_plugin_abi keysounds
   install -Dm644 -t "$pkgdir/usr/share/ryoku/hypr-plugins/keysounds" \
-    "$_repo/ryoku/hyprland/plugins/keysounds/main.cpp" \
-    "$_repo/ryoku/hyprland/plugins/keysounds/Makefile" \
-    "$_repo/ryoku/hyprland/plugins/keysounds/hyprpm.toml" \
-    "$_repo/ryoku/hyprland/plugins/keysounds/README.md"
+    "$_repo/vyrn/hyprland/plugins/keysounds/main.cpp" \
+    "$_repo/vyrn/hyprland/plugins/keysounds/Makefile" \
+    "$_repo/vyrn/hyprland/plugins/keysounds/hyprpm.toml" \
+    "$_repo/vyrn/hyprland/plugins/keysounds/README.md"
 }

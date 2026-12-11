@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "libraries": [
+    {
+      "id": "vyrn",
+      "label": "VYRN",
+      "groups": [
+        { "id": "vyrn-updates", "label": "Updates & recovery" },
+        { "id": "vyrn-repair", "label": "Repair & diagnose" },
+        { "id": "vyrn-shell", "label": "Shell & desktop" },
+        { "id": "vyrn-bar", "label": "Bar & dock" },
+        { "id": "vyrn-look", "label": "Wallpaper & colours" },
+        { "id": "vyrn-wm", "label": "Windows & displays" },
+        { "id": "vyrn-input", "label": "Keyboard & input" },
+        { "id": "vyrn-power", "label": "Power, GPU & hardware" },
+        { "id": "vyrn-audio", "label": "Audio" },
+        { "id": "vyrn-network", "label": "Network & sharing" },
+        { "id": "vyrn-capture", "label": "Capture & quick tools" },
+        { "id": "vyrn-apps", "label": "Apps & extras" },
+        { "id": "vyrn-plugins", "label": "Plugins & store" },
+        { "id": "vyrn-security", "label": "Keyring & security" },
+        { "id": "vyrn-rashin", "label": "Rashin (AI)" },
+        { "id": "vyrn-phone", "label": "Phone" },
+        { "id": "vyrn-import", "label": "Import, rices & profiles" },
+        { "id": "vyrn-internal", "label": "Internal (used by VYRN itself)" }
+      ]
+    },
+    {
+      "id": "linux",
+      "label": "Linux",
+      "groups": [
+        { "id": "linux-help", "label": "Getting help" },
+        { "id": "linux-navigate", "label": "Moving around" },
+        { "id": "linux-files", "label": "Files & folders" },
+        { "id": "linux-text", "label": "Reading & editing text" },
+        { "id": "linux-search", "label": "Finding things" },
+        { "id": "linux-permissions", "label": "Permissions & sudo" },
+        { "id": "linux-packages", "label": "Software & packages" },
+        { "id": "linux-services", "label": "Services & logs" },
+        { "id": "linux-processes", "label": "Processes & performance" },
+        { "id": "linux-system", "label": "System & hardware info" },
+        { "id": "linux-disks", "label": "Disks & storage" },
+        { "id": "linux-network", "label": "Network & internet" },
+        { "id": "linux-archives", "label": "Archives & compression" },
+        { "id": "linux-users", "label": "Users & groups" },
+        { "id": "linux-shell", "label": "Shell skills" },
+        { "id": "linux-power", "label": "Power & session" },
+        { "id": "linux-git", "label": "Git basics" }
+      ]
+    }
+  ]
+}

@@ -304,7 +304,7 @@ installs adopt the guard on update.
 ## materialize: the config a user receives
 
 `ryoku materialize` lays the package's base config (`/usr/share/ryoku/config`,
-mirrored by `ryoku/shell/deploy.sh` on a dev box) into `~/.config`:
+mirrored by `vyrn/shell/deploy.sh` on a dev box) into `~/.config`:
 
 - Every shipped file is copied over on every update (the previous Ryoku copy is
   clobbered) and files dropped from a release are pruned; `~/.config/quickshell`
@@ -467,7 +467,7 @@ answers the same diff read-only, so two machines can be compared line by line.
 ## More than one compositor
 
 A box can have every compositor installed and switch between them. Update, doctor
-and recovery reach the compositor only through the seam (`ryoku/wm/`), so none of
+and recovery reach the compositor only through the seam (`vyrn/wm/`), so none of
 them names one. Update and doctor keep the inactive compositor's config
 untouched; recovery deliberately resets every installed one.
 
@@ -592,7 +592,7 @@ second channel state to drift from it:
 - `ryoku track unstable` turns a box into a **source testing box**. It checks
   out `unstable-dev` from `https://github.com/ryoku-dev/ryoku.git` under
   `~/ryoku-arch`; `bin/ryoku-track` installs the host toolchain, and
-  `ryoku/shell/deploy.sh` builds and deploys the checkout. Updates fast-forward
+  `vyrn/shell/deploy.sh` builds and deploys the checkout. Updates fast-forward
   only to the last commit the Testing gate passed. A bot-authored
   `release: bump unstable to ...` commit on top does not hold the source lane.
   When the gate cannot be read, `ryoku update` keeps the desktop that is
@@ -804,7 +804,7 @@ quiet. `tests/ryoku-discord.sh` builds every kind of message offline.
   it was installed with: the lock shipped fixes for weeks that no updated box
   ever received.
 - **A system path a package owns may exist unowned first, and the update adopts
-  it.** The ISO installer and `ryoku/shell/deploy.sh` seed some paths before a
+  it.** The ISO installer and `vyrn/shell/deploy.sh` seed some paths before a
   package owns them: the privileged helpers and their polkit rules, the Plymouth
   theme, the shipped boot configs and lockscreen bundle, Wayfire's baseline
   config, portal routing, window-decoration plugin and plugin metadata (a

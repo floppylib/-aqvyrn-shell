@@ -3,7 +3,7 @@
 # actually handled by the daemon. no silent no-op keys.
 #
 #   ryoku-dev-audit-shell-binds --check     fail on any unhandled command
-#   ryoku-dev-audit-shell-binds --refresh   rewrite ryoku/shell/ipc/ipc-surface.txt
+#   ryoku-dev-audit-shell-binds --refresh   rewrite vyrn/shell/ipc/ipc-surface.txt
 #
 # handled set comes from the daemon source (pillSurfaces map keys, the
 # dispatch/route switch cases, and the strings.HasPrefix arms that verbs taking
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 ROOT=${RYOKU_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
-ipc_dir="$ROOT/ryoku/shell/ipc"
+ipc_dir="$ROOT/vyrn/shell/ipc"
 hypr_dir="$ROOT/ryoku/hyprland"
 manifest="$ipc_dir/ipc-surface.txt"
 

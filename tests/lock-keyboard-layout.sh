@@ -34,8 +34,8 @@ PY
 srv=$!
 for _ in $(seq 50); do [ -S "$tmp/runtime/ryoku-shell.sock" ] && break; sleep 0.1; done
 PATH="$tmp/bin:$PATH" XDG_RUNTIME_DIR="$tmp/runtime" HOME="$tmp" QT_QPA_PLATFORM=offscreen \
-    QML_IMPORT_PATH="$tmp/imports:$root/ryoku/shell/quickshell:${QML_IMPORT_PATH:-}" \
-    QML2_IMPORT_PATH="$tmp/imports:$root/ryoku/shell/quickshell:${QML2_IMPORT_PATH:-}" \
+    QML_IMPORT_PATH="$tmp/imports:$root/vyrn/shell/quickshell:${QML_IMPORT_PATH:-}" \
+    QML2_IMPORT_PATH="$tmp/imports:$root/vyrn/shell/quickshell:${QML2_IMPORT_PATH:-}" \
     XDG_CONFIG_HOME="$tmp/config" timeout 20s qs -p "$tmp/shell.qml" > "$tmp/output" 2>&1 || {
         cat "$tmp/output"
         exit 1

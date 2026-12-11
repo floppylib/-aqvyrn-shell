@@ -97,7 +97,7 @@ checkout, so the map ships as a snapshot:
   the exact release tree and installs the result to
   `/usr/share/ryoku/rashin/ryoku-repo.md`. A system update replaces the
   snapshot with the new release's, and the post-update reindex folds it in.
-- **Dev checkout:** `ryoku/shell/deploy.sh` writes the same snapshot to
+- **Dev checkout:** `vyrn/shell/deploy.sh` writes the same snapshot to
   `~/.local/state/ryoku/rashin-repo.md` on every deploy.
 - **Live regeneration:** with `RYOKU_RASHIN_REPO` pointing at a checkout,
   reindex regenerates the map from the tree instead of copying a snapshot.

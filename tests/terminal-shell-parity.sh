@@ -11,12 +11,12 @@ need() { command -v "$1" >/dev/null || fail "$1 is not installed"; }
 if grep -RqsE '^[[:space:]]*shell[[:space:]]+/usr/bin/(fish|bash|zsh)([[:space:]]|$)' "$repo/ryoku/apps"; then
   fail "a terminal emulator pins a shell instead of following the account choice"
 fi
-grep -Fq 'apps/kitty/kitty.conf' "$repo/ryoku/shell/deploy.sh" ||
+grep -Fq 'apps/kitty/kitty.conf' "$repo/vyrn/shell/deploy.sh" ||
   fail "dev deploy does not refresh Kitty's shell policy"
 bash_cfg=$repo/ryoku/apps/bash/ryoku.bash
 grep -Fq '{ "type": "command", "key": "SHELL"' "$repo/ryoku/apps/fastfetch/config.jsonc" ||
   fail "Fastfetch shell readout does not follow the selected session shell"
-grep -Fq 'apps/fastfetch/config.jsonc' "$repo/ryoku/shell/deploy.sh" ||
+grep -Fq 'apps/fastfetch/config.jsonc' "$repo/vyrn/shell/deploy.sh" ||
   fail "dev deploy does not refresh Fastfetch's shell readout"
 fzf_line=$(grep -n 'fzf --bash' "$bash_cfg" | sed -n '1s/:.*//p')
 ble_line=$(grep -n '/usr/share/blesh/ble.sh' "$bash_cfg" | sed -n '1s/:.*//p')

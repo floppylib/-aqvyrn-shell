@@ -9,8 +9,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OVERLAY = ROOT / "ryoku/shell/quickshell/shima-overlay"
-SCRIPTS = ROOT / "ryoku/shell/scripts"
+OVERLAY = ROOT / "vyrn/shell/quickshell/shima-overlay"
+SCRIPTS = ROOT / "vyrn/shell/scripts"
 ARCHIVE = os.environ.get("SHIMA_TEST_ARCHIVE")
 
 
@@ -24,9 +24,9 @@ class ShimaPinnedSourceTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256((OVERLAY / "shima-overview-terminal.patch").read_bytes()).hexdigest(), meta["overview_patch_sha256"])
 
     def test_legacy_shell_remains_untouched(self):
-        self.assertFalse((ROOT / "ryoku/shell/quickshell/shima").exists())
-        self.assertTrue((ROOT / "ryoku/shell/quickshell/inir/ShellIrisPanels.qml").is_file())
-        self.assertTrue((ROOT / "ryoku/shell/quickshell/shell/modules/bar/barstyles/iris/Scene.qml").is_file())
+        self.assertFalse((ROOT / "vyrn/shell/quickshell/shima").exists())
+        self.assertTrue((ROOT / "vyrn/shell/quickshell/inir/ShellIrisPanels.qml").is_file())
+        self.assertTrue((ROOT / "vyrn/shell/quickshell/shell/modules/bar/barstyles/iris/Scene.qml").is_file())
 
     def test_upstream_services_are_not_installed(self):
         files = (OVERLAY / "runtime-files.txt").read_text().splitlines()
@@ -36,7 +36,7 @@ class ShimaPinnedSourceTest(unittest.TestCase):
         self.assertTrue((SCRIPTS / "ryoku-shima-install").is_file())
 
     def test_supervisor_falls_back_without_opt_in(self):
-        code = (ROOT / "ryoku/shell/ipc/shima.go").read_text()
+        code = (ROOT / "vyrn/shell/ipc/shima.go").read_text()
         self.assertIn('os.Getenv("RYOKU_SHIMA_UPSTREAM") != "1"', code)
         self.assertIn("fallbackShima(", code)
         self.assertIn("terminateDesktop(", code)

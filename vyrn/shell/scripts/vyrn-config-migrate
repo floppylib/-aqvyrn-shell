@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+home="$HOME"
+migrate_tree() {
+    old="$1"
+    new="$2"
+    [[ -d "$old" && ! -L "$old" ]] || return 0
+    mkdir -p "$(dirname "$new")"
+    if [[ -d "$new" ]]; then
+        # Merge missing files only: never overwrite newer VYRN settings.
+        cp -a -n "$old/." "$new/"
+        backup="$old.legacy-backup"
+        if [[ -e "$backup" ]]; then
+            backup="$old.legacy-backup-$(date +%Y%m%d%H%M%S)"
+        fi
+        mv "$old" "$backup"
+        ln -s "$new" "$old"
+    else
+        mv "$old" "$new"
+        ln -s "$new" "$old"
+    fi
+}
+
+config="$XDG_CONFIG_HOME"
+if [[ -z "$config" ]]; then config="$home/.config"; fi
+cache="$XDG_CACHE_HOME"
+if [[ -z "$cache" ]]; then cache="$home/.cache"; fi
+state="$XDG_STATE_HOME"
+if [[ -z "$state" ]]; then state="$home/.local/state"; fi
+data="$XDG_DATA_HOME"
+if [[ -z "$data" ]]; then data="$home/.local/share"; fi
+
+migrate_tree "$config/ryoku" "$config/vyrn"
+migrate_tree "$cache/ryoku" "$cache/vyrn"
+migrate_tree "$state/ryoku" "$state/vyrn"
+migrate_tree "$data/ryoku" "$data/vyrn"

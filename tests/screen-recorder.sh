@@ -16,7 +16,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 bin="$tmp/bin"
 mkdir -p "$bin" "$tmp/under-test" "$tmp/lib"
 # A copy, so the post-save hook resolves to the stand-in below, not its sibling.
-cp "$repo/ryoku/shell/scripts/ryoku-cmd-record" "$tmp/under-test/ryoku-cmd-record"
+cp "$repo/vyrn/shell/scripts/ryoku-cmd-record" "$tmp/under-test/ryoku-cmd-record"
 recorder="$tmp/under-test/ryoku-cmd-record"
 events="$tmp/events"
 argv_file="$tmp/gsr-argv"

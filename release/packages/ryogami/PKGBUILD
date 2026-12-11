@@ -8,8 +8,8 @@
 # here and installed onto the QML import path; the daemon spawns it through
 # quickshell. Wallpaper Engine scenes render through skwd-paper.
 #
-# built from the in-repo Go module at ryoku/shell/ryogami/daemon and the picker
-# module at ryoku/shell/ryogami/picker, no tarball fetched. publish CI runs
+# built from the in-repo Go module at vyrn/shell/ryogami/daemon and the picker
+# module at vyrn/shell/ryogami/picker, no tarball fetched. publish CI runs
 # makepkg inside this dir against a full checkout, so the repo root is three
 # levels up; go and the picker build into $srcdir so the source tree stays
 # untouched.
@@ -25,7 +25,7 @@ license=('GPL-3.0-or-later')
 # runtime tools the daemon shells out to: imagemagick + ffmpeg (thumbnails,
 # colour extraction, the livewall transcode) and quickshell (spawns the picker).
 # Video wallpapers play through the bundled ryogami-live, built here from
-# ryoku/shell/livewall. qt6-multimedia backs the picker's video previews,
+# vyrn/shell/livewall. qt6-multimedia backs the picker's video previews,
 # qt6-imageformats decodes WebP/AVIF thumbnails, and Wallpaper Engine scenes
 # render through skwd-paper.
 depends=('imagemagick' 'ffmpeg' 'quickshell'

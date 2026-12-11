@@ -50,10 +50,10 @@ reviews:
     - "!**/vendor/**"
     - "!ryoku/cli/vendor/**"
     - "!**/*.qmltypes"
-    - "!ryoku/ui/translations/es.json"
-    - "!ryoku/ui/translations/fr.json"
-    - "!ryoku/ui/translations/pt.json"
-    - "!ryoku/ui/translations/pt_BR.json"
+    - "!vyrn/ui/translations/es.json"
+    - "!vyrn/ui/translations/fr.json"
+    - "!vyrn/ui/translations/pt.json"
+    - "!vyrn/ui/translations/pt_BR.json"
     - "!**/*.lock"
     - "!**/go.sum"
 
@@ -75,7 +75,7 @@ reviews:
         user_edits overlay. A removed or renamed shell.json key needs a doctor
         reconciler. Flag a user-facing change that lacks a matching CHANGELOG.md
         note in the area it touches.
-    - path: "ryoku/hyprland/**/*.lua"
+    - path: "vyrn/hyprland/**/*.lua"
       instructions: >-
         The Hyprland config is authored as Lua modules, one concern per file.
         Never introduce a hand-written raw hyprland.conf. Check that the module

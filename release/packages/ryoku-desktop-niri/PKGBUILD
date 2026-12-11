@@ -3,7 +3,7 @@
 # ryoku-desktop-niri: the niri compositor variant of the Ryoku desktop.
 # Carries niri, the xwayland-satellite X11 bridge, the GNOME portal backend niri's
 # caps report, the niri config tree, and the ryoku-wm-niri provider binary
-# (ryoku/wm/niri). It provides the ryoku-desktop-compositor virtual, so an
+# (vyrn/wm/niri). It provides the ryoku-desktop-compositor virtual, so an
 # installed ryoku-desktop is satisfied by it, and may be installed beside
 # ryoku-desktop-hyprland: a switch is then a config change, not a package swap.
 #

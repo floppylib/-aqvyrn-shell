@@ -27,12 +27,12 @@ These are not negotiable. Most are enforced by the git hooks in `.githooks/`.
    reuse it. Never keep two copies of the same thing. See `docs/structure.md`.
 
 2. **A compositor's config is authored in that compositor's own language.**
-   Hyprland is Lua modules under `ryoku/hyprland/`; niri is KDL under
-   `ryoku/niri/`. One concern per file, and never a hand-written
+   Hyprland is Lua modules under `vyrn/hyprland/`; niri is KDL under
+   `vyrn/niri/`. One concern per file, and never a hand-written
    `hyprland.conf`. A standalone daemon or app that cannot read either keeps its
    own native config under its own directory (for example `hypridle.conf`,
    `matugen/config.toml`, `kitty.conf`); that is the only reason another config
-   format exists. Nothing outside `ryoku/wm/` may name a compositor at all:
+   format exists. Nothing outside `vyrn/wm/` may name a compositor at all:
    ask capabilities, see `docs/compositors.md`.
 
 3. **One concern per file.** A Lua module does one thing. A QML component is one
@@ -119,8 +119,8 @@ Auto-generated from the Prowl index, refreshed on each `overview`/`init`. Prefer
 - size: 6773 files, 539735 symbols, 31135 edges (resolved 15835, external deps 8793, unresolved 6507)
 - languages: qml:2775 go:2149 bash:616 javascript:317 json:271 markdown:149 cpp:123 python:100
 - subsystems: ryoku/shell(2484,qml) · ryoku/hub(80,qml) · ryoku/shell(75,cpp) · ryoku/apps(58,qml) · ryoku/ui(56,qml) · ryoku/rashin(25,typescript) · tests/ui(22,qml) · ryoku/shell(20,css)
-- entrypoints: ryoku/shell/quickshell/inir/modules/background/Background.qml · ryoku/shell/quickshell/shell/shell.qml · ryoku/shell/quickshell/stage/modules/ii/background/widgets/media/AndroidMediaWidget.qml · ryoku/shell/quickshell/shell/modules/bar/barstyles/python/media/MusicPopup.qml · ryoku/shell/quickshell/stage/modules/ii/background/widgets/clock/ConcentricClockWidget.qml · ryoku/hub/quickshell/pages/InputPage.qml · ryoku/shell/quickshell/shell/modules/bar/barstyles/python/syspanel/SystemPanel.qml · ryoku/shell/quickshell/stage/modules/ii/background/widgets/media/CircularMediaWidget.qml · (+742 more)
-- central files (most depended-on): ryoku/shell/quickshell/shell/modules/bar/barstyles/python/quickactions/actions/Timer.qml · ryoku/ui/Singletons/Tokens.qml · ryoku/shell/quickshell/shell/modules/bar/barstyles/python/singletons/system/Config.qml · ryoku/shell/quickshell/shell/modules/bar/barstyles/python/singletons/system/I18n.qml · ryoku/shell/quickshell/shell/modules/bar/barstyles/python/singletons/theme/ThemeBackend.qml
+- entrypoints: vyrn/shell/quickshell/inir/modules/background/Background.qml · vyrn/shell/quickshell/shell/shell.qml · vyrn/shell/quickshell/stage/modules/ii/background/widgets/media/AndroidMediaWidget.qml · vyrn/shell/quickshell/shell/modules/bar/barstyles/python/media/MusicPopup.qml · vyrn/shell/quickshell/stage/modules/ii/background/widgets/clock/ConcentricClockWidget.qml · vyrn/hub/quickshell/pages/InputPage.qml · vyrn/shell/quickshell/shell/modules/bar/barstyles/python/syspanel/SystemPanel.qml · vyrn/shell/quickshell/stage/modules/ii/background/widgets/media/CircularMediaWidget.qml · (+742 more)
+- central files (most depended-on): vyrn/shell/quickshell/shell/modules/bar/barstyles/python/quickactions/actions/Timer.qml · vyrn/ui/Singletons/Tokens.qml · vyrn/shell/quickshell/shell/modules/bar/barstyles/python/singletons/system/Config.qml · vyrn/shell/quickshell/shell/modules/bar/barstyles/python/singletons/system/I18n.qml · vyrn/shell/quickshell/shell/modules/bar/barstyles/python/singletons/theme/ThemeBackend.qml
 - read these guides first: README.md · AGENTS.md · CONTRIBUTING.md · docs/development.md · docs/structure.md
 
 Depth on demand: `prowl find|def|outline|references <name>`, `search <text>`, `context search "<question>"`, `sketch <ui>`.

@@ -61,8 +61,8 @@ git log --stat unstable-dev..cachyos
 ## Known hazard: depth vs ryogami merge conflict
 
 A probe merge (`git merge-tree feat/depth feat/ryogami`) conflicts:
-content conflict in `ryoku/shell/ipc/daemon.go`, and modify/delete on
-`ryoku/shell/ipc/depth.go` + `depth_test.go` (ryogami deletes the Go depth ipc
+content conflict in `vyrn/shell/ipc/daemon.go`, and modify/delete on
+`vyrn/shell/ipc/depth.go` + `depth_test.go` (ryogami deletes the Go depth ipc
 that feat/depth keeps improving, since ryogami ports it to Rust). Consolidating
 these two into one branch needs a human decision on which depth backend wins.
 No merge was attempted.

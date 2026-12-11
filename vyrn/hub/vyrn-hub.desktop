@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VYRN Hub
+GenericName=Settings
+Comment=Configure the VYRN desktop: appearance, bar, inputs, keybinds and more
+Exec=vyrn-shell hub open
+Terminal=false
+Icon=preferences-desktop
+Categories=Settings;DesktopSettings;
+Keywords=hub;settings;preferences;vyrn;configure;appearance;keybinds;bar;input;

@@ -32,7 +32,7 @@ pkgs.stdenv.mkDerivation {
   pname = "ryoku-ryogami";
   version = "unstable";
 
-  src = src + "/ryoku/shell/ryogami";
+  src = src + "/vyrn/shell/ryogami";
 
   dontWrapQtApps = true;
   dontConfigure = true;

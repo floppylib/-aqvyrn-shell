@@ -9,11 +9,11 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-svc="$root/ryoku/shell/quickshell/shell/services"
+svc="$root/vyrn/shell/quickshell/shell/services"
 mkdir -p "$tmp/imports/FakeBt" "$tmp/services" "$tmp/utils" "$tmp/config" "$tmp/runtime"
 chmod 700 "$tmp/runtime"
 sed 's/^import Quickshell.Bluetooth$/import FakeBt/' "$svc/BluetoothDiscovery.qml" >"$tmp/services/BluetoothDiscovery.qml"
-cp "$root/ryoku/shell/quickshell/shell/utils/menupoll.js" "$tmp/utils/"
+cp "$root/vyrn/shell/quickshell/shell/utils/menupoll.js" "$tmp/utils/"
 printf 'singleton BluetoothDiscovery BluetoothDiscovery.qml\n' >"$tmp/services/qmldir"
 sed 's/^import Quickshell.Bluetooth$/import FakeBt/' "$root/tests/bluetooth-discovery-leak.qml" >"$tmp/shell.qml"
 

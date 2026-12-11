@@ -20,15 +20,15 @@ install_payload() {
   # The whole tree includes the hardware-managed drop-ins and the compositor's
   # leaf scripts. A package update must move them as one config generation.
   install -d "$cfg/hypr"
-  cp -a "$_repo/ryoku/hyprland/." "$cfg/hypr/"
+  cp -a "$_repo/vyrn/hyprland/." "$cfg/hypr/"
 
-  install -Dm644 "$_repo/ryoku/hyprland/hyprland-portals.conf" \
+  install -Dm644 "$_repo/vyrn/hyprland/hyprland-portals.conf" \
     "$cfg/xdg-desktop-portal/hyprland-portals.conf"
   install -Dm644 "$_repo/ryoku/apps/hyprland-preview-share-picker/config.yaml" \
     "$cfg/hyprland-preview-share-picker/config.yaml"
   chmod -R u=rwX,go=rX "$pkgdir/usr/share/ryoku"
 
-  for script in "$_repo"/ryoku/hyprland/scripts/ryoku-*; do
+  for script in "$_repo"/vyrn/hyprland/scripts/ryoku-*; do
     [[ -f $script ]] || continue
     install -Dm755 "$script" "$pkgdir/usr/bin/${script##*/}"
   done
@@ -36,7 +36,7 @@ install_payload() {
   install -Dm755 "$RYOKU_BUILD_DIR/ryoku-wm-hyprland" \
     "$pkgdir/usr/bin/ryoku-wm-hyprland"
   install -d "$pkgdir/usr/lib/qt6/qml/Ryoku/Wm/Hyprland"
-  cp -a "$_repo/ryoku/wm/hyprland/qml/." \
+  cp -a "$_repo/vyrn/wm/hyprland/qml/." \
     "$pkgdir/usr/lib/qt6/qml/Ryoku/Wm/Hyprland/"
 }
 
@@ -44,7 +44,7 @@ case "${1:-}" in
 build)
   stage_prebuilt && exit 0
   mkdir -p "$RYOKU_BUILD_DIR"
-  cd "$_repo/ryoku/wm/hyprland"
+  cd "$_repo/vyrn/wm/hyprland"
   go build -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-wm-hyprland" .
   ;;
   install)

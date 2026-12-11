@@ -34,11 +34,11 @@ origin="$work/origin.git"
 seed="$work/seed"
 git_q init -q "$seed"
 mkdir -p "$seed/ryoku/shell" "$seed/system/packages"
-cat >"$seed/ryoku/shell/deploy.sh" <<'EOF'
+cat >"$seed/vyrn/shell/deploy.sh" <<'EOF'
 #!/usr/bin/env bash
 printf 'deployed-from %s\n' "$(cd "$(dirname "$0")/../.." && pwd -P)" >"${RYOKU_TEST_MARKER:?}"
 EOF
-chmod +x "$seed/ryoku/shell/deploy.sh"
+chmod +x "$seed/vyrn/shell/deploy.sh"
 echo "# packages" >"$seed/system/packages/base.packages"
 git_q -C "$seed" add -A
 git_q -C "$seed" commit -qm "main seed"

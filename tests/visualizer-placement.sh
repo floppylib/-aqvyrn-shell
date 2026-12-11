@@ -2,11 +2,11 @@
 set -euo pipefail
 
 root=${RYOKU_PATH:-$(cd "$(dirname "$0")/.." && pwd)}
-viz="$root/ryoku/shell/quickshell/shell/modules/visualizer/Visualizer.qml"
-grip="$root/ryoku/shell/quickshell/shell/modules/visualizer/VisualizerGrip.qml"
-config="$root/ryoku/shell/quickshell/shell/modules/visualizer/Singletons/Config.qml"
-desktop="$root/ryoku/shell/quickshell/shell/modules/desktop/Desktop.qml"
-shell="$root/ryoku/shell/quickshell/shell/shell.qml"
+viz="$root/vyrn/shell/quickshell/shell/modules/visualizer/Visualizer.qml"
+grip="$root/vyrn/shell/quickshell/shell/modules/visualizer/VisualizerGrip.qml"
+config="$root/vyrn/shell/quickshell/shell/modules/visualizer/Singletons/Config.qml"
+desktop="$root/vyrn/shell/quickshell/shell/modules/desktop/Desktop.qml"
+shell="$root/vyrn/shell/quickshell/shell/shell.qml"
 
 fail() { printf 'visualizer placement: %s\n' "$*" >&2; exit 1; }
 
@@ -30,11 +30,11 @@ grep -Fq 'function stageVizGestureStart' "$desktop" \
 grep -Fq 'signal gestureStarted()' "$grip" \
     || fail 'the grip raises no gesture for the walk-back'
 
-[[ ! -f $root/ryoku/shell/quickshell/shell/modules/visualizer/Placer.qml ]] \
+[[ ! -f $root/vyrn/shell/quickshell/shell/modules/visualizer/Placer.qml ]] \
     || fail 'the standalone placer survived the fold-in'
-[[ ! -f $root/ryoku/shell/quickshell/shell/modules/visualizer/EditBar.qml ]] \
+[[ ! -f $root/vyrn/shell/quickshell/shell/modules/visualizer/EditBar.qml ]] \
     || fail 'the standalone edit bar survived the fold-in'
-[[ ! -f $root/ryoku/shell/quickshell/shell/modules/visualizer/SettingsPopup.qml ]] \
+[[ ! -f $root/vyrn/shell/quickshell/shell/modules/visualizer/SettingsPopup.qml ]] \
     || fail 'the standalone settings drawer survived the fold-in'
 ! grep -Fq 'placing' "$viz" || fail 'the visualizer surface still carries a placement mode'
 

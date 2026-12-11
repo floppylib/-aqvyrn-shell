@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo=${RYOKU_PATH:-$(cd "$(dirname "$0")/.." && pwd)}
-helper=$repo/ryoku/shell/scripts/ryoku-base-os
+helper=$repo/vyrn/shell/scripts/ryoku-base-os
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 

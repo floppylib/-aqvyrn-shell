@@ -177,7 +177,7 @@ for _s in shell theme launcher widgets visualizer decor brand desktop plugins; d
   rm -f "$RCFG/ryoku/$_s.json"
 done
 
-deploy="$RECOVERY_DIR/ryoku/shell/deploy.sh"
+deploy="$RECOVERY_DIR/vyrn/shell/deploy.sh"
 [[ -x $deploy ]] || die "recovery checkout is missing $deploy"
 say "rebuilding and redeploying the desktop (overwrites Ryoku configs)"
 "$deploy"

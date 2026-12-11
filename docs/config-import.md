@@ -143,7 +143,7 @@ One engine, provider-owned syntax, no duplicated parser:
   and applies only when the imported provider is the live provider.
 - `ryoku-hub import undo [<ts>]` restores the manifest byte for byte.
 - A provider exposes `import metadata` and `import scan <source>`. The niri
-  implementation lives under `ryoku/wm/niri`; no Hub code parses KDL or knows
+  implementation lives under `vyrn/wm/niri`; no Hub code parses KDL or knows
   native action names.
 - The Hub page consumes the metadata and scan JSON. Provider ids are opaque in
   QML, so adding another importer needs no page branch.

@@ -24,13 +24,13 @@ package() {
   # keybinds are compositor actions or `spawn ryoku-shell`, and the share picker
   # is a hyprland-only portal helper.
   install -d "$cfg/niri"
-  cp -a "$_repo/ryoku/niri/." "$cfg/niri/"
+  cp -a "$_repo/vyrn/niri/." "$cfg/niri/"
 
   # xdg-desktop-portal: niri has no backend of its own, so screen sharing rides
   # the GNOME backend (caps.PortalBackend) but the GNOME FileChooser hangs off a
   # GNOME session. This routing pins FileChooser to gtk so file pickers open;
   # doctor's portal reconciler reads it by the running desktop's name.
-  install -Dm644 "$_repo/ryoku/niri/niri-portals.conf" \
+  install -Dm644 "$_repo/vyrn/niri/niri-portals.conf" \
     "$cfg/xdg-desktop-portal/niri-portals.conf"
 
   # cp -a kept source modes; the tree is all data, so world-readable is right.
@@ -43,7 +43,7 @@ package() {
   if [[ $RYOKU_INIT_MODE == systemd ]]; then
     # The systemd session orders the config bootstrap ahead of niri so the
     # compositor never reads its own defaults on first login.
-    install -Dm644 "$_repo/ryoku/shell/systemd/user/niri.service.d/ryoku-bootstrap.conf" \
+    install -Dm644 "$_repo/vyrn/shell/systemd/user/niri.service.d/ryoku-bootstrap.conf" \
       "$pkgdir/usr/lib/systemd/user/niri.service.d/ryoku-bootstrap.conf"
   fi
 }
@@ -51,7 +51,7 @@ case "${1:-}" in
 build)
   stage_prebuilt && exit 0
   mkdir -p "$RYOKU_BUILD_DIR"
-  cd "$_repo/ryoku/wm/niri"
+  cd "$_repo/vyrn/wm/niri"
   go build -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-wm-niri" .
   ;;
   install)

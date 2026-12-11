@@ -3,7 +3,7 @@
 # Ryoku shell IPC daemon (Go). supervises the Quickshell desktop components,
 # drives wallpaper + palette, serves the ryoku-shell control socket.
 #
-# built from the in-repo source at ryoku/shell/ipc, no tarball fetched. publish
+# built from the in-repo source at vyrn/shell/ipc, no tarball fetched. publish
 # CI runs makepkg inside this dir against a full checkout, so the repo root is
 # three levels up. binary lands in $srcdir = source tree stays untouched.
 pkgname=ryoku-shell

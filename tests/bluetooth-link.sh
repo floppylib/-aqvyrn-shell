@@ -92,7 +92,7 @@ BT_FAKE_STATE="$tmp/state" \
 BT_FAKE_LOG="$tmp/calls" \
 RYOKU_BLUETOOTHCTL="$tmp/bluetoothctl" \
 RYOKU_BLUETOOTH_NO_SLEEP=1 \
-  "$repo/ryoku/shell/scripts/ryoku-bluetooth-link" "$address"
+  "$repo/vyrn/shell/scripts/ryoku-bluetooth-link" "$address"
 
 cat >"$tmp/want" <<EOF
 scan off

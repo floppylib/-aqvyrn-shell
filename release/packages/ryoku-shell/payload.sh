@@ -14,9 +14,9 @@ case "${1:-}" in
 build)
 	stage_prebuilt && exit 0
 	mkdir -p "$RYOKU_BUILD_DIR"
-	cd "$RYOKU_SRC/ryoku/shell/ipc"
+	cd "$RYOKU_SRC/vyrn/shell/ipc"
 	CGO_ENABLED=0 go build -trimpath -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-shell" .
-	"$RYOKU_SRC/ryoku/shell/livewall/build.sh" "$RYOKU_BUILD_DIR/ryoku-livewall"
+	"$RYOKU_SRC/vyrn/shell/livewall/build.sh" "$RYOKU_BUILD_DIR/ryoku-livewall"
 	;;
 install)
 	destdir=${2:?usage: payload.sh install DESTDIR systemd|runit}
@@ -27,19 +27,19 @@ install)
 	esac
 	install -Dm755 "$RYOKU_BUILD_DIR/ryoku-shell" "$destdir/usr/bin/ryoku-shell"
 	install -Dm755 "$RYOKU_BUILD_DIR/ryoku-livewall" "$destdir/usr/bin/ryoku-livewall"
-	for script in "$RYOKU_SRC"/ryoku/shell/scripts/ryoku-*; do
+	for script in "$RYOKU_SRC"/vyrn/shell/scripts/ryoku-*; do
 		[ -f "$script" ] || continue
 		install -Dm755 "$script" "$destdir/usr/bin/${script##*/}"
 	done
-	install -Dm755 "$RYOKU_SRC/ryoku/shell/scripts/ryostage" "$destdir/usr/bin/ryostage"
-	for script in "$RYOKU_SRC"/ryoku/shell/scripts/*.sh; do
+	install -Dm755 "$RYOKU_SRC/vyrn/shell/scripts/ryostage" "$destdir/usr/bin/ryostage"
+	for script in "$RYOKU_SRC"/vyrn/shell/scripts/*.sh; do
 		[ -f "$script" ] || continue
 		install -Dm755 "$script" "$destdir/usr/bin/${script##*/}"
 	done
 	install -d "$destdir/usr/share/ryoku/nomarchy"
-	cp -a "$RYOKU_SRC/ryoku/shell/nomarchy/." "$destdir/usr/share/ryoku/nomarchy/"
+	cp -a "$RYOKU_SRC/vyrn/shell/nomarchy/." "$destdir/usr/share/ryoku/nomarchy/"
 	install -d "$destdir/usr/share/ryoku/reload-cover"
-	cp -a "$RYOKU_SRC/ryoku/shell/quickshell/reload-cover/." "$destdir/usr/share/ryoku/reload-cover/"
+	cp -a "$RYOKU_SRC/vyrn/shell/quickshell/reload-cover/." "$destdir/usr/share/ryoku/reload-cover/"
 	;;
 *)
 	printf 'usage: payload.sh build | install DESTDIR systemd|runit\n' >&2

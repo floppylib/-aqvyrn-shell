@@ -68,7 +68,7 @@ locked behind a text editor.
 
 ## How the parts fit
 
-- **The shell** (`ryoku/shell/`) is the desktop UI. `quickshell/` is the QML
+- **The shell** (`vyrn/shell/`) is the desktop UI. `quickshell/` is the QML
   front end (the `orpheus` liquid top bar by default, with `qsbar` and the
   built-in `sumi` monochrome rail among its alternatives, plus the `launcher`
   and `ryoshot` screenshot tool). `ipc/ryoku-shell` is a single Go daemon that is
@@ -78,8 +78,8 @@ locked behind a text editor.
   door: `ryoku update`, `status`, `materialize`, and the snapshot and rollback
   commands where the host supports them. It uses pacman on Arch and CachyOS,
   XBPS on Void, DNF on Fedora, and the host's init seam for service work.
-- **The compositor** is Hyprland (`ryoku/hyprland/`, configured in Lua) or
-  niri (`ryoku/niri/`, KDL). Each is a provider under `ryoku/wm/`, configured
+- **The compositor** is Hyprland (`vyrn/hyprland/`, configured in Lua) or
+  niri (`vyrn/niri/`, KDL). Each is a provider under `vyrn/wm/`, configured
   in its own language, one concern per file. Its autostart brings up the shell
   and the hardware helpers.
 - **Theming** is wallpaper-driven: `matugen` regenerates the palette from the

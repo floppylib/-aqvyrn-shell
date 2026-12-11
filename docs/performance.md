@@ -219,7 +219,7 @@ being shown.
 ## What moved to C++
 
 The QML stays presentation; the hot loops moved into the `Ryoku.Blobs` plugin
-(`ryoku/shell/plugin/`), each with a single owner and consumer counting:
+(`vyrn/shell/plugin/`), each with a single owner and consumer counting:
 
 - `CavaFeed` reads cava's binary frames, with the peak follower and stale
   flattening the QML parser had;

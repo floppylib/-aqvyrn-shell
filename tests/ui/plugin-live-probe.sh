@@ -17,11 +17,11 @@ mkdir -p "$work/bin" "$work/catalogue/plugins/fixture/content" \
     "$work/catalogue/plugins/fixture/service" "$work/catalogue/plugins/fixture/shared" \
     "$work/widgets/Singletons" "$work/shell/quickshell/plugins" \
     "$work/config" "$work/data" "$work/state" "$work/cache"
-cp "$repo/ryoku/shell/quickshell/widgets/PluginDesktopSlot.qml" "$work/widgets/"
-cp "$repo/ryoku/shell/quickshell/widgets/PluginObjectSlot.qml" "$work/widgets/"
-cp -a "$repo/ryoku/shell/quickshell/widgets/Singletons/." "$work/widgets/Singletons/"
-cp "$repo/ryoku/shell/quickshell/plugins/discover.sh" "$work/shell/quickshell/plugins/"
-cp "$repo/ryoku/shell/quickshell/plugins/ryoku-plugins-place" "$work/bin/"
+cp "$repo/vyrn/shell/quickshell/widgets/PluginDesktopSlot.qml" "$work/widgets/"
+cp "$repo/vyrn/shell/quickshell/widgets/PluginObjectSlot.qml" "$work/widgets/"
+cp -a "$repo/vyrn/shell/quickshell/widgets/Singletons/." "$work/widgets/Singletons/"
+cp "$repo/vyrn/shell/quickshell/plugins/discover.sh" "$work/shell/quickshell/plugins/"
+cp "$repo/vyrn/shell/quickshell/plugins/ryoku-plugins-place" "$work/bin/"
 cp "$here/plugin-live-probe.qml" "$work/probe.qml"
 (
     cd "$repo/ryoku/apps/ryostore/backend"
@@ -151,7 +151,7 @@ run_place fixture settings '{"label":"mine"}'
 RYOKU_SHELL_DIR="$work/shell" \
 HOME="$work" XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data" \
 XDG_STATE_HOME="$work/state" XDG_CACHE_HOME="$work/cache" \
-QML_IMPORT_PATH="$repo/ryoku/shell/quickshell:${QML_IMPORT_PATH:-$work/.local/lib/qt6/qml}" \
+QML_IMPORT_PATH="$repo/vyrn/shell/quickshell:${QML_IMPORT_PATH:-$work/.local/lib/qt6/qml}" \
 QT_QPA_PLATFORM=offscreen timeout 30 qs -p "$work/probe.qml" >"$work/log" 2>&1 &
 shell_pid=$!
 original_pid=$shell_pid

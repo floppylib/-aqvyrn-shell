@@ -1,0 +1,17 @@
+[Unit]
+Description=VYRN idle policy daemon
+ConditionUser=!@system
+PartOf=vyrn-session.target
+After=vyrn-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+ExecStart=/usr/bin/vyrn-idle start
+Restart=on-failure
+RestartSec=2
+Slice=session.slice
+
+[Install]
+WantedBy=vyrn-session.target

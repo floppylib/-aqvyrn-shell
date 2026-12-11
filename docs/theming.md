@@ -12,9 +12,9 @@ One palette, rendered outward.
                               |
                               +--> matugen templates --> ~/.config/<app>/...
 
-`ryoku/shell/ipc/matugen.go` runs matugen against the current wallpaper, writes
+`vyrn/shell/ipc/matugen.go` runs matugen against the current wallpaper, writes
 `~/.cache/ryoku/colors.json`, and renders the templates in
-`ryoku/shell/matugen/` into each app's config. A fixed named theme skips
+`vyrn/shell/matugen/` into each app's config. A fixed named theme skips
 generation and renders the catalog palette through the same templates.
 
 The core desktop and app suite both use this path. Kitty, btop and the Qt
@@ -103,7 +103,7 @@ model Ryoku already has.
 **The stable path, not the palette.** Ryoku renders straight into each app's
 final destination. That has two costs:
 
-- `cava -> ~/.config/cava/config` (`ryoku/shell/matugen/apps.toml`) still renders
+- `cava -> ~/.config/cava/config` (`vyrn/shell/matugen/apps.toml`) still renders
   the app's *whole* config, not a colour fragment, so a user's own cava settings
   are overwritten on the next wallpaper change -- cava has no include directive to
   split the palette out. ghostty took that split: matugen writes only the palette
@@ -117,9 +117,9 @@ Rendering into one theme directory and pointing app configs at it fixes both,
 and makes a generated palette and a downloaded theme interchangeable.
 
 **One manifest.** Omarchy's app set is a directory listing. Ryoku's is spread
-across `ryoku/shell/matugen/config.toml`, `ryoku/shell/matugen/apps.toml`,
-`templateGroup()` in `ryoku/shell/ipc/matugen.go`, and a second group switch plus
-a default roster in `ryoku/hub/backend/matugen.go`. Four places must agree about
+across `vyrn/shell/matugen/config.toml`, `vyrn/shell/matugen/apps.toml`,
+`templateGroup()` in `vyrn/shell/ipc/matugen.go`, and a second group switch plus
+a default roster in `vyrn/hub/backend/matugen.go`. Four places must agree about
 what "gtk" means. One manifest -- app, template, destination, how it is included,
 how it reloads -- would be the single source the renderer, the roster and the Hub
 all read.

@@ -15,7 +15,7 @@ build)
 	stage_prebuilt && exit 0
 	mkdir -p "$RYOKU_BUILD_DIR"
 	RYOKU_BLOBS_BUILD="$RYOKU_BUILD_DIR/build" \
-		"$RYOKU_SRC/ryoku/shell/plugin/build.sh" "$RYOKU_BUILD_DIR/qml"
+		"$RYOKU_SRC/vyrn/shell/plugin/build.sh" "$RYOKU_BUILD_DIR/qml"
 	;;
 install)
 	destdir=${2:?usage: payload.sh install DESTDIR systemd|runit}

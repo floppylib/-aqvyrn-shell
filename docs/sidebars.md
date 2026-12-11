@@ -200,7 +200,7 @@ and display probing run only while their owning surface is active.
 ## Contributor map
 
 Controls components live under
-`ryoku/shell/quickshell/shell/modules/sidebar/`:
+`vyrn/shell/quickshell/shell/modules/sidebar/`:
 
 | File | Responsibility |
 |---|---|
@@ -217,16 +217,16 @@ Controls components live under
 | `ExtensionsBoard.qml`, `SidebarCardHost.qml`, `SidebarPlugins.qml` | Plugin discovery, ordering, and hosting |
 | `cards/SystemWifiPage.qml`, `cards/SystemBluetoothPage.qml` | Connection detail pages |
 
-ryoshot lives in `ryoku/shell/quickshell/ryoshot/`. The shell keeps only the
+ryoshot lives in `vyrn/shell/quickshell/ryoshot/`. The shell keeps only the
 shared recording, key-press, and webcam overlay services under
 `shell/modules/capture/`. Ask components live under
-`ryoku/shell/quickshell/shell/modules/ask/`, including `AskBar.qml`, its mode
+`vyrn/shell/quickshell/shell/modules/ask/`, including `AskBar.qml`, its mode
 views, and `AskBubble.qml`.
 
 Shared state is owned by `shell/services/SidebarState.qml`, `ShellState`, and the
 Ask and chat services. Native sampling and rendering live in
-`ryoku/shell/plugin/systemmonitor.{hpp,cpp}` and
-`ryoku/shell/plugin/systemgraph.{hpp,cpp}`; the Ask orb and the field beam are
-`ryoku/shell/plugin/thinkingorb.{hpp,cpp}` and
-`ryoku/shell/plugin/borderbeam.{hpp,cpp}`. Contributor plugins use the public
+`vyrn/shell/plugin/systemmonitor.{hpp,cpp}` and
+`vyrn/shell/plugin/systemgraph.{hpp,cpp}`; the Ask orb and the field beam are
+`vyrn/shell/plugin/thinkingorb.{hpp,cpp}` and
+`vyrn/shell/plugin/borderbeam.{hpp,cpp}`. Contributor plugins use the public
 [`sidebarCard` contract](plugins.md#4-sidebar-card---lives-in-a-global-sidebar).

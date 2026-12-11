@@ -11,7 +11,7 @@ Look sheet beside the Tiling layout picker:
 
 Bone-on-transparent, ink levels straight from Tokens (ink / inkDim / inkFaint),
 so it reads as line art on the hub's dark sheet. The focused frame is the bright,
-2px one. Output: ryoku/hub/quickshell/art/tiling-<layout>.gif.
+2px one. Output: vyrn/hub/quickshell/art/tiling-<layout>.gif.
 
 Regenerate after changing the look; it is the source of those three gifs the way
 ryodither is the source of the decor set. Requires Pillow + numpy.
@@ -25,7 +25,7 @@ try:
 except ImportError:
     sys.exit("tiling-demos: needs Pillow + numpy (`pip install pillow numpy`)")
 
-# Tokens ink ramp (ryoku/ui/Singletons/Tokens.qml), the only palette.
+# Tokens ink ramp (vyrn/ui/Singletons/Tokens.qml), the only palette.
 INK = (205, 196, 186)     # the focused frame and every title bar
 INKDIM = (176, 169, 160)  # the other frames
 BEZEL = (122, 117, 110)   # the screen edge (inkFaint)

@@ -21,7 +21,7 @@ pkgs.hyprlandPlugins.mkHyprlandPlugin {
   version = "1.0";
 
   src =
-    src + "/ryoku/hyprland/plugins/keysounds";
+    src + "/vyrn/hyprland/plugins/keysounds";
 
   dontUseCmakeConfigure = true;
 

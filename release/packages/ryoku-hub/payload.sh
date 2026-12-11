@@ -14,7 +14,7 @@ case "${1:-}" in
 build)
 	stage_prebuilt && exit 0
 	mkdir -p "$RYOKU_BUILD_DIR"
-	cd "$RYOKU_SRC/ryoku/hub/backend"
+	cd "$RYOKU_SRC/vyrn/hub/backend"
 	CGO_ENABLED=0 go build -trimpath -mod=vendor -o "$RYOKU_BUILD_DIR/ryoku-hub" .
 	;;
 install)

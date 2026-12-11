@@ -9,7 +9,7 @@ pkgs.stdenv.mkDerivation {
   pname = "ryoku-hub";
   version = "unstable";
 
-  src = src + "/ryoku/hub/backend";
+  src = src + "/vyrn/hub/backend";
 
   nativeBuildInputs = [
     pkgs.go

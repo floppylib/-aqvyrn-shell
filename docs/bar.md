@@ -3,7 +3,7 @@
 This document describes **Sumi**, Ryoku's built-in painted-frame bar: one
 frame-bar system of four independent rails that share the monitor's frame
 scene. When Sumi is the active style,
-`ryoku/shell/quickshell/shell/modules/bar/Bar.qml` creates a `FrameRail` for each
+`vyrn/shell/quickshell/shell/modules/bar/Bar.qml` creates a `FrameRail` for each
 edge and reads the normalized `frameBars` object from `~/.config/ryoku/shell.json`.
 
 Sumi is not the shipped default. The default is **orpheus**, a liquid top bar
@@ -186,7 +186,7 @@ the curve changes mid-note. `Flat` releases the equalizer entirely; the `ON`/`OF
 chip beside the preset name is the bypass, for an A/B against the untouched
 signal.
 
-It is deliberately **not** a virtual sink. `ryoku/shell/scripts/ryoku-eq` renders a
+It is deliberately **not** a virtual sink. `vyrn/shell/scripts/ryoku-eq` renders a
 `libpipewire-module-filter-chain` graph of ten `bq_peaking` biquads and runs it as
 a WirePlumber **smart filter** (`filter.smart`), which WirePlumber splices between
 every playback stream and the real device:

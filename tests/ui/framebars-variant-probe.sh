@@ -7,7 +7,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/imports/Ryoku" "$work/config/ryoku"
-ln -s "$repo/ryoku/shell/framebars" "$work/imports/Ryoku/FrameBars"
+ln -s "$repo/vyrn/shell/framebars" "$work/imports/Ryoku/FrameBars"
 
 # A minimal store whose left rail diverges from every default, so a config
 # that silently falls back to the defaults cannot pass.

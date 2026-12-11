@@ -20,7 +20,7 @@ pkgs.stdenv.mkDerivation {
     export GOTOOLCHAIN=local
     export HOME="$TMPDIR/home"
 
-    # Upstream now commits ryoku/wm/vendor, so the provider is fully
+    # Upstream now commits vyrn/wm/vendor, so the provider is fully
     # offline-buildable from its own source tree. Do not synthesize another
     # vendor tree from the Hub copy here.
 

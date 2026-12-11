@@ -30,7 +30,7 @@ done < <(cd "$ROOT" && find ryoku system -type f \( -name '*.service' -o -name '
 # the environment generator and the polkit rule are not units but are part of
 # the init surface; they must be in the manifest too.
 for extra in \
-	ryoku/shell/systemd/user-environment-generators/60-ryoku-xdg-dirs \
+	vyrn/shell/systemd/user-environment-generators/60-ryoku-xdg-dirs \
 	system/hardware/bluetooth/54-ryoku-bluetooth-a2dp.rules \
 	ryoku/cli/systemd/ryoku.tmpfiles.conf; do
 	grep -qxF "$extra" <(cut -f1 "$MANIFEST") || fail "manifest row missing for $extra"
@@ -66,7 +66,7 @@ while IFS=$'\t' read -r id scope activation systemd_unit runit_service disable_r
 		|| fail "incomplete service activation row: $id"
 	if [[ $scope == user && $activation == session-global && $systemd_unit != - ]]; then
 		unit_path=$(find \
-			"$ROOT/ryoku/shell/systemd/user" \
+			"$ROOT/vyrn/shell/systemd/user" \
 			"$ROOT/ryoku/rashin/systemd" \
 			"$ROOT/system/hardware/bluetooth" \
 			-maxdepth 1 -type f -name "$systemd_unit" -print -quit)
@@ -81,7 +81,7 @@ while IFS= read -r unit; do
 	[[ $(grep -cxF "$name" <(cut -f4 "$SERVICE_MANIFEST")) == 1 ]] \
 		|| fail "payload systemd unit needs exactly one service activation row: ${unit#"$ROOT/"}"
 done < <(find \
-	"$ROOT/ryoku/shell/systemd/user" \
+	"$ROOT/vyrn/shell/systemd/user" \
 	"$ROOT/ryoku/rashin/systemd" \
 	"$ROOT/ryoku/palette-bridge/packaging/systemd" \
 	"$ROOT/ryoku/cli/systemd" \
@@ -115,7 +115,7 @@ lifecycle_line=$(grep -nF '"$POWER_CUTOVER" session-start-logged' "$session_star
 grep -qF '.ryoku-disabled' "$ROOT/system/hardware/power/ryoku-power-cutover" \
 	|| fail "runit session lifecycle does not preserve user-disabled services"
 
-deploy=$ROOT/ryoku/shell/deploy.sh
+deploy=$ROOT/vyrn/shell/deploy.sh
 grep -qF 'sudo cp -R "$init_root/user/." /usr/lib/ryoku/runit/user/' "$deploy" \
 	|| fail "dev deploy does not install packaged user service sources"
 grep -qF '/usr/bin/ryoku-host session ensure --user' "$deploy" \
@@ -175,9 +175,9 @@ for run in "$INIT"/user/*/run; do
 	fi
 done
 
-grep -qF 'ryoku-host session start xdg-desktop-portal-gnome.service xdg-desktop-portal-gtk.service' "$ROOT/ryoku/niri/autostart.kdl" \
+grep -qF 'ryoku-host session start xdg-desktop-portal-gnome.service xdg-desktop-portal-gtk.service' "$ROOT/vyrn/niri/autostart.kdl" \
 	|| fail "niri autostart does not use the host session entrypoint"
-grep -qF 'ryoku-host session start xdg-desktop-portal-hyprland.service xdg-desktop-portal-gtk.service' "$ROOT/ryoku/hyprland/modules/autostart.lua" \
+grep -qF 'ryoku-host session start xdg-desktop-portal-hyprland.service xdg-desktop-portal-gtk.service' "$ROOT/vyrn/hyprland/modules/autostart.lua" \
 	|| fail "Hyprland autostart does not use the host session entrypoint"
 
 # --- 4. roster integrity: session order and on-demand policy come only from
@@ -247,13 +247,13 @@ check_parity() {
 	fi
 }
 
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-shell.service" "$INIT/user/ryoku-shell"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryogami.service" "$INIT/user/ryogami"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-idle.service" "$INIT/user/ryoku-idle"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-clamshell.service" "$INIT/user/ryoku-clamshell"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-eq.service" "$INIT/user/ryoku-eq"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-bt-agent.service" "$INIT/user/ryoku-bt-agent"
-check_parity "$ROOT/ryoku/shell/systemd/user/ryoku-bootstrap.service" "$INIT/user/ryoku-bootstrap"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-shell.service" "$INIT/user/ryoku-shell"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryogami.service" "$INIT/user/ryogami"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-idle.service" "$INIT/user/ryoku-idle"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-clamshell.service" "$INIT/user/ryoku-clamshell"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-eq.service" "$INIT/user/ryoku-eq"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-bt-agent.service" "$INIT/user/ryoku-bt-agent"
+check_parity "$ROOT/vyrn/shell/systemd/user/ryoku-bootstrap.service" "$INIT/user/ryoku-bootstrap"
 check_parity "$ROOT/ryoku/rashin/systemd/ryoku-rashin.service" "$INIT/user/ryoku-rashin"
 check_parity "$ROOT/ryoku/rashin/systemd/ryoku-prowl.service" "$INIT/user/ryoku-prowl"
 check_parity "$ROOT/ryoku/palette-bridge/packaging/systemd/ryoku-palette-bridge.service" "$INIT/user/ryoku-palette-bridge"

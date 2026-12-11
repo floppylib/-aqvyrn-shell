@@ -51,8 +51,8 @@ pkgs.stdenvNoCC.mkDerivation {
     # Compositor-neutral shell helpers moved out of the Hyprland payload.
     # They must exist under both Hyprland and Niri.
     install_helpers \
-      ryoku/shell/scripts/ryoku-* \
-      ryoku/shell/scripts/*.sh
+      vyrn/shell/scripts/ryoku-* \
+      vyrn/shell/scripts/*.sh
 
     # Neutral helpers come directly from the source tree. Rewrite FHS/env
     # interpreters now so every installed command has an immutable Nix runtime.
@@ -133,7 +133,7 @@ SH
     # rembg/numpy/Pillow/scipy in the immutable store. On NixOS, install means
     # downloading the requested model weights only.
     install -Dm755 \
-      ryoku/shell/scripts/ryostage \
+      vyrn/shell/scripts/ryostage \
       "$out/libexec/ryostage"
 
     cat > "$out/bin/ryostage" <<'SH'
@@ -252,7 +252,7 @@ SH
     # systemctl. Keep the upstream implementation intact and give it a
     # deterministic Nix runtime PATH.
     install -Dm755 \
-      ryoku/shell/scripts/ryoku-eq \
+      vyrn/shell/scripts/ryoku-eq \
       "$out/libexec/ryoku-eq"
 
     patchShebangs "$out/libexec/ryoku-eq"
@@ -283,14 +283,14 @@ SH
     # ------------------------------------------------------------------
 
     install -Dm755 \
-      ryoku/shell/scripts/ryoku-reload-cover \
+      vyrn/shell/scripts/ryoku-reload-cover \
       "$out/bin/ryoku-reload-cover"
 
     patchShebangs "$out/bin/ryoku-reload-cover"
 
     mkdir -p "$out/share/ryoku/reload-cover"
     cp -a \
-      ryoku/shell/quickshell/reload-cover/. \
+      vyrn/shell/quickshell/reload-cover/. \
       "$out/share/ryoku/reload-cover/"
 
     substituteInPlace "$out/bin/ryoku-reload-cover" \
@@ -307,7 +307,7 @@ SH
         pkgs.util-linux
       ]}"
 
-    for helper in ryoku/shell/scripts/stash-*.sh; do
+    for helper in vyrn/shell/scripts/stash-*.sh; do
       install -Dm755 \
         "$helper" \
         "$out/bin/$(basename "$helper")"

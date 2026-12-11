@@ -8,8 +8,8 @@ trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/ryoku/hub"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-ln -s "$repo/ryoku/shell/framebars" "$work/Ryoku/FrameBars"
-cp -a "$repo/ryoku/hub/quickshell" "$work/ryoku/hub/"
+ln -s "$repo/vyrn/shell/framebars" "$work/Ryoku/FrameBars"
+cp -a "$repo/vyrn/hub/quickshell" "$work/vyrn/hub/"
 cp "$here/nacre-editor-probe.qml" "$work/ryoku/probe.qml"
 
 QML2_IMPORT_PATH="$work:${QML2_IMPORT_PATH:-$HOME/.local/lib/qt6/qml}" \

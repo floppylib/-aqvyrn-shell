@@ -1,0 +1,16 @@
+# The build recipe: what `vyrn-hub desktop plugins rebuild` runs on a checkout or
+# a packaged box, in the format hyprpm reads. The plugin lives in the VYRN
+# monorepo, so it tracks the Hyprland the repo ships and carries no commit pins.
+# The sample profiles are not built here: they ship in vyrn-keysounds-profiles
+# under /usr/share/vyrn/keysounds, which this .so reads at runtime.
+
+[repository]
+name = "vyrn-keysounds"
+authors = ["VYRN"]
+description = "Keyboard sounds for Hyprland"
+commit_pins = []
+
+[keysounds]
+description = "Plays a keyboard sound on every key press"
+output = "keysounds.so"
+build = ["make keysounds.so"]

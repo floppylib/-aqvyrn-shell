@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # nacre-popup-probe: loads shell components against the CONSOLIDATED quickshell
-# tree (ryoku/shell/quickshell/shell), not the retired `pill` config.
+# tree (vyrn/shell/quickshell/shell), not the retired `pill` config.
 #
 # The scaffold is a faithful mirror of shell/ used as the config folder, so the
 # built-in bar popout's own deep relative imports (../../../services,
@@ -26,7 +26,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$here/../.."
-src="$repo/ryoku/shell/quickshell/shell"
+src="$repo/vyrn/shell/quickshell/shell"
 extras="${RYOSTORE_ROOT:-$repo/../ryostore-catalogue}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -37,7 +37,7 @@ trap 'rm -rf "$work"' EXIT
 # the built-in `sumi`.
 mkdir -p "$work/Ryoku" "$work/shell/modules/bar/barstyles"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-ln -s "$repo/ryoku/shell/framebars" "$work/Ryoku/FrameBars"
+ln -s "$repo/vyrn/shell/framebars" "$work/Ryoku/FrameBars"
 for child in "$src"/*; do
     name="$(basename "$child")"
     [[ "$name" == modules ]] && continue

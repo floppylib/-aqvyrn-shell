@@ -8,7 +8,7 @@ for (let attempt = 1; attempt <= 3; attempt++) {
             ...process.env,
             QT_QPA_PLATFORM: process.env.QT_QPA_PLATFORM || 'offscreen',
             RYOKU_SHELL_DIR: '',
-            QML_IMPORT_PATH: [resolve(root, 'ryoku/shell/quickshell'), process.env.QML_IMPORT_PATH,
+            QML_IMPORT_PATH: [resolve(root, 'vyrn/shell/quickshell'), process.env.QML_IMPORT_PATH,
                 resolve(process.env.HOME!, '.local/lib/qt6/qml')].filter(Boolean).join(':'),
         },
         stdout: 'pipe', stderr: 'pipe',

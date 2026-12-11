@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source_root="${VYRN_SHIMA_RUNTIME_DIR:-${VYRN_SHIMA_SOURCE:-${XDG_DATA_HOME:-$HOME/.local/share}/vyrn/shima/current}}"
+if [[ ! -r "$source_root/shell.qml" || ! -f "$source_root/vyrn-wallpaper.py" ]]; then
+  printf 'Shima runtime is not installed: %s\n' "$source_root" >&2
+  exit 1
+fi
+
+export VYRN_SHIMA_SOURCE="$source_root"
+exec python3 "$source_root/vyrn-wallpaper.py" "$@"

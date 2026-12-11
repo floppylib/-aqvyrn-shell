@@ -8,7 +8,7 @@
 # here, never power off the machine running the test.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-bin="$here/../ryoku/shell/nomarchy/bin"
+bin="$here/../vyrn/shell/nomarchy/bin"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }

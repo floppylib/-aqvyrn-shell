@@ -16,7 +16,7 @@ machine. Most confusion about the CLI comes from mixing them up.
   toolchain.
 - **A dev checkout** a clone of this repo on a maintainer's machine. There is no
   `/usr/share/ryoku/config`; the desktop is laid down from the checkout by
-  `ryoku/shell/deploy.sh` (via `ryoku deploy`). The deploy records the checkout
+  `vyrn/shell/deploy.sh` (via `ryoku deploy`). The deploy records the checkout
   root and the commit it laid down under `~/.local/state/ryoku/`, which is how
   the deployed `ryoku` binary later finds the repo again.
 
@@ -138,7 +138,7 @@ humans.
 `stable` follows named releases as signed packages. `unstable` builds the box
 from the `unstable-dev` checkout under `~/ryoku-arch`: `bin/ryoku-track`
 installs the host toolchain, clones or updates the checkout, and runs
-`ryoku/shell/deploy.sh`; from then on `ryoku update` fast-forwards to the last
+`vyrn/shell/deploy.sh`; from then on `ryoku update` fast-forwards to the last
 commit the Testing gate passed and redeploys. A stable release tag pins its
 frozen release directory; an unstable build name such as
 `v1.0.0.dev.12+g1234567` pins the matching frozen testing build as packages.
@@ -364,7 +364,7 @@ stock ones. `$RYOKU_PAM_FILE` overrides the PAM path for tests.
 
 The dev loop, never used on production installs. It builds the Go binaries and
 the QML plugin and lays the repo into `~/.config` from a checkout, by running
-`ryoku/shell/deploy.sh`. It requires `RYOKU_REPO` to point at the checkout and
+`vyrn/shell/deploy.sh`. It requires `RYOKU_REPO` to point at the checkout and
 errors otherwise. The deploy also records the checkout root and the commit it
 laid down under `~/.local/state/ryoku/`, which is what lets `status` and `update`
 track the git channel afterwards.

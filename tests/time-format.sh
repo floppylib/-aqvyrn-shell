@@ -6,7 +6,7 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/imports/Ryoku" "$tmp/config/ryoku" "$tmp/runtime"
 ln -s "$root/ryoku/ui" "$tmp/imports/Ryoku/Ui"
 mkdir -p "$tmp/ryoku/hub"
-cp -r "$root/ryoku/hub/quickshell" "$tmp/ryoku/hub/"
+cp -r "$root/vyrn/hub/quickshell" "$tmp/vyrn/hub/"
 sed 's|"../ryoku/|"./ryoku/|g' "$root/tests/time-format.qml" > "$tmp/shell.qml"
 printf '%s\n' '{}' > "$tmp/config/ryoku/shell.json"
 XDG_RUNTIME_DIR="$tmp/runtime" QT_QPA_PLATFORM=offscreen QML_IMPORT_PATH="$tmp/imports:${QML_IMPORT_PATH:-}" QML2_IMPORT_PATH="$tmp/imports:${QML2_IMPORT_PATH:-}" \

@@ -108,12 +108,12 @@ def rename_paths(root: Path) -> int:
 
 def update_external_path_references() -> int:
     replacements = (
-        ("ryoku/shell/", "vyrn/shell/"),
-        ("ryoku/hub/", "vyrn/hub/"),
-        ("ryoku/ui/", "vyrn/ui/"),
-        ("ryoku/hyprland/", "vyrn/hyprland/"),
-        ("ryoku/niri/", "vyrn/niri/"),
-        ("ryoku/wm/", "vyrn/wm/"),
+        ("vyrn/shell/", "vyrn/shell/"),
+        ("vyrn/hub/", "vyrn/hub/"),
+        ("vyrn/ui/", "vyrn/ui/"),
+        ("vyrn/hyprland/", "vyrn/hyprland/"),
+        ("vyrn/niri/", "vyrn/niri/"),
+        ("vyrn/wm/", "vyrn/wm/"),
     )
     changed_count = 0
     tracked = subprocess.check_output(

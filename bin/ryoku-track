@@ -106,7 +106,7 @@ dbus-update-activation-environment "RYOKU_CHANNEL=$CHANNEL" 2>/dev/null || true
 export RYOKU_CHANNEL="$CHANNEL"
 
 say "Building and deploying the desktop from the checkout"
-bash "$REPO/ryoku/shell/deploy.sh"
+bash "$REPO/vyrn/shell/deploy.sh"
 pkill -9 -x ryoku-shell 2>/dev/null || true
 pkill -f "quickshell.*hub" 2>/dev/null || true
 nohup "$HOME/.local/bin/ryoku-shell" daemon >/dev/null 2>&1 &

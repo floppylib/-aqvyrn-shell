@@ -1,7 +1,7 @@
 # Maintainer: Ryoku <releases@ryoku.dev>
 #
 # ryoku-keysounds: Ryoku's own Hyprland compositor plugin, a keyboard sound on
-# every key press (ryoku/hyprland/plugins/keysounds). Installed as keysounds.so
+# every key press (vyrn/hyprland/plugins/keysounds). Installed as keysounds.so
 # under /usr/lib/hyprland/plugins/, loaded by the Hub's generated settings.lua
 # (Plugins page, Key sounds) via hl.plugin.load.
 #
@@ -30,7 +30,7 @@ makedepends=('hyprland' 'pkgconf' 'make' 'gcc' 'libcanberra' 'pixman' 'libdrm')
 source=()
 
 _repo="$startdir/../../.."
-_src="$_repo/ryoku/hyprland/plugins/keysounds"
+_src="$_repo/vyrn/hyprland/plugins/keysounds"
 
 # the plugin ABI this build locks to, Hyprland's own client-hash formula:
 # commit + major.minor of aquamarine, hyprutils, hyprgraphics, hyprcursor and

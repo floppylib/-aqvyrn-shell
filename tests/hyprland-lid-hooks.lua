@@ -2,7 +2,7 @@
 -- under a shut lid. A resume or re-dock with the lid closed sends no switch
 -- edge, and an unchanged layout causes no config reload, so the hotplug itself
 -- has to run the sync.
-local source = "ryoku/hyprland/modules/lid.lua"
+local source = "vyrn/hyprland/modules/lid.lua"
 local sync = "ryoku-clamshell lid sync"
 
 local handlers = {}

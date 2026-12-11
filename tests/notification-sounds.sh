@@ -13,7 +13,7 @@ chmod 700 "$tmp/runtime"
 # Offscreen there is no compositor behind Quickshell's WindowManager, so the
 # copy of Ryoku.Ui gets a Wm that reports one output with nothing fullscreen.
 cp -r "$root/ryoku/ui" "$tmp/imports/Ryoku/Ui"
-ln -s "$root/ryoku/shell/framebars" "$tmp/imports/Ryoku/FrameBars"
+ln -s "$root/vyrn/shell/framebars" "$tmp/imports/Ryoku/FrameBars"
 cat > "$tmp/imports/Ryoku/Ui/Singletons/Wm.qml" <<'EOF'
 pragma Singleton
 import Quickshell
@@ -52,8 +52,8 @@ env -u WAYLAND_DISPLAY -u DISPLAY -u HYPRLAND_INSTANCE_SIGNATURE -u NIRI_SOCKET 
     PATH="$tmp/bin:$PATH" HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_STATE_HOME="$tmp/state" \
     XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" XDG_RUNTIME_DIR="$tmp/runtime" \
     RYOKU_TEST_CALLS="$tmp/calls" QT_QPA_PLATFORM=offscreen QS_DISABLE_CRASH_HANDLER=1 \
-    QML_IMPORT_PATH="$tmp/imports:$root/ryoku/shell/quickshell:${QML_IMPORT_PATH:-}" \
-    QML2_IMPORT_PATH="$tmp/imports:$root/ryoku/shell/quickshell:${QML2_IMPORT_PATH:-}" \
+    QML_IMPORT_PATH="$tmp/imports:$root/vyrn/shell/quickshell:${QML_IMPORT_PATH:-}" \
+    QML2_IMPORT_PATH="$tmp/imports:$root/vyrn/shell/quickshell:${QML2_IMPORT_PATH:-}" \
     timeout 40s dbus-run-session --config-file="$tmp/bus.conf" -- qs -p "$tmp/shell.qml" > "$tmp/output" 2>&1 || {
         cat "$tmp/output"
         exit 1

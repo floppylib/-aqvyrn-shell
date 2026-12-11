@@ -8,8 +8,8 @@ trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/Ryoku" "$work/bin" "$work/shell/quickshell/plugins" "$work/cfg/ryoku"
 ln -s "$repo/ryoku/ui" "$work/Ryoku/Ui"
-ln -s "$repo/ryoku/shell/framebars" "$work/Ryoku/FrameBars"
-cp -a "$repo/ryoku/hub/quickshell" "$work/hub"
+ln -s "$repo/vyrn/shell/framebars" "$work/Ryoku/FrameBars"
+cp -a "$repo/vyrn/hub/quickshell" "$work/hub"
 cp "$here/ryostore-handoff-probe.qml" "$work/probe.qml"
 printf '%s\n' '{"barStyle":"sumi"}' >"$work/cfg/ryoku/shell.json"
 printf '%s\n' '[]' >"$work/shell/quickshell/plugins/discover-data.json"

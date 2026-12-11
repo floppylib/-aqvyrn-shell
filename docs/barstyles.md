@@ -21,10 +21,10 @@ voice in the middle that shows the time, music, notifications, or a recording.
 Sumi is not a folder: the shell paints it from the built-in frame scene in
 `shell.qml`, so it has no scene file of its own.
 The other six live under
-`ryoku/shell/quickshell/shell/modules/bar/barstyles/`, ship their own scene, and
+`vyrn/shell/quickshell/shell/modules/bar/barstyles/`, ship their own scene, and
 load once per monitor. Shima is special: its scene is a thin host that mounts
 the vendored frame family in
-`ryoku/shell/quickshell/inir/`. It is based on iNiR by snowarch
+`vyrn/shell/quickshell/inir/`. It is based on iNiR by snowarch
 (https://github.com/snowarch/inir) and tracks its releases (the one it follows is
 in `inir/VERSION`). iNiR's NOTICE grants no rights to the names iNiR and iRiS,
 their logos or the Kira mascot, so Ryoku ships it as Shima with its own mark and

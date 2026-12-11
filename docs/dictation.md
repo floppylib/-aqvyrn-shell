@@ -1,7 +1,7 @@
 # Dictation
 
 Voice typing runs on [Voxtype](https://github.com/peteonrails/voxtype). The Hub's
-Dictation page (`ryoku/hub/quickshell/pages/DictationPage.qml`, backed by
+Dictation page (`vyrn/hub/quickshell/pages/DictationPage.qml`, backed by
 `ryoku-hub voxtype`) switches it on, picks the engine and model, downloads or
 removes models and manages the user service. `Super + grave` starts and stops
 dictation.
@@ -24,7 +24,7 @@ children.
 
 Redux is built on the machine when it is picked, which keeps the native runtime
 out of the packages and matched to the CPU it runs on. The installer
-(`ryoku/hub/backend/assets/redux/setup.py`, embedded in `ryoku-hub`):
+(`vyrn/hub/backend/assets/redux/setup.py`, embedded in `ryoku-hub`):
 
 1. checks for Python 3.11, git, cmake, a C++ compiler and make, and names the
    install command for the edition (`ryoku-host pkg advice`) when one is missing;
@@ -62,11 +62,11 @@ by Sipper1236 (MIT), shipped unmodified. The runtime is
 submodule. The weights are Moondream's
 [Parakeet Redux](https://huggingface.co/moondream/parakeet-redux), derived from
 NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0). The pinned revisions and checksum are in
-`ryoku/hub/backend/assets/redux/UPSTREAM.md`.
+`vyrn/hub/backend/assets/redux/UPSTREAM.md`.
 
 ## Tests
 
-From `ryoku/hub/backend`: `go test ./...` and
+From `vyrn/hub/backend`: `go test ./...` and
 `python -m unittest discover -s assets/redux -p '*_test.py'`. The offscreen
 cancellation test drives the real page: build the Hub, then run
 `RYOKU_TEST_HUB_BIN=/absolute/path/to/ryoku-hub python tests/dictation-cancel.py`

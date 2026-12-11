@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = os.environ.get('RYOKU_TEST_HUB_BIN')
-PAGE = (ROOT/'ryoku/hub/quickshell/pages/DictationPage.qml').as_uri()
+PAGE = (ROOT/'vyrn/hub/quickshell/pages/DictationPage.qml').as_uri()
 
 
 @unittest.skipUnless(BINARY and shutil.which('qs'), 'needs qs and RYOKU_TEST_HUB_BIN')

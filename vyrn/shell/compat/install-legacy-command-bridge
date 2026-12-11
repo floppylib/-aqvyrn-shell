@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Bridge old host integration executables to their new VYRN command names.
+set -euo pipefail
+dest="$HOME/.local/bin"
+if [[ "$#" -gt 0 && -n "$1" ]]; then dest="$1"; fi
+mkdir -p "$dest"
+
+for old_dir in /usr/bin /usr/local/bin; do
+    [[ -d "$old_dir" ]] || continue
+    for old in "$old_dir"/ryoku-*; do
+        [[ -x "$old" && ! -d "$old" ]] || continue
+        base="$(basename "$old")"
+        new="$(printf '%s' "$base" | sed 's/^ryoku-/vyrn-/')"
+        [[ -e "$dest/$new" ]] || ln -s "$old" "$dest/$new"
+    done
+done
+
+for old in ryoku ryoku-host; do
+    old_path="$(command -v "$old" 2>/dev/null || true)"
+    [[ -n "$old_path" && -x "$old_path" ]] || continue
+    new="$(printf '%s' "$old" | sed 's/^ryoku/vyrn/')"
+    [[ -e "$dest/$new" ]] || ln -s "$old_path" "$dest/$new"
+done

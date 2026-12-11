@@ -3,10 +3,10 @@ set -euo pipefail
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 tmp="$(mktemp -d)"
-renderer="$root/ryoku/shell/quickshell/reload-cover/ReloadCover.qml"
-media="$root/ryoku/shell/quickshell/reload-cover/ReloadMedia.qml"
-shell="$root/ryoku/shell/quickshell/shell/shell.qml"
-cover_shell="$root/ryoku/shell/quickshell/reload-cover/shell.qml"
+renderer="$root/vyrn/shell/quickshell/reload-cover/ReloadCover.qml"
+media="$root/vyrn/shell/quickshell/reload-cover/ReloadMedia.qml"
+shell="$root/vyrn/shell/quickshell/shell/shell.qml"
+cover_shell="$root/vyrn/shell/quickshell/reload-cover/shell.qml"
 
 # The hold deadline is mode-based: a reload gets the supervised-restart
 # budget, a boot waits on the whole session chain.
@@ -53,7 +53,7 @@ trap 'cleanup $?' EXIT
 
 export XDG_RUNTIME_DIR="$tmp/runtime"
 mkdir -p "$XDG_RUNTIME_DIR"
-cover="$root/ryoku/shell/scripts/ryoku-reload-cover"
+cover="$root/vyrn/shell/scripts/ryoku-reload-cover"
 
 token=$(RYOKU_RELOAD_COVER_TEST=1 "$cover" begin)
 test -n "$token"

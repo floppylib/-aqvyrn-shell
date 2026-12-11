@@ -56,7 +56,7 @@ write_scene 1 initial "$initial_digest"
 write_index 1.0.1 "$initial_digest"
 write_revision 1
 XDG_STATE_HOME="$work/state" \
-QML_IMPORT_PATH="$repo/ryoku/shell/quickshell:${QML_IMPORT_PATH:-$HOME/.local/lib/qt6/qml}" \
+QML_IMPORT_PATH="$repo/vyrn/shell/quickshell:${QML_IMPORT_PATH:-$HOME/.local/lib/qt6/qml}" \
 QT_QPA_PLATFORM=offscreen qs -p "$work/probe.qml" >"$work/log" 2>&1 &
 pid=$!
 

@@ -12,12 +12,12 @@ the language, SpaceMono carries the data, Noto Sans CJK JP carries the seals.
 *The desktop: the bar at the top edge, the dock at the bottom, a clock widget on
 the wallpaper, and nothing else asking for attention.*
 
-The one place the look is defined is `ryoku/ui/Singletons/Tokens.qml`: every
+The one place the look is defined is `vyrn/ui/Singletons/Tokens.qml`: every
 surface reads its colour, type, geometry, and motion from there, and nothing
 hardcodes a value. This doc is how that language is applied across the QML
 desktop: the tokens, the type, the geometry, the shared primitives, the pages,
 the surfaces, and the motion. The UI is Quickshell (QML) in
-`ryoku/shell/quickshell/` (plus Ryoku Settings in `ryoku/hub/quickshell/` and the
+`vyrn/shell/quickshell/` (plus Ryoku Settings in `vyrn/hub/quickshell/` and the
 apps in `ryoku/apps/`), driven by the `ryoku-shell` daemon.
 
 ## Design language
@@ -147,7 +147,7 @@ Tokens.
 
 ### Where the module lives
 
-The module lives at `ryoku/ui/`. An installed system reads it from
+The module lives at `vyrn/ui/`. An installed system reads it from
 `/usr/lib/qt6/qml/Ryoku/Ui`, which Qt resolves unaided. A deploy.sh checkout puts
 it under `~/.local/lib/qt6/qml`, and only the daemon injects that path
 (`ipc/daemon.go`), so `qs -c hub` from a keybind cannot see it without
@@ -325,7 +325,7 @@ bug this section exists to prevent.
 
 ## The idioms: shared primitives
 
-They live in `Ryoku.Ui`, and `ryoku/ui/qmldir` exports 41 components plus three
+They live in `Ryoku.Ui`, and `vyrn/ui/qmldir` exports 41 components plus three
 maths libs. Reuse them; do not re-roll a bespoke header, control or divider in
 each surface. That is how eleven Themes happened.
 
@@ -353,7 +353,7 @@ hand-rolled a hairline `Rectangle` instead. A documented primitive nobody reache
 for is not a design system, it is a museum. If a new idiom is worth having, put
 it in `Ryoku.Ui` and use it somewhere in the same change.
 
-Under `ryoku/ui/lib/` sit the four maths files, each with a `.test.mjs` beside
+Under `vyrn/ui/lib/` sit the four maths files, each with a `.test.mjs` beside
 it, because they are the arithmetic a component cannot eyeball: `spectrum.js`
 (band resampling), `place.js` (the box's tilt and rotation maths, used by
 `SpectrumField` so previews and the live look cannot drift),
@@ -382,7 +382,7 @@ action bar holding the dirty state. The `+` marks are `Reg`, the registration
 backdrop.*
 
 A settings page is not a list of settings. The Hub carries 540 settings across 33
-pages (`grep -ho '"key":' ryoku/hub/quickshell/schema/*.js | wc -l`), and
+pages (`grep -ho '"key":' vyrn/hub/quickshell/schema/*.js | wc -l`), and
 every page also carries surfaces that are not settings at all: the previews, the
 update console, the monitor drag-arrange, keybind capture, the bezier editor,
 store cards, scan lists, file pickers, the empty and loading states. The control
@@ -503,7 +503,7 @@ and per-monitor visibility from `ShellState`.
   battery, audio, system monitor, recording, music, voice) grows its live
   controls out of the bar. The monitor-local menu manager owns those cards and
   the bounded frame menus. The global Controls panel lives in
-  `ryoku/shell/quickshell/shell/modules/sidebar/`; see `docs/sidebars.md`.
+  `vyrn/shell/quickshell/shell/modules/sidebar/`; see `docs/sidebars.md`.
 - **dock** a per-monitor shell surface that is independent of the selected bar
   style. `UniversalDockHost.qml` loads exactly one design: Ryoku's paper islands,
   the Python flowing dock, Shima's notched capsule, or none. All three consume
@@ -675,7 +675,7 @@ type.*
 
 ### Its own window
 
-- **Ryoku Settings (the Hub)** the settings app (`ryoku/hub/quickshell/`, run as
+- **Ryoku Settings (the Hub)** the settings app (`vyrn/hub/quickshell/`, run as
   `qs -c hub`). Its rail, page head and action bar set the pattern every page
   follows; see "A page is its surfaces" above.
 - **the apps** three standalone Quickshell apps under `ryoku/apps/`, each
@@ -714,7 +714,7 @@ and it runs on a surface of its own. It reads the audio level bands the shell
 already computes and paints them; nothing about it competes with app content.
 
 Every look is one analytic GPU pass. The bands, the palette and the geometry go
-in as uniforms and `ryoku/ui/shaders/spectrum.frag` returns the whole shape in a
+in as uniforms and `vyrn/ui/shaders/spectrum.frag` returns the whole shape in a
 single draw call, with glow, reflection and peak caps done inside that pass
 rather than as offscreen effects. Both the desktop and the Hub preview render
 through the same `Ryoku.Ui.SpectrumField`, so the preview is the exact geometry
@@ -723,7 +723,7 @@ content carries no accent.
 
 There are twelve looks: eight that grow from an edge of their box, three that
 are polar, and one that is not a box at all. `aura` is an edge field, drawn by
-`ryoku/ui/AuraField` and `shaders/aura.frag` instead of the spectrum shader:
+`vyrn/ui/AuraField` and `shaders/aura.frag` instead of the spectrum shader:
 twelve eased sectors (folded and followed in `lib/aura.js`) flow along chosen
 screen edges as one organic current, a rail, an open frame or a joined
 perimeter. It owns four small vocabularies -- material (silk, aurora, contour,
@@ -766,7 +766,7 @@ divide or the lean is only a squash and reads as nothing. Both are bounded to 35
 degrees, well short of edge-on, because a look flat to the viewer is a look you
 cannot see; the viewer distance scales with the box, so the same degrees read the
 same at any size. The lean is taken in the box's own frame and the spin applied after it, as one matrix
-(`ryoku/ui/lib/place.js`, tested in `place.test.mjs`): Qt composes an item's
+(`vyrn/ui/lib/place.js`, tested in `place.test.mjs`): Qt composes an item's
 `transform` list outside its `rotation`, so setting both gives the reverse and the
 lean pivots about the screen's axes, which shears the bands instead of turning a
 trapezoid. One draw either way, and the shader keeps working in the item's own pixels
@@ -823,7 +823,7 @@ degrees within a couple of degrees of one, which lands square and diagonal witho
 care and leaves everything between free, and it ignores the pointer within a handle
 and a half of the centre, where a pixel of travel is a wild swing.
 
-Sizing a turned box is the subtle one, and `ryoku/ui/lib/place.js` owns the maths
+Sizing a turned box is the subtle one, and `vyrn/ui/lib/place.js` owns the maths
 with `place.test.mjs` beside it. The box turns about its centre, so growing it moves
 that centre, and simply growing width by the drag walks the grabbed corner away from
 the pointer along an axis that has nothing to do with the angle: square on it
@@ -937,7 +937,7 @@ which process you are in.
    and the easing between them, and reproduce each with a `Behavior` or a named
    animation on a token. If the frame itself should give, let a `BlobRect` carry
    it rather than animating geometry by hand.
-3. Prototype live: run the shell from the checkout with `ryoku/shell/dev-run.sh`
+3. Prototype live: run the shell from the checkout with `vyrn/shell/dev-run.sh`
    (it launches via `qs -p` with hot-reload), so QML edits show as you save. Tune
    timing against the running surface.
 4. Keep it in its own component file. Wire any state it needs through

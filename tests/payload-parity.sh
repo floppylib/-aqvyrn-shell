@@ -368,7 +368,7 @@ for pkg in "${packages[@]}"; do
   if [[ $pkg == ryoku-shell ]]; then
     adapter="$work/staged/$pkg-arch/usr/bin/ryoku-terminal"
     [[ -x $adapter ]] || fail "ryoku-shell Arch package is missing the terminal role adapter"
-    cmp -s "$root/ryoku/shell/scripts/ryoku-terminal" "$adapter" \
+    cmp -s "$root/vyrn/shell/scripts/ryoku-terminal" "$adapter" \
       || fail "ryoku-shell Arch package has a different terminal role adapter"
   fi
 

@@ -99,7 +99,7 @@ use public model-rate metadata.
 ## Source map
 
 The built-in payload lives in
-`ryoku/shell/quickshell/inir/defaults/widgets/ai-usage/`: `IrisCompact.qml` is
+`vyrn/shell/quickshell/inir/defaults/widgets/ai-usage/`: `IrisCompact.qml` is
 the Island view, `AiUsageTile.qml` is the desktop tile, `UsageModel.qml` reads
 the caches, `refresh/` owns collection timing, `components/` holds the cards,
 and `bin/` holds collectors and pricing helpers.
@@ -107,6 +107,6 @@ and `bin/` holds collectors and pricing helpers.
 The required shared wiring is in `inir/services/CustomWidgets.qml`,
 `inir/modules/iris/settings/IrisOptions.qml` and
 `inir/modules/iris/bar/IrisCustomModule.qml`, relative to
-`ryoku/shell/quickshell/`. The existing source/package payload copy delivers the
+`vyrn/shell/quickshell/`. The existing source/package payload copy delivers the
 module with the shell. Visible copy uses the shared translation runtime;
 Ryoku's `docs/i18n.md` describes catalog extraction and translation.
