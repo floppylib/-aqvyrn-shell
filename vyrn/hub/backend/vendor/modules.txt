@@ -18,4 +18,5 @@ vyrn-wm
 ## explicit; go 1.26
 ryostore/compat
 # github.com/floppylib/vyrn-host-api => ../../host
+# ryostore => ../../apps/ryostore/backend
 # vyrn-wm => ../../wm
