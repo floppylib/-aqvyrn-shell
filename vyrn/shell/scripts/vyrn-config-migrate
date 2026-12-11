@@ -22,13 +22,13 @@ migrate_tree() {
     fi
 }
 
-config="$XDG_CONFIG_HOME"
+config="${XDG_CONFIG_HOME:-}"
 if [[ -z "$config" ]]; then config="$home/.config"; fi
-cache="$XDG_CACHE_HOME"
+cache="${XDG_CACHE_HOME:-}"
 if [[ -z "$cache" ]]; then cache="$home/.cache"; fi
-state="$XDG_STATE_HOME"
+state="${XDG_STATE_HOME:-}"
 if [[ -z "$state" ]]; then state="$home/.local/state"; fi
-data="$XDG_DATA_HOME"
+data="${XDG_DATA_HOME:-}"
 if [[ -z "$data" ]]; then data="$home/.local/share"; fi
 
 migrate_tree "$config/ryoku" "$config/vyrn"
