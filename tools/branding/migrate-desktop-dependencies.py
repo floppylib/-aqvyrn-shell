@@ -66,7 +66,7 @@ def main() -> int:
         "vyrn/shell/ryogami/daemon/vendor",
     )
     for base in vendor_dirs:
-        git_mv(base + "/vyrn-wm", base + "/vyrn-wm")
+        git_mv(base + "/ryoku-wm", base + "/vyrn-wm")
 
     changed = 0
     for base in vendor_dirs:
@@ -80,8 +80,8 @@ def main() -> int:
 
     # Update any source/build references to the moved local store component.
     replacements = (
-        ("vyrn/apps/ryostore/", "vyrn/apps/ryostore/"),
-        ("vyrn-wm", "vyrn-wm"),
+        ("ryoku/apps/ryostore/", "vyrn/apps/ryostore/"),
+        ("ryoku-wm", "vyrn-wm"),
     )
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=ROOT
