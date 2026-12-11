@@ -11,7 +11,7 @@ permissions:
 jobs:
   migrate-desktop:
     # The migration commit carries this marker so it does not trigger itself.
-    if: ${{ !contains(github.event.head_commit.message, '[VYRN migration]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[VYRN migration applied]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the development branch
@@ -35,6 +35,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "refactor(desktop): migrate to VYRN namespaces [VYRN migration]" \
+          git commit -m "refactor(desktop): migrate to VYRN namespaces [VYRN migration applied]" \
             -m "Note: Fixed: desktop branding, QML modules, Go module names, runtime paths and configuration migration."
           git push origin HEAD:aqvyrn/branding-v1
