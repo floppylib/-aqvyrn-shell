@@ -23,12 +23,12 @@ func (f *fakeRunner) Run(_ context.Context, name string, args ...string) ([]byte
 
 func TestPackageAvailableUsesFixedReadOnlyArguments(t *testing.T) {
 	runner := &fakeRunner{}
-	client := NewLegacyCatalog("vyrn-host", runner)
+	client := newLegacyCatalog(runner)
 	ok, err := client.PackageAvailable(context.Background(), "vyrn-desktop-niri")
 	if err != nil || !ok {
 		t.Fatalf("PackageAvailable = %v, %v", ok, err)
 	}
-	if runner.name != "vyrn-host" ||
+	if runner.name != legacyHostCommand ||
 		!reflect.DeepEqual(runner.args, []string{"pkg", "available", "vyrn-desktop-niri"}) {
 		t.Fatalf("unexpected command: %s %#v", runner.name, runner.args)
 	}
@@ -36,7 +36,7 @@ func TestPackageAvailableUsesFixedReadOnlyArguments(t *testing.T) {
 
 func TestPackageUnavailableIsFalseNotFatal(t *testing.T) {
 	runner := &fakeRunner{err: &exec.ExitError{}}
-	ok, err := NewLegacyCatalog("vyrn-host", runner).
+	ok, err := newLegacyCatalog(runner).
 		PackageAvailable(context.Background(), "vyrn-desktop-niri")
 	if err != nil || ok {
 		t.Fatalf("PackageAvailable = %v, %v; want false, nil", ok, err)
@@ -45,7 +45,7 @@ func TestPackageUnavailableIsFalseNotFatal(t *testing.T) {
 
 func TestPackageNameRejectsOptionAndCommandInjection(t *testing.T) {
 	runner := &fakeRunner{}
-	client := NewLegacyCatalog("vyrn-host", runner)
+	client := newLegacyCatalog(runner)
 	for _, name := range []string{"--help", "x; touch /tmp/pwned", "has space", ""} {
 		if _, err := client.PackageAvailable(context.Background(), name); err == nil {
 			t.Fatalf("PackageAvailable(%q) unexpectedly succeeded", name)
@@ -58,16 +58,20 @@ func TestPackageNameRejectsOptionAndCommandInjection(t *testing.T) {
 
 func TestPackageUnavailableReasonUsesStructuredCommand(t *testing.T) {
 	runner := &fakeRunner{output: []byte("not in configured repositories\n")}
-	reason, err := NewLegacyCatalog("vyrn-host", runner).
+	reason, err := newLegacyCatalog(runner).
 		PackageUnavailableReason(context.Background(), "vyrn-desktop-niri")
 	if err != nil || reason != "not in configured repositories" {
 		t.Fatalf("reason = %q, err = %v", reason, err)
+	}
+	if runner.name != legacyHostCommand ||
+		!reflect.DeepEqual(runner.args, []string{"pkg", "why", "vyrn-desktop-niri"}) {
+		t.Fatalf("unexpected command: %s %#v", runner.name, runner.args)
 	}
 }
 
 func TestMissingLegacyCommandIsReported(t *testing.T) {
 	runner := &fakeRunner{err: errors.New("executable missing")}
-	ok, err := NewLegacyCatalog("missing-vyrn-host", runner).
+	ok, err := newLegacyCatalog(runner).
 		PackageAvailable(context.Background(), "vyrn-desktop-niri")
 	if err == nil || ok {
 		t.Fatalf("PackageAvailable = %v, %v; want an adapter error", ok, err)
