@@ -1,4 +1,4 @@
-module vyrn-host-api
+module github.com/floppylib/vyrn-host-api
 
 go 1.26.4
 
